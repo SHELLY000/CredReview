@@ -1,0 +1,4 @@
+Records and independently reviews ranked credit-allocation exceptions
+Recomputes case-opening reviewer weights from available historical events
+Exports verifiable closed cases without disclosing unrelated ballot details
+Compares tie resolution under sparse, drifting and imperfect review

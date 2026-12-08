@@ -1,0 +1,17 @@
+{
+  "browser": "158.0.8127.0",
+  "cases": [
+    {
+      "case": "LIVE-TEST-1",
+      "final": "LC-012",
+      "tested": "exception retained after independent reconsideration"
+    },
+    {
+      "case": "LIVE-TEST-2",
+      "final": "LC-018",
+      "tested": "unsupported priority corrected before registration"
+    }
+  ],
+  "assessment_revision": "dismissal preserved the original and separate confirmation updated it",
+  "uncaught_errors": []
+}

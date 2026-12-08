@@ -1,0 +1,611 @@
+{
+  "validated_log_head": {
+    "format": "credreview-checkpoint-v1",
+    "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+    "seq": 33,
+    "head": "0f0644d76048902d638e964a00ccb3d2121bf6f808db20e66f6e1fe77036d9f7"
+  },
+  "state": {
+    "baseline": [
+      "LC-018"
+    ],
+    "budget_minor": 12000000,
+    "candidates": [
+      {
+        "amount_minor": 15000000,
+        "eligible": true,
+        "id": "LC-021",
+        "score": 2100,
+        "source": "DEMO-CASHFLOW-021"
+      },
+      {
+        "amount_minor": 10000000,
+        "eligible": true,
+        "id": "LC-018",
+        "score": 1800,
+        "source": "DEMO-CASHFLOW-018"
+      },
+      {
+        "amount_minor": 9000000,
+        "eligible": true,
+        "id": "LC-012",
+        "score": 1200,
+        "source": "DEMO-CASHFLOW-012"
+      }
+    ],
+    "currency": "CNY",
+    "data_class": "synthetic",
+    "domain": "working-capital",
+    "method": "slot-1-v2",
+    "mode": "equal",
+    "policy": "DEMO-RULE-v1",
+    "reviewers": [
+      "reviewer1",
+      "reviewer2",
+      "reviewer3"
+    ],
+    "scope_token": "27b5f4131bf3533be1ce99775c6ff83b8e2d7f35e6d74b7c8c77c4442c27a635",
+    "title": "小微信贷 · 季节性现金流",
+    "weights": {
+      "reviewer1": {
+        "effective": "1",
+        "mean": null,
+        "n": 0,
+        "restricted": false,
+        "weight": "1"
+      },
+      "reviewer2": {
+        "effective": "1",
+        "mean": null,
+        "n": 0,
+        "restricted": false,
+        "weight": "1"
+      },
+      "reviewer3": {
+        "effective": "1",
+        "mean": null,
+        "n": 0,
+        "restricted": false,
+        "weight": "1"
+      }
+    },
+    "id": "LIVE-TEST-1",
+    "opened_at": "2026-12-08T01:05:43.050+00:00",
+    "phase": "released",
+    "votes": {
+      "reviewer1": {
+        "candidate": "LC-012",
+        "exception": true,
+        "reason": "新证据显示季节性回款，修改建议",
+        "reference": "DOC-2026-01",
+        "supersedes": 13,
+        "seq": 14,
+        "time": "2026-12-08T01:05:43.465+00:00"
+      },
+      "reviewer2": {
+        "candidate": "LC-012",
+        "exception": true,
+        "reason": "对照合同后支持例外",
+        "reference": "DOC-2026-01",
+        "supersedes": null,
+        "seq": 15,
+        "time": "2026-12-08T01:05:43.682+00:00"
+      },
+      "reviewer3": {
+        "candidate": "LC-018",
+        "exception": false,
+        "reason": "申请比较仍支持基准",
+        "reference": "DOC-2026-01",
+        "supersedes": null,
+        "seq": 16,
+        "time": "2026-12-08T01:05:43.882+00:00"
+      }
+    },
+    "votes_history": {
+      "reviewer1": [
+        {
+          "candidate": "LC-018",
+          "exception": false,
+          "reason": "按初始资料建议基准申请",
+          "reference": "DOC-2026-01",
+          "supersedes": null,
+          "seq": 13,
+          "time": "2026-12-08T01:05:43.265+00:00"
+        },
+        {
+          "candidate": "LC-012",
+          "exception": true,
+          "reason": "新证据显示季节性回款，修改建议",
+          "reference": "DOC-2026-01",
+          "supersedes": 13,
+          "seq": 14,
+          "time": "2026-12-08T01:05:43.465+00:00"
+        }
+      ],
+      "reviewer2": [
+        {
+          "candidate": "LC-012",
+          "exception": true,
+          "reason": "对照合同后支持例外",
+          "reference": "DOC-2026-01",
+          "supersedes": null,
+          "seq": 15,
+          "time": "2026-12-08T01:05:43.682+00:00"
+        }
+      ],
+      "reviewer3": [
+        {
+          "candidate": "LC-018",
+          "exception": false,
+          "reason": "申请比较仍支持基准",
+          "reference": "DOC-2026-01",
+          "supersedes": null,
+          "seq": 16,
+          "time": "2026-12-08T01:05:43.882+00:00"
+        }
+      ]
+    },
+    "tallies": {
+      "adaptive": {
+        "candidate": "LC-012",
+        "leaders": [
+          "LC-012"
+        ],
+        "scores": {
+          "LC-012": "2",
+          "LC-018": "1"
+        }
+      },
+      "equal": {
+        "candidate": "LC-012",
+        "leaders": [
+          "LC-012"
+        ],
+        "scores": {
+          "LC-012": "2",
+          "LC-018": "1"
+        }
+      },
+      "mode": "equal",
+      "proposed": "LC-012"
+    },
+    "authorisation": {
+      "actor": "audit2",
+      "seq": 20,
+      "action": "uphold",
+      "candidate": "LC-012",
+      "reason": "追加的现金流合同证实该例外有依据",
+      "reference": "INDEPENDENT-002"
+    },
+    "release": {
+      "actor": "analyst",
+      "authorisation": 20,
+      "candidate": "LC-012",
+      "reference": "CREDIT-REG-001"
+    },
+    "assessments": {
+      "reviewer1": {
+        "ballot": 14,
+        "data_class": "synthetic",
+        "domain": "working-capital",
+        "finding": "minor_error",
+        "proposal": 25,
+        "reason": "独立确认调整后的评价",
+        "reference": "FINDING-CONFIRMED-02",
+        "reviewer": "reviewer1",
+        "supersedes": 22,
+        "actor": "audit1",
+        "seq": 26
+      }
+    },
+    "pending_assessments": {},
+    "outcomes": []
+  },
+  "batch_events": [
+    {
+      "actor": "analyst",
+      "batch": "LIVE-TEST-1",
+      "commitment": "d9e269eff882a79b728d8a5cd4d13b7601152da95a82291205b71e728c00adae",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "859b6b0c9241b6c5d41e8115bdab549e",
+      "payload": {
+        "baseline": [
+          "LC-018"
+        ],
+        "budget_minor": 12000000,
+        "candidates": [
+          {
+            "amount_minor": 15000000,
+            "eligible": true,
+            "id": "LC-021",
+            "score": 2100,
+            "source": "DEMO-CASHFLOW-021"
+          },
+          {
+            "amount_minor": 10000000,
+            "eligible": true,
+            "id": "LC-018",
+            "score": 1800,
+            "source": "DEMO-CASHFLOW-018"
+          },
+          {
+            "amount_minor": 9000000,
+            "eligible": true,
+            "id": "LC-012",
+            "score": 1200,
+            "source": "DEMO-CASHFLOW-012"
+          }
+        ],
+        "currency": "CNY",
+        "data_class": "synthetic",
+        "domain": "working-capital",
+        "method": "slot-1-v2",
+        "mode": "equal",
+        "policy": "DEMO-RULE-v1",
+        "reviewers": [
+          "reviewer1",
+          "reviewer2",
+          "reviewer3"
+        ],
+        "scope_token": "27b5f4131bf3533be1ce99775c6ff83b8e2d7f35e6d74b7c8c77c4442c27a635",
+        "title": "小微信贷 · 季节性现金流",
+        "weights": {
+          "reviewer1": {
+            "effective": "1",
+            "mean": null,
+            "n": 0,
+            "restricted": false,
+            "weight": "1"
+          },
+          "reviewer2": {
+            "effective": "1",
+            "mean": null,
+            "n": 0,
+            "restricted": false,
+            "weight": "1"
+          },
+          "reviewer3": {
+            "effective": "1",
+            "mean": null,
+            "n": 0,
+            "restricted": false,
+            "weight": "1"
+          }
+        }
+      },
+      "prev": "67921b1d7416c0e5e5f6837a0b68e53888144fd40ec051808d3f32f542e12825",
+      "scope": "edef8b04a41a7f23603b73d7539b2afd15490cb85058b1b862400459ab054f1a",
+      "seq": 12,
+      "timestamp": "2026-12-08T01:05:43.050+00:00",
+      "type": "batch_opened",
+      "v": 2,
+      "hash": "f1dc0f8c753088197f1dfa7c733d00ad97558cc5344b68146f9e38225e0953f7"
+    },
+    {
+      "actor": "reviewer1",
+      "batch": "LIVE-TEST-1",
+      "commitment": "f38bf2e530f919f2de9aba1a7b1a5f024c70747c6e217bdbef496aa71f42a647",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "a77126a601f6c39aa7a31cb9f91549ea",
+      "payload": {
+        "candidate": "LC-018",
+        "exception": false,
+        "reason": "按初始资料建议基准申请",
+        "reference": "DOC-2026-01",
+        "supersedes": null
+      },
+      "prev": "f1dc0f8c753088197f1dfa7c733d00ad97558cc5344b68146f9e38225e0953f7",
+      "scope": "9db130378be19d43a89630e1f921980442fb840e3aafdfe5a5a49e2472381b02",
+      "seq": 13,
+      "timestamp": "2026-12-08T01:05:43.265+00:00",
+      "type": "ballot",
+      "v": 2,
+      "hash": "5996cfd0cfee77281f526a58acc7472c887dbecbd129b1a6cedb75dd719b0989"
+    },
+    {
+      "actor": "reviewer1",
+      "batch": "LIVE-TEST-1",
+      "commitment": "d099d15df0e76fed22028788765a2c7bbf12a12274227c58d8f3bd1cc132f5d3",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "9a4d29b6a3a164c3df5402f398884b7e",
+      "payload": {
+        "candidate": "LC-012",
+        "exception": true,
+        "reason": "新证据显示季节性回款，修改建议",
+        "reference": "DOC-2026-01",
+        "supersedes": 13
+      },
+      "prev": "5996cfd0cfee77281f526a58acc7472c887dbecbd129b1a6cedb75dd719b0989",
+      "scope": "55295f5d21baec0899b92a670de8f00837bb44904caea77c7e82ae0376c107b2",
+      "seq": 14,
+      "timestamp": "2026-12-08T01:05:43.465+00:00",
+      "type": "ballot",
+      "v": 2,
+      "hash": "d65ce6bcf539b867bfd4b4b7706ea003321d4e8d8512991572b80979b284d891"
+    },
+    {
+      "actor": "reviewer2",
+      "batch": "LIVE-TEST-1",
+      "commitment": "8fd031d40c5527d7c987c65e622a5dd73297ff77a84990b9e1f4a0ead26a536c",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "51c9d5d3d47d1ca5d4193afd0db5934f",
+      "payload": {
+        "candidate": "LC-012",
+        "exception": true,
+        "reason": "对照合同后支持例外",
+        "reference": "DOC-2026-01",
+        "supersedes": null
+      },
+      "prev": "d65ce6bcf539b867bfd4b4b7706ea003321d4e8d8512991572b80979b284d891",
+      "scope": "2f20338691f1523ef8d7bf6e572a14841b4d1770a8b301aae386548e37beb82b",
+      "seq": 15,
+      "timestamp": "2026-12-08T01:05:43.682+00:00",
+      "type": "ballot",
+      "v": 2,
+      "hash": "c827847bb3ea02f4c0cf6620348e261db56f91a52ec65ad65054ecc942a8f6b5"
+    },
+    {
+      "actor": "reviewer3",
+      "batch": "LIVE-TEST-1",
+      "commitment": "4204df492b5a21219c91a97432ce2d758f858466c95ae8567baeac45315f5175",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "0db124edbf9cc49b6f8c681737744804",
+      "payload": {
+        "candidate": "LC-018",
+        "exception": false,
+        "reason": "申请比较仍支持基准",
+        "reference": "DOC-2026-01",
+        "supersedes": null
+      },
+      "prev": "c827847bb3ea02f4c0cf6620348e261db56f91a52ec65ad65054ecc942a8f6b5",
+      "scope": "0077e08a03a17d1794db4c62d78070b879013d37e4bac18a0b1dec4387e2d475",
+      "seq": 16,
+      "timestamp": "2026-12-08T01:05:43.882+00:00",
+      "type": "ballot",
+      "v": 2,
+      "hash": "19a93d77a9f2b23d2b9e557f5ff64924e1eae7e087e6f6cb438d6fda03b8d879"
+    },
+    {
+      "actor": "analyst",
+      "batch": "LIVE-TEST-1",
+      "commitment": "5ca7ed6494e128998c1f54359ad99e757a6aefe67e284e965ecdd403f4e93cb7",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "8331a41ea8cf8e955585406dbbff1410",
+      "payload": {
+        "adaptive": {
+          "candidate": "LC-012",
+          "leaders": [
+            "LC-012"
+          ],
+          "scores": {
+            "LC-012": "2",
+            "LC-018": "1"
+          }
+        },
+        "equal": {
+          "candidate": "LC-012",
+          "leaders": [
+            "LC-012"
+          ],
+          "scores": {
+            "LC-012": "2",
+            "LC-018": "1"
+          }
+        },
+        "mode": "equal",
+        "proposed": "LC-012"
+      },
+      "prev": "19a93d77a9f2b23d2b9e557f5ff64924e1eae7e087e6f6cb438d6fda03b8d879",
+      "scope": "4f729f9852eca0741ba3f98795665edf0637e343852d1a4d428443b7b7fba1be",
+      "seq": 17,
+      "timestamp": "2026-12-08T01:05:44.049+00:00",
+      "type": "tallied",
+      "v": 2,
+      "hash": "5960f655a4c3b4af6eb0d88abc4ef9f3df8af1a584077034cffc77a91780244c"
+    },
+    {
+      "actor": "audit1",
+      "batch": "LIVE-TEST-1",
+      "commitment": "c31e8ac80032e94f09fe2c023f6e15e37e9e971188ead72ca8e338cdb7883293",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "331ea34202f69be9dc331fb3243ee530",
+      "payload": {
+        "action": "correct",
+        "candidate": "LC-018",
+        "reason": "旧资料无法支持此次改动，先恢复基准",
+        "reference": "INDEPENDENT-001"
+      },
+      "prev": "5960f655a4c3b4af6eb0d88abc4ef9f3df8af1a584077034cffc77a91780244c",
+      "scope": "fd8d7a6ece41c11021fe0e1f1afb812a4b0e488610ef30b9f28ce7d10fecbf9f",
+      "seq": 18,
+      "timestamp": "2026-12-08T01:05:44.430+00:00",
+      "type": "authorised",
+      "v": 2,
+      "hash": "ad926f6ce9f76560361e114385ac9e375856d1d4cce9f4d09146c12d883de276"
+    },
+    {
+      "actor": "analyst",
+      "batch": "LIVE-TEST-1",
+      "commitment": "42ed2cc27ffeed32a84fe02c70c67825e3540e366c04436b44893a9972f9507d",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "0b2c1b9488a4eac3362d2e5c899fff58",
+      "payload": {
+        "authorisation": 18,
+        "reason": "独立审计收到可验证补充材料",
+        "reference": "NEW_EVIDENCE_001"
+      },
+      "prev": "ad926f6ce9f76560361e114385ac9e375856d1d4cce9f4d09146c12d883de276",
+      "scope": "dbd14628cceba2c74af6e9f73d070e126f77c4b7ea798d33e7c7b229dbcc978b",
+      "seq": 19,
+      "timestamp": "2026-12-08T01:05:44.665+00:00",
+      "type": "challenge",
+      "v": 2,
+      "hash": "c078bee76d81f1dbc3b6abb59a4ddbbc4a13a0e36bc706fbd833a7e2d07f90e8"
+    },
+    {
+      "actor": "audit2",
+      "batch": "LIVE-TEST-1",
+      "commitment": "04243b2abedd70f7d59c27644e12c9ccdc879c884f00e2d6681fea843a305784",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "0287361be14f06d93eb658ac7e200eab",
+      "payload": {
+        "action": "uphold",
+        "candidate": "LC-012",
+        "reason": "追加的现金流合同证实该例外有依据",
+        "reference": "INDEPENDENT-002"
+      },
+      "prev": "c078bee76d81f1dbc3b6abb59a4ddbbc4a13a0e36bc706fbd833a7e2d07f90e8",
+      "scope": "43394d56915e40745381f500540544acc44ec7179b3244c13c8c20b44071f7cd",
+      "seq": 20,
+      "timestamp": "2026-12-08T01:05:44.865+00:00",
+      "type": "authorised",
+      "v": 2,
+      "hash": "baf011f0e97a0a237e68b11eeba5a7677edf63b40a76823c8d74ab9041a9fc22"
+    },
+    {
+      "actor": "analyst",
+      "batch": "LIVE-TEST-1",
+      "commitment": "46a5e26856afff8e6871f96846ae2fc4a8be8c8b4b6445c062fca6f4d55f1f0d",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "0168c72b20fdb1bb27744533ce813e84",
+      "payload": {
+        "authorisation": 20,
+        "candidate": "LC-012",
+        "reference": "CREDIT-REG-001"
+      },
+      "prev": "baf011f0e97a0a237e68b11eeba5a7677edf63b40a76823c8d74ab9041a9fc22",
+      "scope": "c595b51ec13e28fff149cd34c55317372d55373d7bc4f600beebc51bb68915bf",
+      "seq": 21,
+      "timestamp": "2026-12-08T01:05:45.065+00:00",
+      "type": "released",
+      "v": 2,
+      "hash": "d55083b8f18acc6d49dd83b9c88fb3adf11eb958e1f1cfc673fc6210e8a8c6ad"
+    },
+    {
+      "actor": "audit1",
+      "batch": "LIVE-TEST-1",
+      "commitment": "1b3394a33d2c6ee29fc183cc9c6d87bb2d7ba552f323d44e53eaa41b1fd1e37c",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "c0b826e3c009aa3918e180b9e8bdbf7a",
+      "payload": {
+        "ballot": 14,
+        "data_class": "synthetic",
+        "domain": "working-capital",
+        "finding": "supported",
+        "reason": "独立复核确认变更所依据的回款合同",
+        "reference": "FINDING-001",
+        "reviewer": "reviewer1",
+        "supersedes": null
+      },
+      "prev": "d55083b8f18acc6d49dd83b9c88fb3adf11eb958e1f1cfc673fc6210e8a8c6ad",
+      "scope": "3d3cbd7ee891bd2dbc5ce9aa06839a247b038c4c6d4e0c3ac3ef74fc661ef025",
+      "seq": 22,
+      "timestamp": "2026-12-08T01:05:45.298+00:00",
+      "type": "assessed",
+      "v": 2,
+      "hash": "a44f9f8b8d418c49741a7f38505b6361214318fbfd40189a8b8edcea0ad54ce8"
+    },
+    {
+      "actor": "audit3",
+      "batch": "LIVE-TEST-1",
+      "commitment": "ec3b6a510b5baff2366b460b2676c6bfc53ba919b0b7d05a0fc44b64a24e0464",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "890f4283eeeca69186f2db8eb75fa3c2",
+      "payload": {
+        "ballot": 14,
+        "data_class": "synthetic",
+        "domain": "working-capital",
+        "finding": "minor_error",
+        "reason": "第三位审计员请求核对评价材料",
+        "reference": "FINDING-PENDING-01",
+        "reviewer": "reviewer1",
+        "supersedes": 22
+      },
+      "prev": "a44f9f8b8d418c49741a7f38505b6361214318fbfd40189a8b8edcea0ad54ce8",
+      "scope": "9c4b1055cbb5af6f58d9a387c06790611958c6c30845122511f600d38a121e33",
+      "seq": 23,
+      "timestamp": "2026-12-08T01:05:45.583+00:00",
+      "type": "assessment_proposed",
+      "v": 2,
+      "hash": "661093585426b8a037865b2bb14436b1721fd6bcc86634da27ed80b487abd1c8"
+    },
+    {
+      "actor": "audit1",
+      "batch": "LIVE-TEST-1",
+      "commitment": "bb7e0306dce8817ee0635fcc92ae4491a8a192a8de37a3372a79aafc8c91364c",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "7697159cfd303eb4eff4c137b208a16b",
+      "payload": {
+        "ballot": 14,
+        "data_class": "synthetic",
+        "domain": "working-capital",
+        "finding": "minor_error",
+        "proposal": 23,
+        "reason": "原评价事实依据完整，保留原评价",
+        "reference": "FINDING-DISMISSED-01",
+        "reviewer": "reviewer1",
+        "supersedes": 22
+      },
+      "prev": "661093585426b8a037865b2bb14436b1721fd6bcc86634da27ed80b487abd1c8",
+      "scope": "512f819e1f1e100b8341f07dabf356be55cc31c252e0a66f989f6b312af84002",
+      "seq": 24,
+      "timestamp": "2026-12-08T01:05:45.866+00:00",
+      "type": "assessment_dismissed",
+      "v": 2,
+      "hash": "680e0e6c5cde273c1c16e81da3f4a84b339d4acdfb912d9723e3bb2484f590c8"
+    },
+    {
+      "actor": "audit3",
+      "batch": "LIVE-TEST-1",
+      "commitment": "0066164c8a8db56bac03c50053b383f3fcc9f2e437baa437ff5167bf57eed9d0",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "3852a221443fd606d009a35664ec2034",
+      "payload": {
+        "ballot": 14,
+        "data_class": "synthetic",
+        "domain": "working-capital",
+        "finding": "minor_error",
+        "reason": "新增签字档案支持调整评价",
+        "reference": "FINDING-PENDING-02",
+        "reviewer": "reviewer1",
+        "supersedes": 22
+      },
+      "prev": "680e0e6c5cde273c1c16e81da3f4a84b339d4acdfb912d9723e3bb2484f590c8",
+      "scope": "457731c10672449b6c963511d4187a9a4ba1d905dbbdfabc09fd95216cc26dda",
+      "seq": 25,
+      "timestamp": "2026-12-08T01:05:46.099+00:00",
+      "type": "assessment_proposed",
+      "v": 2,
+      "hash": "3929a47f23a04fc81249297369f18d84bbe16fcfc835813483ae5922a93061a1"
+    },
+    {
+      "actor": "audit1",
+      "batch": "LIVE-TEST-1",
+      "commitment": "9f075bc0bea1555de91004b0882a0c8c71436a907df5e1fb4b6609dbccd37478",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "36586e4509059971862d3d66f72e1e05",
+      "payload": {
+        "ballot": 14,
+        "data_class": "synthetic",
+        "domain": "working-capital",
+        "finding": "minor_error",
+        "proposal": 25,
+        "reason": "独立确认调整后的评价",
+        "reference": "FINDING-CONFIRMED-02",
+        "reviewer": "reviewer1",
+        "supersedes": 22
+      },
+      "prev": "3929a47f23a04fc81249297369f18d84bbe16fcfc835813483ae5922a93061a1",
+      "scope": "f385b1ac7f7622d8915a0b4668e7e0adbb33fc8c6e40c9192728bd687e7a5c15",
+      "seq": 26,
+      "timestamp": "2026-12-08T01:05:46.314+00:00",
+      "type": "assessed",
+      "v": 2,
+      "hash": "95fce7153aa5bab01a21df1454c41ca5ad0a69867c37588c40074cb7273714de"
+    }
+  ],
+  "opening_weights_recalculated": true,
+  "tallies_recalculated": true,
+  "trusted_through": 33,
+  "verification": "independent_signature_and_prefix"
+}

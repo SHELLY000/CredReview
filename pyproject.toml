@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "credreview-workbench"
+version = "0.1.2"
+description = "Auditable exception review for limited credit allocation"
+requires-python = ">=3.11"
+license = "MIT"
+readme = "README.md"
+authors = [{ name = "Li Zhou", email = "20200122@wbu.edu.cn" }]
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "cryptography>=44,<51",
+]
+
+[project.urls]
+repository = "https://github.com/SHELLY000/CredReview"
+
+[project.optional-dependencies]
+test = ["httpx>=0.27,<0.29"]
+
+[project.scripts]
+credreview = "credreview.__main__:cli"
+
+[tool.setuptools.package-data]
+credreview = ["static/*", "examples/*"]
+
+[tool.setuptools.packages.find]
+include = ["credreview*"]

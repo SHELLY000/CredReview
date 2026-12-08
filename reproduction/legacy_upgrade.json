@@ -1,0 +1,10 @@
+{
+  "source_version": "0.1.0",
+  "tested_version": "0.1.2",
+  "institution_opening_and_registration_blocked_while_pending": true,
+  "browser_classification_second_auditor_confirmed": true,
+  "confirmed_institution_restriction_still_blocks_participation": true,
+  "original_link": 16,
+  "confirmation_sequence": 19,
+  "mixed_version_ledger_verified_through": 19
+}

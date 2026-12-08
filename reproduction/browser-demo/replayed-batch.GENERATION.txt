@@ -1,0 +1,16 @@
+replayed-batch.json 生成命令（重导于 2026-12-08，当前 0.1.2 代码）:
+
+  python -m credreview replay reproduction/browser-demo/evidence.json LIVE-TEST-1 ^
+    --signed reproduction/browser-demo/signed-checkpoint.json ^
+    --public reproduction/browser-demo/witness-public.pem ^
+    --out reproduction/browser-demo/replayed-batch.json
+
+（Linux/macOS 用反斜杠续行或写成一行。）
+
+说明:
+- 本产物原生成于漏-001 修复之前，state.challenge 残留了已被 audit2 重新授权（seq 20）取代的旧异议投影。
+  重导后 state 不再含 challenge 键（core.py project() 在新的 authorised 事件上清除挑战投影），
+  与现行代码语义一致；batch_events、validated_log_head、trusted_through 与旧产物逐字段相同。
+- 文件现含 CLI 写入的 "verification": "independent_signature_and_prefix" 字段（--signed/--public 校验通过）。
+- 同一目录的 verification.json / verified-case.json 未重导（不在本次派单范围）；
+  verify / replay / verify-case 三条链已用上列凭据复跑通过（exit 0）。

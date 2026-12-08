@@ -1,0 +1,51 @@
+test_full_noise_flips_every_finding (test_research.EvaluationNoiseTests.test_full_noise_flips_every_finding) ... ok
+test_zero_noise_matches_legacy_finding_and_draws_nothing (test_research.EvaluationNoiseTests.test_zero_noise_matches_legacy_finding_and_draws_nothing) ... ok
+test_paired_transition_counts_golden (test_research.IndependentReviewErrorGoldenTests.test_paired_transition_counts_golden) ... ok
+test_pairs_are_not_common_mode (test_research.IndependentReviewErrorGoldenTests.test_pairs_are_not_common_mode) ... ok
+test_two_batch_transition_counts_and_deltas (test_research.PairedAnalysisContractTests.test_two_batch_transition_counts_and_deltas) ... ok
+test_imperfect_review_error_is_common_mode_in_the_pairs (test_research.SimulationGoldenTests.test_imperfect_review_error_is_common_mode_in_the_pairs) ... ok
+test_paired_analysis_golden_for_stable_four (test_research.SimulationGoldenTests.test_paired_analysis_golden_for_stable_four) ... ok
+test_simulate_key_counts_for_seeds_0_and_1 (test_research.SimulationGoldenTests.test_simulate_key_counts_for_seeds_0_and_1) ... ok
+test_simulate_shape (test_research.SimulationGoldenTests.test_simulate_shape) ... ok
+test_random_tie_arm_resolves_proposal_ties_deterministically (test_research.TieBreakDeterminismTests.test_random_tie_arm_resolves_proposal_ties_deterministically) ... ok
+test_assessment_replacement_and_outcome_separation (test_workbench.WorkbenchTests.test_assessment_replacement_and_outcome_separation) ... ok
+test_browser_session_api_and_csrf (test_workbench.WorkbenchTests.test_browser_session_api_and_csrf) ... ok
+test_challenge_requires_third_auditor (test_workbench.WorkbenchTests.test_challenge_requires_third_auditor) ... ok
+test_checkpoint_detects_corruption_and_prefix (test_workbench.WorkbenchTests.test_checkpoint_detects_corruption_and_prefix) ... ok
+test_cli_replay_requires_checkpoint_or_allow_prefix (test_workbench.WorkbenchTests.test_cli_replay_requires_checkpoint_or_allow_prefix) ... Error: No external checkpoint was supplied, so a truncated ledger cannot be ruled out. Provide --signed with --public (or --checkpoint), or pass --allow-prefix to accept an internally consistent prefix-only result.
+ok
+test_closed_case_export_during_unsealed_voting (test_workbench.WorkbenchTests.test_closed_case_export_during_unsealed_voting) ... ok
+test_cookie_secure_is_deployment_level_not_host_header (test_workbench.WorkbenchTests.test_cookie_secure_is_deployment_level_not_host_header) ... ok
+test_data_environments_isolate_assessments_and_restrictions (test_workbench.WorkbenchTests.test_data_environments_isolate_assessments_and_restrictions) ... ok
+test_dismissed_revision_preserves_effective_assessment (test_workbench.WorkbenchTests.test_dismissed_revision_preserves_effective_assessment) ... ok
+test_evm_receipt_contract (test_workbench.WorkbenchTests.test_evm_receipt_contract) ... ok
+test_formal_restriction_stops_operational_registration (test_workbench.WorkbenchTests.test_formal_restriction_stops_operational_registration) ... ok
+test_integrity_requires_independent_confirmation (test_workbench.WorkbenchTests.test_integrity_requires_independent_confirmation) ... ok
+test_internal_shadow_only (test_workbench.WorkbenchTests.test_internal_shadow_only) ... ok
+test_legacy_migration_blocks_opening_and_release_until_confirmed (test_workbench.WorkbenchTests.test_legacy_migration_blocks_opening_and_release_until_confirmed) ... ok
+test_legacy_training_classification_reopens_institution_domain (test_workbench.WorkbenchTests.test_legacy_training_classification_reopens_institution_domain) ... ok
+test_login_is_rate_limited_per_account (test_workbench.WorkbenchTests.test_login_is_rate_limited_per_account) ... ok
+test_open_batch_response_hides_scope_token (test_workbench.WorkbenchTests.test_open_batch_response_hides_scope_token) ... ok
+test_orphan_integrity_event_is_rejected_on_verify_and_business_paths (test_workbench.WorkbenchTests.test_orphan_integrity_event_is_rejected_on_verify_and_business_paths) ... ok
+test_password_reset_is_traced_and_keeps_the_chain_valid (test_workbench.WorkbenchTests.test_password_reset_is_traced_and_keeps_the_chain_valid) ... ok
+test_reauthorised_case_clears_challenge_projection (test_workbench.WorkbenchTests.test_reauthorised_case_clears_challenge_projection) ... ok
+test_replay_accepts_legacy_weight_semantics_and_checks_new_snapshots (test_workbench.WorkbenchTests.test_replay_accepts_legacy_weight_semantics_and_checks_new_snapshots) ... ok
+test_replay_recomputes_weights_at_opening (test_workbench.WorkbenchTests.test_replay_recomputes_weights_at_opening) ... ok
+test_review_and_stale_authorisation (test_workbench.WorkbenchTests.test_review_and_stale_authorisation) ... ok
+test_roles_blindness_revision_budget (test_workbench.WorkbenchTests.test_roles_blindness_revision_budget) ... ok
+test_set_active_checks_role_before_self_reference (test_workbench.WorkbenchTests.test_set_active_checks_role_before_self_reference) ... ok
+test_tie_recusal_and_cancellation (test_workbench.WorkbenchTests.test_tie_recusal_and_cancellation) ... ok
+test_transition_counts_only_latest_substantive_ballots (test_workbench.WorkbenchTests.test_transition_counts_only_latest_substantive_ballots) ... ok
+test_transition_rejects_authorisation_policy_violations (test_workbench.WorkbenchTests.test_transition_rejects_authorisation_policy_violations) ... ok
+test_transition_rejects_direct_reassessment (test_workbench.WorkbenchTests.test_transition_rejects_direct_reassessment) ... ok
+test_transition_rejects_dismissal_without_pending_proposal (test_workbench.WorkbenchTests.test_transition_rejects_dismissal_without_pending_proposal) ... ok
+test_transition_rejects_duplicate_authorisation (test_workbench.WorkbenchTests.test_transition_rejects_duplicate_authorisation) ... ok
+test_transition_rejects_events_after_cancellation (test_workbench.WorkbenchTests.test_transition_rejects_events_after_cancellation) ... ok
+test_transition_rejects_orphan_and_mismatched_release (test_workbench.WorkbenchTests.test_transition_rejects_orphan_and_mismatched_release) ... ok
+test_transition_rejects_self_confirmed_revision (test_workbench.WorkbenchTests.test_transition_rejects_self_confirmed_revision) ... ok
+test_weight_snapshot_survives_json_reserialisation (test_workbench.WorkbenchTests.test_weight_snapshot_survives_json_reserialisation) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 12.744s
+
+OK

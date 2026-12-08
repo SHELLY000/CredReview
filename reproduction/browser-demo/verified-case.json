@@ -1,0 +1,404 @@
+{
+  "checkpoint": {
+    "format": "credreview-checkpoint-v1",
+    "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+    "seq": 33,
+    "head": "0f0644d76048902d638e964a00ccb3d2121bf6f808db20e66f6e1fe77036d9f7"
+  },
+  "events": [
+    {
+      "actor": "analyst",
+      "batch": "LIVE-TEST-2",
+      "commitment": "b8858ad02a782f58ec7089ac83dee1c4110bbbb32e24159fcd67195a40dace28",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "91cc600691057643ddcabc32d090beec",
+      "payload": {
+        "baseline": [
+          "LC-018"
+        ],
+        "budget_minor": 12000000,
+        "candidates": [
+          {
+            "amount_minor": 15000000,
+            "eligible": true,
+            "id": "LC-021",
+            "score": 2100,
+            "source": "DEMO-CASHFLOW-021"
+          },
+          {
+            "amount_minor": 10000000,
+            "eligible": true,
+            "id": "LC-018",
+            "score": 1800,
+            "source": "DEMO-CASHFLOW-018"
+          },
+          {
+            "amount_minor": 9000000,
+            "eligible": true,
+            "id": "LC-012",
+            "score": 1200,
+            "source": "DEMO-CASHFLOW-012"
+          }
+        ],
+        "currency": "CNY",
+        "data_class": "synthetic",
+        "domain": "working-capital",
+        "method": "slot-1-v2",
+        "mode": "equal",
+        "policy": "DEMO-RULE-v1",
+        "reviewers": [
+          "reviewer1",
+          "reviewer2",
+          "reviewer3"
+        ],
+        "scope_token": "67baabd4579baddecd06e077f9e334017fb9b41e09c17da276bee5e51abeddc8",
+        "title": "小微信贷 · 无充分证据的偏离",
+        "weights": {
+          "reviewer1": {
+            "effective": "91/90",
+            "mean": "70",
+            "n": 1,
+            "restricted": false,
+            "weight": "91/90"
+          },
+          "reviewer2": {
+            "effective": "1",
+            "mean": null,
+            "n": 0,
+            "restricted": false,
+            "weight": "1"
+          },
+          "reviewer3": {
+            "effective": "1",
+            "mean": null,
+            "n": 0,
+            "restricted": false,
+            "weight": "1"
+          }
+        }
+      },
+      "prev": "95fce7153aa5bab01a21df1454c41ca5ad0a69867c37588c40074cb7273714de",
+      "scope": "869a67b38eab85a107604e011322c29523d1d99b6fad0247bd854b803b54dfd9",
+      "seq": 27,
+      "timestamp": "2026-12-08T01:05:46.599+00:00",
+      "type": "batch_opened",
+      "v": 2,
+      "hash": "bc4311bf0e6d9a25784a32dcbf00718cca394f19ccf1f34180675683e43700e8"
+    },
+    {
+      "actor": "reviewer1",
+      "batch": "LIVE-TEST-2",
+      "commitment": "d40d4d62555441d4349457e0fb320b27b4b108cbfe42635a744876779ea7915f",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "898f2137be2e0a8d35fb9dee789a62c8",
+      "payload": {
+        "candidate": "LC-012",
+        "exception": true,
+        "reason": "主张优先考虑低分申请",
+        "reference": "DOC-2026-01",
+        "supersedes": null
+      },
+      "prev": "bc4311bf0e6d9a25784a32dcbf00718cca394f19ccf1f34180675683e43700e8",
+      "scope": "5280acf4678e7535f09a964afe2344bc5ad642982d7c2c5594de001b8d0954d8",
+      "seq": 28,
+      "timestamp": "2026-12-08T01:05:46.799+00:00",
+      "type": "ballot",
+      "v": 2,
+      "hash": "725e06642a0f291e1ce38b22f894c301fd9dfb3186b9ca475fd7ce0038ca34db"
+    },
+    {
+      "actor": "reviewer2",
+      "batch": "LIVE-TEST-2",
+      "commitment": "d3b811c5871d8ed26ae59c060336998ed991b752ead8bb4f71444e4363308d4f",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "0cc71231e306eac4701ef5fb79e7dcef",
+      "payload": {
+        "candidate": "LC-012",
+        "exception": true,
+        "reason": "同意另一委员的优先建议",
+        "reference": "DOC-2026-01",
+        "supersedes": null
+      },
+      "prev": "725e06642a0f291e1ce38b22f894c301fd9dfb3186b9ca475fd7ce0038ca34db",
+      "scope": "987bfc920d5fe06ac53c176cdb5fa4053201692bb16c4450ca6979fd8b871996",
+      "seq": 29,
+      "timestamp": "2026-12-08T01:05:46.998+00:00",
+      "type": "ballot",
+      "v": 2,
+      "hash": "0ebdbe162538cdca407664642fc2359a11127678991827889732238a4c7904e1"
+    },
+    {
+      "actor": "reviewer3",
+      "batch": "LIVE-TEST-2",
+      "commitment": "5dfd1ad0c319a085f0cb6e12b80929d50628fc2d5985fe720a114dca0fdaaf08",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "01a6972be6664b0e4d907f094f77fffc",
+      "payload": {
+        "candidate": "LC-018",
+        "exception": false,
+        "reason": "材料不足以偏离规则",
+        "reference": "DOC-2026-01",
+        "supersedes": null
+      },
+      "prev": "0ebdbe162538cdca407664642fc2359a11127678991827889732238a4c7904e1",
+      "scope": "976411030fea0de0fb43bcc6346d4b14f0463df301b16661d16a812a948374a1",
+      "seq": 30,
+      "timestamp": "2026-12-08T01:05:47.164+00:00",
+      "type": "ballot",
+      "v": 2,
+      "hash": "de38b1e0ec52c0d27b82e5692fa820ac369ece1a6e6c82024b060e1c56b03eda"
+    },
+    {
+      "actor": "analyst",
+      "batch": "LIVE-TEST-2",
+      "commitment": "f10ae54c362bbda27c6757bdf44fd4c29449ecd9ce2067ee539e9bf512e25778",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "111577f833482f8a519b50bc2cf24054",
+      "payload": {
+        "adaptive": {
+          "candidate": "LC-012",
+          "leaders": [
+            "LC-012"
+          ],
+          "scores": {
+            "LC-012": "181/90",
+            "LC-018": "1"
+          }
+        },
+        "equal": {
+          "candidate": "LC-012",
+          "leaders": [
+            "LC-012"
+          ],
+          "scores": {
+            "LC-012": "2",
+            "LC-018": "1"
+          }
+        },
+        "mode": "equal",
+        "proposed": "LC-012"
+      },
+      "prev": "de38b1e0ec52c0d27b82e5692fa820ac369ece1a6e6c82024b060e1c56b03eda",
+      "scope": "323fb674a227b86bf45bb000e9e0726b60247ebc5a4e236e8b49f3284827e10b",
+      "seq": 31,
+      "timestamp": "2026-12-08T01:05:47.331+00:00",
+      "type": "tallied",
+      "v": 2,
+      "hash": "da96626a5b8a3b94a23135692fc72c67a390e7871724a29623ecaba0dda88a3a"
+    },
+    {
+      "actor": "audit1",
+      "batch": "LIVE-TEST-2",
+      "commitment": "20efd6c9ba2c09254a4575de6e0b86a686aba5a9d4a92377ff05e4816834580d",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "5686b6c74c6659de302e7da10601a850",
+      "payload": {
+        "action": "correct",
+        "candidate": "LC-018",
+        "reason": "独立核对未发现支持偏离的材料",
+        "reference": "INDEPENDENT-003"
+      },
+      "prev": "da96626a5b8a3b94a23135692fc72c67a390e7871724a29623ecaba0dda88a3a",
+      "scope": "c04a16c64463f2cac0ca34307d19d0420edc6ff6d42d87ac822a413b51d677c3",
+      "seq": 32,
+      "timestamp": "2026-12-08T01:05:47.531+00:00",
+      "type": "authorised",
+      "v": 2,
+      "hash": "19639e6e14348bdd63a79d0da80025dcce8e4872a74da339946ecd99f169ecb7"
+    },
+    {
+      "actor": "analyst",
+      "batch": "LIVE-TEST-2",
+      "commitment": "940856554f8d0938a3c0b4ea67f70f2b6d90ba1a2a1c092e6f2c88271c4183be",
+      "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+      "nonce": "73914a5624c52f498465dd5927eac811",
+      "payload": {
+        "authorisation": 32,
+        "candidate": "LC-018",
+        "reference": "CREDIT-REG-002"
+      },
+      "prev": "19639e6e14348bdd63a79d0da80025dcce8e4872a74da339946ecd99f169ecb7",
+      "scope": "f4eda57fb0a92c7b23caa7f2aa346d93cdde36e558c990b1343cacbfbea8f514",
+      "seq": 33,
+      "timestamp": "2026-12-08T01:05:47.698+00:00",
+      "type": "released",
+      "v": 2,
+      "hash": "0f0644d76048902d638e964a00ccb3d2121bf6f808db20e66f6e1fe77036d9f7"
+    }
+  ],
+  "state": {
+    "baseline": [
+      "LC-018"
+    ],
+    "budget_minor": 12000000,
+    "candidates": [
+      {
+        "amount_minor": 15000000,
+        "eligible": true,
+        "id": "LC-021",
+        "score": 2100,
+        "source": "DEMO-CASHFLOW-021"
+      },
+      {
+        "amount_minor": 10000000,
+        "eligible": true,
+        "id": "LC-018",
+        "score": 1800,
+        "source": "DEMO-CASHFLOW-018"
+      },
+      {
+        "amount_minor": 9000000,
+        "eligible": true,
+        "id": "LC-012",
+        "score": 1200,
+        "source": "DEMO-CASHFLOW-012"
+      }
+    ],
+    "currency": "CNY",
+    "data_class": "synthetic",
+    "domain": "working-capital",
+    "method": "slot-1-v2",
+    "mode": "equal",
+    "policy": "DEMO-RULE-v1",
+    "reviewers": [
+      "reviewer1",
+      "reviewer2",
+      "reviewer3"
+    ],
+    "scope_token": "67baabd4579baddecd06e077f9e334017fb9b41e09c17da276bee5e51abeddc8",
+    "title": "小微信贷 · 无充分证据的偏离",
+    "weights": {
+      "reviewer1": {
+        "effective": "91/90",
+        "mean": "70",
+        "n": 1,
+        "restricted": false,
+        "weight": "91/90"
+      },
+      "reviewer2": {
+        "effective": "1",
+        "mean": null,
+        "n": 0,
+        "restricted": false,
+        "weight": "1"
+      },
+      "reviewer3": {
+        "effective": "1",
+        "mean": null,
+        "n": 0,
+        "restricted": false,
+        "weight": "1"
+      }
+    },
+    "id": "LIVE-TEST-2",
+    "opened_at": "2026-12-08T01:05:46.599+00:00",
+    "phase": "released",
+    "votes": {
+      "reviewer1": {
+        "candidate": "LC-012",
+        "exception": true,
+        "reason": "主张优先考虑低分申请",
+        "reference": "DOC-2026-01",
+        "supersedes": null,
+        "seq": 28,
+        "time": "2026-12-08T01:05:46.799+00:00"
+      },
+      "reviewer2": {
+        "candidate": "LC-012",
+        "exception": true,
+        "reason": "同意另一委员的优先建议",
+        "reference": "DOC-2026-01",
+        "supersedes": null,
+        "seq": 29,
+        "time": "2026-12-08T01:05:46.998+00:00"
+      },
+      "reviewer3": {
+        "candidate": "LC-018",
+        "exception": false,
+        "reason": "材料不足以偏离规则",
+        "reference": "DOC-2026-01",
+        "supersedes": null,
+        "seq": 30,
+        "time": "2026-12-08T01:05:47.164+00:00"
+      }
+    },
+    "votes_history": {
+      "reviewer1": [
+        {
+          "candidate": "LC-012",
+          "exception": true,
+          "reason": "主张优先考虑低分申请",
+          "reference": "DOC-2026-01",
+          "supersedes": null,
+          "seq": 28,
+          "time": "2026-12-08T01:05:46.799+00:00"
+        }
+      ],
+      "reviewer2": [
+        {
+          "candidate": "LC-012",
+          "exception": true,
+          "reason": "同意另一委员的优先建议",
+          "reference": "DOC-2026-01",
+          "supersedes": null,
+          "seq": 29,
+          "time": "2026-12-08T01:05:46.998+00:00"
+        }
+      ],
+      "reviewer3": [
+        {
+          "candidate": "LC-018",
+          "exception": false,
+          "reason": "材料不足以偏离规则",
+          "reference": "DOC-2026-01",
+          "supersedes": null,
+          "seq": 30,
+          "time": "2026-12-08T01:05:47.164+00:00"
+        }
+      ]
+    },
+    "tallies": {
+      "adaptive": {
+        "candidate": "LC-012",
+        "leaders": [
+          "LC-012"
+        ],
+        "scores": {
+          "LC-012": "181/90",
+          "LC-018": "1"
+        }
+      },
+      "equal": {
+        "candidate": "LC-012",
+        "leaders": [
+          "LC-012"
+        ],
+        "scores": {
+          "LC-012": "2",
+          "LC-018": "1"
+        }
+      },
+      "mode": "equal",
+      "proposed": "LC-012"
+    },
+    "authorisation": {
+      "actor": "audit1",
+      "seq": 32,
+      "action": "correct",
+      "candidate": "LC-018",
+      "reason": "独立核对未发现支持偏离的材料",
+      "reference": "INDEPENDENT-003"
+    },
+    "release": {
+      "actor": "analyst",
+      "authorisation": 32,
+      "candidate": "LC-018",
+      "reference": "CREDIT-REG-002"
+    },
+    "assessments": {},
+    "pending_assessments": {},
+    "outcomes": []
+  },
+  "trusted_through": 33,
+  "all_disclosed_events_witnessed": true
+}

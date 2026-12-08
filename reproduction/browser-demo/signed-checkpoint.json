@@ -1,0 +1,9 @@
+{
+  "checkpoint": {
+    "format": "credreview-checkpoint-v1",
+    "deployment": "10fd4f15f19846c5bdb5a53eb13c50c7",
+    "seq": 33,
+    "head": "0f0644d76048902d638e964a00ccb3d2121bf6f808db20e66f6e1fe77036d9f7"
+  },
+  "signature": "O8c3zhED18tIU0YmyPyqEBBJ3LAF6mZqbYnUEG4Dqhd0+MRWhd50CeJnO88L2GTwyY6dlCnKuXg9WaImv3/sDA=="
+}

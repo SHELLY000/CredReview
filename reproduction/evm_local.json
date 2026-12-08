@@ -1,0 +1,13 @@
+{
+  "environment": "disposable local Ganache chain",
+  "node": "Ganache/v7.9.2/EthereumJS TestRPC/v7.9.2/ethereum-js",
+  "checkpoint_events": 9,
+  "verification": {
+    "chain": 31337,
+    "hash": "0xf88227faca0381c0ab51cd5fe9843bf98514bf06251a00c0fbefb83ae0697645",
+    "block": 1,
+    "confirmations": 2,
+    "sender": "0x90f8bf6a479f320ead074411a4b0e7944ea8c9c1",
+    "digest": "0xe8831d4f44f2c6fe8da3c08fde50fba204fb8b1dcf21ab6dac1396081ebd5991"
+  }
+}
