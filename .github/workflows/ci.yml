@@ -1,1 +1,31 @@
-1
+name: CI
+on: [push, pull_request]
+jobs:
+  unittest:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        env:
+          GIT_DEFAULT_HASH: sha256
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install ".[test]"
+      - run: python -m unittest discover -s tests -v
+      - run: credreview evaluate --out reproduction-output
+      - name: Compare the fresh summary with the published reproduction
+        run: python tests/compare_summary.py reproduction-output/summary.json reproduction/summary.json
+      - name: Test the packaged Windows launcher
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium
+          python -m pip wheel --no-deps --wheel-dir dist .
+          ./tests/check_windows.ps1
+
