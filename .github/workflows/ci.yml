@@ -18,12 +18,15 @@ jobs:
       - run: credreview evaluate --out reproduction-output
       - name: Compare the fresh summary with the published reproduction
         run: python tests/compare_summary.py reproduction-output/summary.json reproduction/summary.json
+      - name: Replay and compare the matched 3-to-1 experiment
+        run: |
+          credreview experiment-3to1 --out three-to-one-output
+          python tests/compare_summary.py three-to-one-output/summary.json reproduction/experiment_3to1.json
       - name: Test the packaged Windows launcher
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           python -m pip install playwright
           python -m playwright install chromium
-          python -m pip wheel --no-deps --wheel-dir dist .
           ./tests/check_windows.ps1
 
