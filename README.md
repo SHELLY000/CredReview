@@ -1,5 +1,7 @@
 # CredReview
 
+[![Zenodo DOI](https://zenodo.org/badge/github/1488484696.svg)](https://doi.org/10.5281/zenodo.25039897)
+
 CredReview is an authenticated, self-hosted workbench for reviewing credit-ranking exceptions. Risk and audit teams can freeze a shortlist and its policy reference, collect independent votes, authorize or correct a recommendation, and export evidence for later replay. Researchers can run paired comparisons of fixed and evidence-updated panel weights. The workbench makes one priority allocation per batch and registers an approved recommendation in its own log.
 
 ## Start
@@ -57,6 +59,16 @@ Authorised auditors can export a complete bundle, a minimal checkpoint, or a clo
 - [Bundled data provenance and licence](credreview/examples/DATA_LICENSE.md)
 - [Reproduction outputs](reproduction/summary.json)
 
-Version 0.1.1 is an MIT-licensed release candidate for research and controlled internal shadow use. The public repository (`https://github.com/SHELLY000/CredReview`) and author details (Li Zhou, ORCID 0000-0002-4024-2552) are recorded in [CITATION.cff](CITATION.cff); an immutable release URL and a Zenodo DOI remain to be added before a formal submission. Use the wheel supplied with the public release when upgrading from an earlier development build that used the same version number. For an existing manual installation, use a fresh virtual environment or reinstall that wheel with `python -m pip install --force-reinstall dist/credreview_workbench-0.1.1-py3-none-any.whl`.
+## Cite CredReview
+
+CredReview 0.1.1 is an MIT-licensed release for research and controlled internal shadow use. Use the version DOI to cite the archived software and reproduce results from this release. [CredReview 0.1.1 on Zenodo](https://doi.org/10.5281/zenodo.25039898)
+
+The archive corresponds to the published GitHub tag. [`v.0.1.1` on GitHub](https://github.com/SHELLY000/CredReview/tree/v.0.1.1)
+
+The repository badge follows the latest archived release. [Citation metadata](CITATION.cff)
+
+## Upgrade an existing installation
+
+Use the wheel supplied with the public release when upgrading from an earlier development build that used the same version number. For an existing manual installation, use a fresh virtual environment or reinstall that wheel with `python -m pip install --force-reinstall dist/credreview_workbench-0.1.1-py3-none-any.whl`.
 
 When upgrading a database with active unclassified restrictions from 0.1.0, the relevant institutional domain pauses opening and registration. Assessments carrying a source label enter the weights of same-class batches; unlabelled 0.1.0 assessments do not feed new-batch weights (they remain auditable in the unfiltered ledger view). See [migration and Windows acceptance](docs/operations.md#migrate-an-existing-database).
