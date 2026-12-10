@@ -85,6 +85,8 @@ def cli():
     evm.add_argument("--confirmations", type=int, default=12)
     research = sub.add_parser("evaluate", help="Run the included replay experiments")
     research.add_argument("--out", default="reproduction-output")
+    matched = sub.add_parser("experiment-3to1", help="Replay a synthetic matched 3-to-1 governance experiment")
+    matched.add_argument("--out", default="three-to-one-output")
     args = parser.parse_args()
     try:
         run(args)
@@ -176,6 +178,9 @@ def run(args):
         point = verify_signature(read_json(args.signed), args.public)
         result = verify_evm(point, args.tx, args.chain, args.sender, args.confirmations, rpc_client(args.rpc))
         print(json.dumps(result, indent=2))
+    elif args.command == "experiment-3to1":
+        from .experiment_3to1 import run_experiment
+        print(json.dumps(run_experiment(Path(args.out)), indent=2))
     elif args.command == "evaluate":
         from .research import run_experiments
         result = run_experiments(Path(args.out))

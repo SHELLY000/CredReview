@@ -13,8 +13,8 @@ from unittest import mock
 from fastapi.testclient import TestClient
 
 from credreview.audit import replay_batch, verify_case_packet
-from credreview.core import (RuleError, Store, WEIGHT_FORMULA, reliability, reliability_legacy,
-                             validate_transitions, verify_bundle)
+from credreview.core import (RuleError, Store, WEIGHT_FORMULA, ZERO_SCORED_WEIGHT_FORMULA,
+                             reliability, reliability_legacy, validate_transitions, verify_bundle)
 from credreview.evidence import anchor_digest, make_keys, sign_checkpoint, verify_evm, verify_signature
 from credreview.research import DEMO_PASSWORD, PANEL, configure, training_batch
 from credreview.web import create_app
@@ -130,14 +130,17 @@ class WorkbenchTests(unittest.TestCase):
         confirmation = {**revision, "action":"confirm", "proposal":proposal["seq"]}
         with self.assertRaisesRegex(RuleError, "second assessor"):
             self.store.assess("audit3", "B1", confirmation)
-        self.store.assess("audit2", "B1", confirmation)
+        unresolved = self.store.assess("audit2", "B1", confirmation)
         with self.store.tx() as db:
-            # COR-003 behaviour change: "indeterminate" now folds into the weight
-            # denominator at the lowest merit score instead of being dropped, so n
-            # stays 1 (mean "0") instead of falling to 0.
             final = reliability(self.store.history(db), "working-capital", PANEL[0])
-            self.assertEqual(final["n"], 1)
-            self.assertEqual(final["mean"], "0")
+        self.assertEqual((final["n"], final["mean"], final["weight"]), (0, None, "1"))
+        self.assertEqual(self.store.batch("audit3", "B1")["assessments"][PANEL[0]]["finding"], "indeterminate")
+        new_evidence = {**payload, "finding": "supported", "supersedes": unresolved["seq"],
+                        "reason": "Independent documents establish the original premise", "reference": "FIND-3"}
+        proposal = self.store.assess("audit3", "B1", new_evidence)
+        self.store.assess("audit2", "B1", {**new_evidence, "action":"confirm", "proposal":proposal["seq"]})
+        next_batch = self.store.open_batch("analyst", training_batch("B2", "After evidence is verified"))
+        self.assertEqual(next_batch["payload"]["weights"][PANEL[0]]["effective"], "37/36")
 
     def test_integrity_requires_independent_confirmation(self):
         original = self.store.integrity("audit1", {"action": "propose", "reviewer": PANEL[0],
@@ -503,11 +506,7 @@ class WorkbenchTests(unittest.TestCase):
         with self.store.tx(write=True) as db:
             self.store.append(db, "analyst", "batch_opened", batch_id, payload)
 
-    def test_replay_accepts_legacy_weight_semantics_and_checks_new_snapshots(self):
-        # COR2-001: a pre-COR-003 snapshot records {n:0, weight:"1"} where the
-        # current formula reconstructs {n:1, weight:"35/36"}. Replay must accept
-        # the legacy reconstruction for unmarked snapshots, while a snapshot that
-        # declares the current formula version is still compared strictly.
+    def test_replay_respects_weight_formula_for_old_and_new_snapshots(self):
         self.tally()
         self.register(self.authorise()["seq"])
         self.store.assess("audit2", "B1", {"reviewer": PANEL[0], "finding": "indeterminate",
@@ -517,19 +516,33 @@ class WorkbenchTests(unittest.TestCase):
             history = self.store.history(db)
         legacy = {name: reliability_legacy(history, "working-capital", name, "synthetic")
                   for name in PANEL[:3]}
-        current = reliability(history, "working-capital", PANEL[0], "synthetic")
+        previous = {name: reliability(history, "working-capital", name, "synthetic",
+                                      formula=ZERO_SCORED_WEIGHT_FORMULA) for name in PANEL[:3]}
+        current = {name: reliability(history, "working-capital", name, "synthetic")
+                   for name in PANEL[:3]}
         self.assertEqual((legacy[PANEL[0]]["n"], legacy[PANEL[0]]["weight"]), (0, "1"))
-        self.assertEqual((current["n"], current["weight"]), (1, "35/36"))
+        self.assertEqual((previous[PANEL[0]]["n"], previous[PANEL[0]]["weight"]), (1, "35/36"))
+        self.assertEqual((current[PANEL[0]]["n"], current[PANEL[0]]["weight"]), (0, "1"))
         self.append_snapshot_batch("OLD", legacy)
-        self.append_snapshot_batch("TAMPER", legacy, WEIGHT_FORMULA)
-        for case in ("OLD", "TAMPER"):
+        self.append_snapshot_batch("OLD-ZERO", previous)
+        self.append_snapshot_batch("V2", previous, ZERO_SCORED_WEIGHT_FORMULA)
+        self.append_snapshot_batch("V3", current, WEIGHT_FORMULA)
+        self.append_snapshot_batch("V3-TAMPER", previous, WEIGHT_FORMULA)
+        self.append_snapshot_batch("V2-TAMPER", current, ZERO_SCORED_WEIGHT_FORMULA)
+        self.append_snapshot_batch("UNKNOWN", current, "unknown-formula")
+        for case in ("OLD", "OLD-ZERO", "V2", "V3", "V3-TAMPER", "V2-TAMPER", "UNKNOWN"):
             self.store.cancel("analyst", case, {"reason": "Close the replay fixture"})
         bundle = self.store.export("audit1")
-        result = replay_batch(bundle, "OLD")
-        self.assertTrue(result["opening_weights_recalculated"])
-        self.assertEqual(result["state"]["weights"][PANEL[0]]["n"], 0)
-        with self.assertRaisesRegex(RuleError, "Recorded weights"):
-            replay_batch(bundle, "TAMPER")
+        for case, count in (("OLD", 0), ("OLD-ZERO", 1), ("V2", 1), ("V3", 0)):
+            with self.subTest(case=case):
+                result = replay_batch(bundle, case)
+                self.assertTrue(result["opening_weights_recalculated"])
+                self.assertEqual(result["state"]["weights"][PANEL[0]]["n"], count)
+        for case in ("V3-TAMPER", "V2-TAMPER"):
+            with self.subTest(case=case), self.assertRaisesRegex(RuleError, "Recorded weights"):
+                replay_batch(bundle, case)
+        with self.assertRaisesRegex(RuleError, "Unknown opening weight formula"):
+            replay_batch(bundle, "UNKNOWN")
 
     # --- COR2-002/SEC2-003: orphan integrity references --------------------
 

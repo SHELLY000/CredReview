@@ -347,6 +347,7 @@ function assessmentView(b, auditor) {
     const eligible = Object.fromEntries(Object.entries(b.votes).filter(([,v]) => v.candidate).map(([name]) => [name,name]));
     result += card("登记判断证据", form("assess", `<div class="formgrid">${select("审批委员", "reviewer", eligible)}
       ${select("评价结论", "finding", FINDING, "indeterminate")}</div>` +
+      '<small>证据不足的结论仍会留痕。按现行规则，该结论暂不计入新批次的委员权重。</small>' +
       note("先写明这次判断如何被验证") + source("独立证据编号。已有评价时，此操作提交待确认的修订") + submit("登记／提出修订")));
     const pending = Object.fromEntries(Object.entries(b.pending_assessments ?? {})
       .filter(([,record]) => record.actor !== ui.user.name).map(([name, record]) =>

@@ -6,7 +6,9 @@ Push-Location $repo
 try {
   New-Item -ItemType Directory -Path $base, (Join-Path $base "dist") | Out-Null
   Copy-Item Start_Training_Windows.cmd $base
-  Copy-Item dist/credreview_workbench-*.whl (Join-Path $base "dist")
+  $version = python -c "from credreview import __version__; print(__version__)"
+  if ($LASTEXITCODE -ne 0) { throw "Could not read the expected software version." }
+  Copy-Item "dist/credreview_workbench-${version}-py3-none-any.whl" (Join-Path $base "dist")
   $db = Join-Path $base "training.sqlite3"
   python -m credreview --db $db demo
   if ($LASTEXITCODE -ne 0) { throw "Could not initialise the Windows smoke workspace." }
@@ -16,7 +18,7 @@ try {
     if ($server.HasExited) { break }
     try {
       $health = Invoke-RestMethod -Uri 'http://127.0.0.1:8765/api/health' -TimeoutSec 2
-      $healthy = $health.version -eq "0.1.2"
+      $healthy = $health.version -eq $version
       if ($healthy) { break }
     } catch {
       Start-Sleep -Seconds 2

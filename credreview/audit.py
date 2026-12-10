@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import re
 
-from .core import (EVENT_FIELDS, GENESIS, HISTORY_EVENTS, OPAQUE_HEADER, SCOPED_METHOD,
-                   WEIGHT_FORMULA, event_digest, identifier, integer, project, reliability,
-                   reliability_legacy, require, scope_mark, sha, tally, validate_transitions,
+from .core import (EVENT_FIELDS, GENESIS, HISTORY_EVENTS, LEGACY_WEIGHT_FORMULA, OPAQUE_HEADER,
+                   SCOPED_METHOD, ZERO_SCORED_WEIGHT_FORMULA, event_digest, identifier, integer,
+                   project, reliability, require, scope_mark, sha, tally, validate_transitions,
                    verify_bundle)
 
 CASE_FORMAT = "credreview-case-evidence-v1"
@@ -107,21 +107,16 @@ def replay_batch(bundle, batch_id, checkpoint=None):
     if recalculated:
         history = [event for event in bundle["events"][:opened["seq"]-1]
                    if event["type"] in HISTORY_EVENTS]
-        weights = {name: reliability(history, state["domain"], name, state["data_class"])
-                   for name in state["reviewers"]}
-        recorded = state["weights"]
-        if state.get("weight_formula") == WEIGHT_FORMULA:
-            # Snapshots written under a declared formula version compare strictly.
-            require(recorded == weights,
-                    "Recorded weights differ from the reconstructed opening snapshot")
-        else:
-            # COR2-001: snapshots without a formula marker predate the current
-            # semantics and may follow either the present rule or the pre-COR-003
-            # rule (indeterminate findings excluded from n and the numerator).
-            legacy = {name: reliability_legacy(history, state["domain"], name, state["data_class"])
-                      for name in state["reviewers"]}
-            require(recorded == weights or recorded == legacy,
-                    "Recorded weights differ from the reconstructed opening snapshot")
+        declared = state.get("weight_formula")
+        # Unmarked snapshots may follow either of the two historical rules.
+        formulas = (LEGACY_WEIGHT_FORMULA, ZERO_SCORED_WEIGHT_FORMULA) if declared is None else (declared,)
+        candidates = (
+            {name: reliability(history, state["domain"], name, state["data_class"], formula=formula)
+             for name in state["reviewers"]}
+            for formula in formulas
+        )
+        require(any(state["weights"] == weights for weights in candidates),
+                "Recorded weights differ from the reconstructed opening snapshot")
     actual = state["tallies"]
     if actual:
         require(actual["equal"] == tally(state["votes"]) and

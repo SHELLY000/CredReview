@@ -29,9 +29,9 @@ MAX_REVIEWERS = 15
 PAYMENT_CODES = {"performing", "late", "default", "unknown"}
 DATA_CLASSES = ("internal-pseudonymous", "public-historical", "synthetic")
 SCOPED_METHOD = "slot-1-v2"
-# COR2-001: version marker for the opening weight formula. Snapshots recorded
-# before this field existed may follow the pre-COR-003 semantics as well.
-WEIGHT_FORMULA = "merit-v2"
+WEIGHT_FORMULA = "merit-v3"
+ZERO_SCORED_WEIGHT_FORMULA = "merit-v2"
+LEGACY_WEIGHT_FORMULA = "merit-v1"
 OPAQUE_HEADER = ("v", "seq", "deployment", "prev", "scope", "commitment")
 INTEGRITY_EVENTS = ("integrity_proposed", "integrity_confirmed",
                     "integrity_restore_proposed", "integrity_restored")
@@ -182,8 +182,10 @@ def pending_legacy_restrictions(events):
     return pending
 
 
-def reliability(events, domain, user, data_class=None):
-    """Latest admissible finding per ballot, plus a separate integrity restriction."""
+def reliability(events, domain, user, data_class=None, *, formula=WEIGHT_FORMULA):
+    """Latest decisive finding per ballot, plus a separate integrity restriction."""
+    require(formula in (WEIGHT_FORMULA, ZERO_SCORED_WEIGHT_FORMULA, LEGACY_WEIGHT_FORMULA),
+            "Unknown opening weight formula")
     points = {}
     open_restrictions = {}
     batch_classes = {}
@@ -198,9 +200,14 @@ def reliability(events, domain, user, data_class=None):
         if payload.get("domain") != domain or payload.get("reviewer") != user:
             continue
         if event["type"] == "assessed":
-            # Indeterminate findings fold into the denominator at the lowest merit
-            # score so a reviewer cannot shrink n by pleading insufficient evidence.
-            points[event["batch"]] = MERIT_POINTS.get(payload["finding"], MERIT_POINTS["material_error"])
+            finding = payload["finding"]
+            if finding in MERIT_POINTS:
+                points[event["batch"]] = MERIT_POINTS[finding]
+            elif formula == ZERO_SCORED_WEIGHT_FORMULA:
+                points[event["batch"]] = MERIT_POINTS["material_error"]
+            elif formula == WEIGHT_FORMULA:
+                # A confirmed indeterminate revision supersedes any earlier grade.
+                points.pop(event["batch"], None)
         elif event["type"] == "integrity_confirmed":
             open_restrictions[payload["proposal"]] = True
         elif event["type"] == "integrity_restored":
@@ -215,40 +222,8 @@ def reliability(events, domain, user, data_class=None):
 
 
 def reliability_legacy(events, domain, user, data_class=None):
-    """Pre-COR-003 weight semantics: indeterminate findings are dropped.
-
-    Legacy ledgers recorded their opening snapshots before indeterminate
-    findings were folded into the denominator at the lowest merit score; under
-    those semantics such findings count toward neither n nor the numerator.
-    Kept only so replay can recalculate old snapshots (COR2-001).
-    """
-    points = {}
-    open_restrictions = {}
-    batch_classes = {}
-    for event in events:
-        payload = event["payload"]
-        if event["type"] == "batch_opened":
-            batch_classes[event["batch"]] = payload.get("data_class")
-            continue
-        event_class = payload.get("data_class", batch_classes.get(event["batch"]))
-        if data_class is not None and event_class != data_class:
-            continue
-        if payload.get("domain") != domain or payload.get("reviewer") != user:
-            continue
-        if event["type"] == "assessed":
-            if payload.get("finding") in MERIT_POINTS:
-                points[event["batch"]] = MERIT_POINTS[payload["finding"]]
-        elif event["type"] == "integrity_confirmed":
-            open_restrictions[payload.get("proposal")] = True
-        elif event["type"] == "integrity_restored":
-            open_restrictions.pop(payload.get("proposal"), None)
-    grades = list(points.values())
-    n = len(grades)
-    weight = Fraction(1) + Fraction(sum(grades) - 50*n, 200*(n+8))
-    restricted = bool(open_restrictions)
-    return {"n": n, "mean": str(Fraction(sum(grades), n)) if n else None, "weight": str(weight),
-            "effective": str(min(weight, Fraction(3, 4)) if restricted else weight),
-            "restricted": restricted}
+    """Reconstruct the original weight rule, which skipped uncertainty events."""
+    return reliability(events, domain, user, data_class, formula=LEGACY_WEIGHT_FORMULA)
 
 
 def project(events):

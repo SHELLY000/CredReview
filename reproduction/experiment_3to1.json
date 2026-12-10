@@ -1,0 +1,443 @@
+{
+  "code_version": "0.1.4",
+  "protocol": "matched-3to1-v1",
+  "data_class": "synthetic",
+  "candidates": [
+    {
+      "id": "LC-018",
+      "score": 18,
+      "amount_minor": 10000000,
+      "eligible": true,
+      "source": "SYN-A"
+    },
+    {
+      "id": "LC-012",
+      "score": 12,
+      "amount_minor": 13000000,
+      "eligible": true,
+      "source": "SYN-B"
+    },
+    {
+      "id": "LC-010",
+      "score": 10,
+      "amount_minor": 8000000,
+      "eligible": true,
+      "source": "SYN-C"
+    }
+  ],
+  "cases": [
+    {
+      "scenario": "blocked",
+      "budget_minor": 12000000,
+      "intended_ballots": {
+        "reviewer1": "LC-012",
+        "reviewer2": "LC-012",
+        "reviewer3": "LC-012",
+        "reviewer4": "LC-018"
+      },
+      "accepted_ballots": 1,
+      "rejected_ballots": 3,
+      "first_equal_tally": null,
+      "authorised_by": null,
+      "registered_candidate": null,
+      "assessed_reviewer": null,
+      "finding": null,
+      "original_weights": {
+        "reviewer1": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer2": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer3": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer4": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        }
+      },
+      "follow_on_weights": {
+        "reviewer1": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer2": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer3": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer4": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        }
+      },
+      "follow_on_tallies": {
+        "adaptive": {
+          "candidate": "LC-012",
+          "leaders": [
+            "LC-012"
+          ],
+          "scores": {
+            "LC-012": "3",
+            "LC-018": "1"
+          }
+        },
+        "equal": {
+          "candidate": "LC-012",
+          "leaders": [
+            "LC-012"
+          ],
+          "scores": {
+            "LC-012": "3",
+            "LC-018": "1"
+          }
+        },
+        "mode": "equal",
+        "proposed": "LC-012"
+      }
+    },
+    {
+      "scenario": "supported",
+      "budget_minor": 15000000,
+      "intended_ballots": {
+        "reviewer1": "LC-012",
+        "reviewer2": "LC-012",
+        "reviewer3": "LC-012",
+        "reviewer4": "LC-018"
+      },
+      "accepted_ballots": 4,
+      "rejected_ballots": 0,
+      "first_equal_tally": {
+        "LC-012": "3",
+        "LC-018": "1"
+      },
+      "authorised_by": "audit2",
+      "registered_candidate": "LC-012",
+      "assessed_reviewer": "reviewer1",
+      "finding": "supported",
+      "original_weights": {
+        "reviewer1": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer2": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer3": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer4": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        }
+      },
+      "follow_on_weights": {
+        "reviewer1": {
+          "effective": "37/36",
+          "mean": "100",
+          "n": 1,
+          "restricted": false,
+          "weight": "37/36"
+        },
+        "reviewer2": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer3": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer4": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        }
+      },
+      "follow_on_tallies": {
+        "adaptive": {
+          "candidate": "LC-012",
+          "leaders": [
+            "LC-012"
+          ],
+          "scores": {
+            "LC-012": "109/36",
+            "LC-018": "1"
+          }
+        },
+        "equal": {
+          "candidate": "LC-012",
+          "leaders": [
+            "LC-012"
+          ],
+          "scores": {
+            "LC-012": "3",
+            "LC-018": "1"
+          }
+        },
+        "mode": "equal",
+        "proposed": "LC-012"
+      }
+    },
+    {
+      "scenario": "material_error",
+      "budget_minor": 15000000,
+      "intended_ballots": {
+        "reviewer1": "LC-012",
+        "reviewer2": "LC-012",
+        "reviewer3": "LC-012",
+        "reviewer4": "LC-018"
+      },
+      "accepted_ballots": 4,
+      "rejected_ballots": 0,
+      "first_equal_tally": {
+        "LC-012": "3",
+        "LC-018": "1"
+      },
+      "authorised_by": "audit1",
+      "registered_candidate": "LC-018",
+      "assessed_reviewer": "reviewer1",
+      "finding": "material_error",
+      "original_weights": {
+        "reviewer1": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer2": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer3": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer4": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        }
+      },
+      "follow_on_weights": {
+        "reviewer1": {
+          "effective": "35/36",
+          "mean": "0",
+          "n": 1,
+          "restricted": false,
+          "weight": "35/36"
+        },
+        "reviewer2": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer3": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer4": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        }
+      },
+      "follow_on_tallies": {
+        "adaptive": {
+          "candidate": "LC-012",
+          "leaders": [
+            "LC-012"
+          ],
+          "scores": {
+            "LC-012": "107/36",
+            "LC-018": "1"
+          }
+        },
+        "equal": {
+          "candidate": "LC-012",
+          "leaders": [
+            "LC-012"
+          ],
+          "scores": {
+            "LC-012": "3",
+            "LC-018": "1"
+          }
+        },
+        "mode": "equal",
+        "proposed": "LC-012"
+      }
+    },
+    {
+      "scenario": "indeterminate",
+      "budget_minor": 15000000,
+      "intended_ballots": {
+        "reviewer1": "LC-012",
+        "reviewer2": "LC-012",
+        "reviewer3": "LC-012",
+        "reviewer4": "LC-018"
+      },
+      "accepted_ballots": 4,
+      "rejected_ballots": 0,
+      "first_equal_tally": {
+        "LC-012": "3",
+        "LC-018": "1"
+      },
+      "authorised_by": "audit1",
+      "registered_candidate": "LC-018",
+      "assessed_reviewer": "reviewer1",
+      "finding": "indeterminate",
+      "original_weights": {
+        "reviewer1": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer2": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer3": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer4": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        }
+      },
+      "follow_on_weights": {
+        "reviewer1": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer2": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer3": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        },
+        "reviewer4": {
+          "effective": "1",
+          "mean": null,
+          "n": 0,
+          "restricted": false,
+          "weight": "1"
+        }
+      },
+      "follow_on_tallies": {
+        "adaptive": {
+          "candidate": "LC-012",
+          "leaders": [
+            "LC-012"
+          ],
+          "scores": {
+            "LC-012": "3",
+            "LC-018": "1"
+          }
+        },
+        "equal": {
+          "candidate": "LC-012",
+          "leaders": [
+            "LC-012"
+          ],
+          "scores": {
+            "LC-012": "3",
+            "LC-018": "1"
+          }
+        },
+        "mode": "equal",
+        "proposed": "LC-012"
+      }
+    }
+  ]
+}

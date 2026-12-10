@@ -39,6 +39,8 @@ A reconsideration before registration invalidates the authorisation. A different
 
 ## Verify and reproduce
 
+Open the [standalone reviewer demo](CredReview_Reviewer_Demo.html) locally, or run `credreview experiment-3to1 --out three-to-one-output`. The [matched protocol](docs/experiment-3to1.md) compares hard-cap rejection, independent review of a supported exception, and follow-on assessment weights.
+
 ```bash
 python -m unittest discover -s tests -v
 credreview evaluate --out reproduction-output
@@ -55,6 +57,6 @@ Authorised auditors can export a complete bundle, a minimal checkpoint, or a clo
 - [Bundled data provenance and licence](credreview/examples/DATA_LICENSE.md)
 - [Reproduction outputs](reproduction/summary.json)
 
-Version 0.1.2 is an MIT-licensed release candidate for research and controlled internal shadow use. The public repository (`https://github.com/SHELLY000/CredReview`) and author details (Li Zhou, ORCID 0000-0002-4024-2552) are recorded in [CITATION.cff](CITATION.cff); an immutable release URL and a Zenodo DOI remain to be added before a formal submission.
+Version 0.1.4 is an MIT-licensed release candidate for research and controlled internal shadow use. The public repository (`https://github.com/SHELLY000/CredReview`) and author details (Li Zhou, ORCID 0000-0002-4024-2552) are recorded in [CITATION.cff](CITATION.cff); an immutable release URL and a Zenodo DOI remain to be added before a formal submission.
 
 When upgrading a database with active unclassified restrictions from 0.1.0, the relevant institutional domain pauses opening and registration. Assessments carrying a source label since 0.1.1 enter the weights of same-class batches; unlabelled 0.1.0 assessments do not feed new-batch weights (they remain auditable in the unfiltered ledger view). See [migration and Windows acceptance](docs/operations.md#migrate-an-existing-database).
