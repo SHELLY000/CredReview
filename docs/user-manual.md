@@ -1,6 +1,6 @@
 # CredReview User Manual
 
-**Version 0.1.1**
+**Version v0.1.1**
 
 CredReview is a self-hosted workbench for reviewing exceptions to a credit ranking supplied by your organisation. An analyst freezes the shortlist and policy, committee members vote independently, and an auditor reviews the recommendation before the analyst registers a decision. Each batch allocates one priority slot. The workbench records the decision and its evidence references. Loan disbursement and custody of the underlying documents stay with the organisation.
 

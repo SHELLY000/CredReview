@@ -1,4 +1,4 @@
-# CredReview
+# CredReview v0.1.1
 
 [![Zenodo DOI](https://zenodo.org/badge/github/1488484696.svg)](https://doi.org/10.5281/zenodo.25039897)
 
@@ -61,7 +61,7 @@ Authorised auditors can export a complete bundle, a minimal checkpoint, or a clo
 
 ## Cite CredReview
 
-CredReview 0.1.1 is an MIT-licensed release for research and controlled internal shadow use. Use the version DOI to cite the archived software and reproduce results from this release. [CredReview 0.1.1 on Zenodo](https://doi.org/10.5281/zenodo.25039898)
+CredReview v0.1.1 is an MIT-licensed release for research and controlled internal shadow use. Use the version DOI to cite the archived software and reproduce results from this release. [CredReview v0.1.1 on Zenodo](https://doi.org/10.5281/zenodo.25039898)
 
 The archive corresponds to the published GitHub tag. [`v.0.1.1` on GitHub](https://github.com/SHELLY000/CredReview/tree/v.0.1.1)
 
