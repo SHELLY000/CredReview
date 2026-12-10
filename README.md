@@ -51,7 +51,6 @@ credreview replay credreview-bundle.json TRAIN-001 --allow-prefix --out batch-re
 Authorised auditors can export a complete bundle, a minimal checkpoint, or a closed-case proof that discloses only the selected case and opaque chain headers. Complete-bundle replay recalculates opening weights and both tallies for newly opened cases. Closed-case proof verification checks an independently retained checkpoint when supplied. Without an external checkpoint, `verify`, `replay` and `verify-case` cannot rule out a truncated ledger and exit non-zero; pass `--allow-prefix` to explicitly accept an internally consistent result, or supply `--signed … --public …` (optionally pinned with `--pin`). Independent reviewers use `keygen`, `sign` (with `--prior …` when extending a witnessed chain) and `verify --signed … --public …` as explained in [evidence and checkpoints](docs/evidence.md). The optional EVM command verifies a checkpoint against a mined zero-value transaction submitted by an independent wallet. Publication needs separate authorisation and an operator-managed wallet.
 
 - [English user manual](docs/user-manual.md)
-- [使用手册及演练](README_ZH.md)
 - [Operations and endpoint guide](docs/operations.md)
 - [Evidence and checkpoint guide](docs/evidence.md)
 - [Research protocol](docs/research.md)
