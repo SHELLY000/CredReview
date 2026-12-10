@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "credreview-workbench"
-version = "0.1.4"
+version = "0.1.1"
 description = "Auditable exception review for limited credit allocation"
 requires-python = ">=3.11"
 license = "MIT"

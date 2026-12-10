@@ -6,7 +6,7 @@ The release is a private delivery of the versioned materials. The public GitHub 
 
 A prospective evaluation could add a documented bank shadow run under its existing sign-off process. The synthetic evaluation deliberately retains adverse and inconclusive cases alongside positive results. Treat the research parameters as versioned inputs.
 
-## v0.1.1 response to the audit
+## Audit response in the earlier v0.1.1 development build
 
 - S01 scopes assessed history and formal restrictions by source, domain and decision-maker, and preserves legacy records for replay.
 - S02 recalculates opening weights from events strictly before opening and checks both ballot tallies.
