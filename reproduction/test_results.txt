@@ -1,3 +1,27 @@
+CredReview v0.2.1 | Linux | Python 3.12 | installed wheel | cp1252
+
+test_matched_vote_intentions_and_follow_on_weights (test_experiment_3to1.MatchedGovernanceTests.test_matched_vote_intentions_and_follow_on_weights) ... ok
+test_approval_immediately_blocks_grading_before_registration (test_governance.Revisions.test_approval_immediately_blocks_grading_before_registration) ... ok
+test_assessment_then_review_and_replay (test_governance.Revisions.test_assessment_then_review_and_replay) ... ok
+test_dismissal_and_withdrawal_keep_audit_trail (test_governance.Revisions.test_dismissal_and_withdrawal_keep_audit_trail) ... ok
+test_explicit_support_matching_and_replay (test_governance.Revisions.test_explicit_support_matching_and_replay) ... ok
+test_full_replay_detects_insufficient_coverage (test_governance.Revisions.test_full_replay_detects_insufficient_coverage) ... ok
+test_gate_cannot_be_silently_removed (test_governance.Revisions.test_gate_cannot_be_silently_removed) ... ok
+test_independence_and_stale_authority (test_governance.Revisions.test_independence_and_stale_authority) ... ok
+test_multiple_corrections_keep_two_assessors (test_governance.Revisions.test_multiple_corrections_keep_two_assessors) ... ok
+test_new_evidence_does_not_bypass_hard_limits (test_governance.Revisions.test_new_evidence_does_not_bypass_hard_limits) ... ok
+test_new_reason_preserves_original_and_grade (test_governance.Revisions.test_new_reason_preserves_original_and_grade) ... ok
+test_old_or_unlinked_support_never_triggers_new_topic (test_governance.Revisions.test_old_or_unlinked_support_never_triggers_new_topic) ... ok
+test_pending_and_dismissed_proposer_stays_recused (test_governance.Revisions.test_pending_and_dismissed_proposer_stays_recused) ... ok
+test_pending_support_cannot_move_to_new_decision (test_governance.Revisions.test_pending_support_cannot_move_to_new_decision) ... ok
+test_policy_only_changes_future_batches_in_scope (test_governance.Revisions.test_policy_only_changes_future_batches_in_scope) ... ok
+test_policy_signals_count_distinct_supported_cases (test_governance.Revisions.test_policy_signals_count_distinct_supported_cases) ... ok
+test_recorded_gate_proofs (test_governance.Revisions.test_recorded_gate_proofs) ... ok
+test_registration_reference_unique_in_case (test_governance.Revisions.test_registration_reference_unique_in_case) ... ok
+test_rejected_attempt_is_private_and_not_a_vote (test_governance.Revisions.test_rejected_attempt_is_private_and_not_a_vote) ... ok
+test_replay_rejects_self_review_and_substituted_candidate (test_governance.Revisions.test_replay_rejects_self_review_and_substituted_candidate) ... ok
+test_retirement_points_to_live_version (test_governance.Revisions.test_retirement_points_to_live_version) ... ok
+test_shortage_then_reassignment_and_weight_repair (test_governance.Revisions.test_shortage_then_reassignment_and_weight_repair) ... ok
 test_full_noise_flips_every_finding (test_research.EvaluationNoiseTests.test_full_noise_flips_every_finding) ... ok
 test_zero_noise_matches_legacy_finding_and_draws_nothing (test_research.EvaluationNoiseTests.test_zero_noise_matches_legacy_finding_and_draws_nothing) ... ok
 test_paired_transition_counts_golden (test_research.IndependentReviewErrorGoldenTests.test_paired_transition_counts_golden) ... ok
@@ -8,10 +32,17 @@ test_paired_analysis_golden_for_stable_four (test_research.SimulationGoldenTests
 test_simulate_key_counts_for_seeds_0_and_1 (test_research.SimulationGoldenTests.test_simulate_key_counts_for_seeds_0_and_1) ... ok
 test_simulate_shape (test_research.SimulationGoldenTests.test_simulate_shape) ... ok
 test_random_tie_arm_resolves_proposal_ties_deterministically (test_research.TieBreakDeterminismTests.test_random_tie_arm_resolves_proposal_ties_deterministically) ... ok
+test_all_recused (test_valid_votes.ValidVoteTests.test_all_recused) ... ok
+test_all_rejected_uses_baseline_without_inventing_votes (test_valid_votes.ValidVoteTests.test_all_rejected_uses_baseline_without_inventing_votes) ... ok
+test_missing_response_and_duplicate_rejection (test_valid_votes.ValidVoteTests.test_missing_response_and_duplicate_rejection) ... ok
+test_no_votes_with_tied_baseline (test_valid_votes.ValidVoteTests.test_no_votes_with_tied_baseline) ... ok
+test_retry_and_recusal_count_only_latest_accepted_vote (test_valid_votes.ValidVoteTests.test_retry_and_recusal_count_only_latest_accepted_vote) ... ok
+test_sole_exception_requires_review (test_valid_votes.ValidVoteTests.test_sole_exception_requires_review) ... ok
 test_assessment_replacement_and_outcome_separation (test_workbench.WorkbenchTests.test_assessment_replacement_and_outcome_separation) ... ok
 test_browser_session_api_and_csrf (test_workbench.WorkbenchTests.test_browser_session_api_and_csrf) ... ok
 test_challenge_requires_third_auditor (test_workbench.WorkbenchTests.test_challenge_requires_third_auditor) ... ok
 test_checkpoint_detects_corruption_and_prefix (test_workbench.WorkbenchTests.test_checkpoint_detects_corruption_and_prefix) ... ok
+test_cli_demo_writes_utf8_regardless_of_console_codepage (test_workbench.WorkbenchTests.test_cli_demo_writes_utf8_regardless_of_console_codepage) ... ok
 test_cli_replay_requires_checkpoint_or_allow_prefix (test_workbench.WorkbenchTests.test_cli_replay_requires_checkpoint_or_allow_prefix) ... Error: No external checkpoint was supplied, so a truncated ledger cannot be ruled out. Provide --signed with --public (or --checkpoint), or pass --allow-prefix to accept an internally consistent prefix-only result.
 ok
 test_closed_case_export_during_unsealed_voting (test_workbench.WorkbenchTests.test_closed_case_export_during_unsealed_voting) ... ok
@@ -29,8 +60,8 @@ test_open_batch_response_hides_scope_token (test_workbench.WorkbenchTests.test_o
 test_orphan_integrity_event_is_rejected_on_verify_and_business_paths (test_workbench.WorkbenchTests.test_orphan_integrity_event_is_rejected_on_verify_and_business_paths) ... ok
 test_password_reset_is_traced_and_keeps_the_chain_valid (test_workbench.WorkbenchTests.test_password_reset_is_traced_and_keeps_the_chain_valid) ... ok
 test_reauthorised_case_clears_challenge_projection (test_workbench.WorkbenchTests.test_reauthorised_case_clears_challenge_projection) ... ok
-test_replay_accepts_legacy_weight_semantics_and_checks_new_snapshots (test_workbench.WorkbenchTests.test_replay_accepts_legacy_weight_semantics_and_checks_new_snapshots) ... ok
 test_replay_recomputes_weights_at_opening (test_workbench.WorkbenchTests.test_replay_recomputes_weights_at_opening) ... ok
+test_replay_respects_weight_formula_for_old_and_new_snapshots (test_workbench.WorkbenchTests.test_replay_respects_weight_formula_for_old_and_new_snapshots) ... ok
 test_review_and_stale_authorisation (test_workbench.WorkbenchTests.test_review_and_stale_authorisation) ... ok
 test_roles_blindness_revision_budget (test_workbench.WorkbenchTests.test_roles_blindness_revision_budget) ... ok
 test_set_active_checks_role_before_self_reference (test_workbench.WorkbenchTests.test_set_active_checks_role_before_self_reference) ... ok
@@ -46,6 +77,6 @@ test_transition_rejects_self_confirmed_revision (test_workbench.WorkbenchTests.t
 test_weight_snapshot_survives_json_reserialisation (test_workbench.WorkbenchTests.test_weight_snapshot_survives_json_reserialisation) ... ok
 
 ----------------------------------------------------------------------
-Ran 45 tests in 12.744s
+Ran 74 tests in 13.139s
 
 OK

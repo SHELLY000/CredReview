@@ -74,3 +74,11 @@ summary { cursor: pointer; font-weight: 650; margin-bottom: 9px; }
   .formgrid { grid-template-columns: 1fr; }
   header .brand em { display: none; }
 }
+.record{border-left:3px solid var(--accent);padding:6px 12px;margin:16px 0;overflow-wrap:anywhere}
+.record small,.hash{display:block;overflow-wrap:anywhere}
+.card .mono,.card p{overflow-wrap:anywhere}
+textarea[readonly]{font:12px/1.5 Consolas,monospace;background:#eff5f6;word-break:break-all}
+
+#linkSupport[hidden] { display: none; }
+#linkSupport { display: flex; align-items: center; gap: .5rem; }
+#linkSupport input { width: auto; }

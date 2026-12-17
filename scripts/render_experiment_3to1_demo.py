@@ -8,22 +8,29 @@ MARKER = "const fixture = "
 
 def render(page, output):
     summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))
-    cases = {}
-    for result in summary["cases"]:
-        name = result["scenario"]
-        transcript = json.loads((output / f"{name}-transcript.json").read_text(encoding="utf-8"))
-        cases[name] = {"summary": result, **transcript}
-        for field in ("ledger", "checkpoint"):
-            cases[name][field] = json.loads((output / f"{name}-{field}.json").read_text(encoding="utf-8"))
     data = {key: summary[key] for key in ("code_version", "protocol", "candidates")}
-    data["cases"] = cases
+    data["traces"] = {"rank": {}, "deny": {}}
+    for key in ("cases", "denial_cases"):
+        for result in summary[key]:
+            name, stance = result["scenario"], result["stance"]
+            prefix = name if stance == "rank" else "deny-" + name
+            def load(field):
+                return json.loads((output / f"{prefix}-{field}.json").read_text(encoding="utf-8"))
+            data["traces"][stance][name] = {"summary": result, **load("transcript"),
+                                            "ledger": load("ledger"), "checkpoint": load("checkpoint")}
     text = page.read_text(encoding="utf-8")
     before, marker, after = text.partition(MARKER)
     if not marker:
         raise ValueError("The reviewer demo fixture is missing")
     _, length = json.JSONDecoder().raw_decode(after)
     payload = json.dumps(data, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
-    page.write_text(before + marker + payload + after[length:], encoding="utf-8", newline="\n")
+    source = (Path(__file__).resolve().parents[1] / "credreview/experiment_3to1.py").read_text(encoding="utf-8")
+    _, separator, tail = after[length:].partition("const extensionSource=")
+    if not separator:
+        raise ValueError("Missing experiment script")
+    _, end = json.JSONDecoder().raw_decode(tail)
+    content = before + marker + payload + ";\n" + separator + json.dumps(source).replace("<", "\\u003c") + tail[end:]
+    page.write_text(content, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

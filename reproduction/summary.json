@@ -1,6 +1,6 @@
 {
-  "spec_version": "0.1.1",
-  "code_version": "0.1.1",
+  "spec_version": "0.2.1",
+  "code_version": "0.2.1",
   "seeds": {
     "historical": 20261206,
     "ballot": 87100,
@@ -9,7 +9,7 @@
     "tie_break": 65100,
     "per_seed": 12
   },
-  "generated_at": "2026-12-10T06:53:52+00:00",
+  "generated_at": "2026-12-17T15:22:55+00:00",
   "historical_execution": {
     "source_rows": 1000,
     "source_good": 700,
@@ -1524,6 +1524,6 @@
   },
   "environment": {
     "python": "3.12.16",
-    "sqlite": "3.53.1"
+    "sqlite": "3.55.0"
   }
 }

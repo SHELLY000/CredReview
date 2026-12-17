@@ -4,7 +4,7 @@
 
 Use separate named accounts for the analyst, each panel member, and each independent auditor. A reviewer sees their own ballot until voting is sealed. The analyst sees response counts. The full audit export is held while any ballot remains open. An auditor may export an independently verifiable scoped packet for a closed case stored with the scoped event format without closing other votes. The application prevents access to unassigned batches for reviewers. In internal batches, a confirmed domain restriction prevents substantive participation and blocks registration of an affected allocation until the case is resolved. Auditor and analyst accounts are workspace-wide. Keep one database per organisational unit that needs separate visibility. The service operator and backups have database-level access.
 
-Dual-account confirmation in this release covers exactly three flows: assessment revisions, integrity restrictions, and the classification of legacy restrictions. First assessments and password resets are not dual-confirmed in the application. An operational password reset must follow the organisation's offline two-person procedure, and every reset leaves a trace: the append-only ledger records a `password_reset` event naming the administrator who performed the reset, the target account and the time.
+The workbench separates proposals and confirmation for assessment revisions, integrity restrictions and classification of legacy restrictions. A correction after registration or a new policy clause requires a proposal, an independent auditor and an analyst registration. See [governance and EVM checks](governance.md). First assessments and password resets are not dual-confirmed in the application. An operational password reset must follow the organisation's offline two-person procedure, and every reset leaves a trace: the append-only ledger records a `password_reset` event naming the administrator who performed the reset, the target account and the time.
 
 Start in shadow mode with a selected, authorised, pseudonymous historical or prospective workflow. Store the underlying credit report and formal investigation file in the organisation's controlled archive. Use the application to record a stable source ID, externally supplied comparable score, policy version, budget and each decision's supporting evidence. The software has no direct money transfer or banking-system permissions.
 
@@ -38,6 +38,10 @@ The browser uses JSON at `/api`. Login takes `username` and `password`. Protecte
 | POST /api/batches/{id}/authorise | Independent review disposition | auditor |
 | POST /api/batches/{id}/challenge | Challenge an unreleased authorisation | analyst, auditor |
 | POST /api/batches/{id}/release | Registration of the approved recommendation | analyst |
+| POST /api/batches/{id}/propose-revision | Propose a decision correction or prospective policy version | analyst, auditor |
+| POST /api/batches/{id}/review-revision | Approve or dismiss a pending proposal | independent auditor |
+| POST /api/batches/{id}/register-revision | Record a current approved change, checking EVM state if enabled | analyst |
+| POST /api/batches/{id}/withdraw-revision | Withdraw a pending change with reasons | proposer |
 | POST /api/batches/{id}/cancel | Cancel an unissued batch | analyst, auditor |
 | POST /api/batches/{id}/assess | Record or revise an evidence-based finding | auditor |
 | POST /api/batches/{id}/outcome | Record a distinct outcome observation | analyst, auditor |
@@ -62,3 +66,7 @@ Back up the database before opening it with the current release. A confirmed leg
 The workflow in `.github/workflows/ci.yml` is configured for Windows and Linux. Its Windows job installs the wheel through the packaged launcher, uses Chromium to import and exercise the sample CSV, exports evidence, then backs up and reads the restored database. This workflow is supplied for execution on a Windows runner. The local acceptance of this release took place in Linux.
 
 For migration acceptance with the previous 0.1.0 release, run `tests/create_legacy_fixture.py DATABASE` with the 0.1.0 Python package on the import path. Start the current server against the resulting synthetic database. Run `python tests/check_migration_browser.py BASE_URL DATABASE CHROMIUM_PATH` with the current package installed and Playwright available. The acceptance exercise uses only disposable training data.
+
+## Revision payloads
+
+Use the registered case's `revision_head` as `base` when proposing. Send `topic`, `reason`, `reference` and either `kind=decision` with `candidate` (null for withholding), or `kind=policy` with a fresh `policy` label and `clause`. Review requires `proposal` set to the proposal sequence, a boolean `approve`, a reason and an evidence reference. Withdrawal uses that proposal sequence with a reason and reference. Registration takes `authorisation` set to the current approved review event sequence and a new `reference`. Case responses preserve `release` and expose `effective` separately. External consumers must read `effective` to see the current decision. The initial record is never overwritten.

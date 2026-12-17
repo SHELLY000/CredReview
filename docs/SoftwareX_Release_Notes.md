@@ -1,4 +1,6 @@
-# SoftwareX release notes
+# Historical SoftwareX release notes
+
+These notes pertain to earlier work. See [v0.2.1 governance](governance.md) and [local validation](TESTING-v0.2.1.md) for the current build.
 
 The manuscript follows the March 2026 V6 Original Software Publication Word template. Its title, abstract, one code metadata table and five main sections are populated. The software includes MIT licensing, an English README, a Chinese quick start, the package definition, a dependency snapshot, test commands and supporting data. Figures and acceptance outputs are included in the release.
 

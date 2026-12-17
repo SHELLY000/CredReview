@@ -1,8 +1,30 @@
-# CredReview v0.1.1
+# CredReview v0.2.1
 
 [![Zenodo DOI](https://zenodo.org/badge/github/1488484696.svg)](https://doi.org/10.5281/zenodo.25039897)
 
 CredReview is an authenticated, self-hosted workbench for reviewing credit-ranking exceptions. Risk and audit teams can freeze a shortlist and its policy reference, collect independent votes, authorize or correct a recommendation, and export evidence for later replay. Researchers can run paired comparisons of fixed and evidence-updated panel weights. The workbench makes one priority allocation per batch and registers an approved recommendation in its own log.
+
+## Changes in v0.2.1
+
+Decision review and reviewer assessment are separated in either order. A decision correction must leave two active, independent assessors when any vote counts. New training databases include four auditors. For an existing database, an administrator can add eligible people in Account management. No new accounts are automatically added on upgrade.
+
+The assessment form appears only for eligible ballots. Review signals use explicit support for a specific registration and topic. A correction needs a fresh registration reference. Retired policies point to the current successor.
+
+See the [user manual](docs/user-manual.md), [governance controls](docs/governance.md) and [validation record](docs/TESTING-v0.2.1.md).
+
+## Counting valid votes
+
+Each assigned member must cast a ballot, recuse or have a recorded hard-limit rejection. Count the latest accepted vote once per member. One valid vote can recommend an applicant. With zero votes, send the eligible ranking for independent review. A tied top score requires an explicit selection or withholding. All registrations require independent authorisation. A rejected attempt carries zero votes. A reviewer can retry before sealing. The opening record stores the rule for replay.
+
+## Correction after registration
+
+Open `CredReview_Reviewer_Demo.html` and select **Blockchain replay**. An initially unverified contract becomes available after registration. The first decision stays visible as a different auditor checks the new facts, a stale confirmation fails and a fresh confirmation authorises the correction. A separate review introduces a versioned clause for future cases. Only individual evidence assessments update reviewer weights.
+
+- **Local workbench** runs without a chain. It records corrections, proposal withdrawals and rejections, optional evidence file hashes, and policy history.
+- **Guarded workbench** uses `serve --gate gate.json` on a separate workspace. It checks two independent wallet addresses through a Solidity contract before registration. The host never receives wallet keys.
+- **Local blockchain experiment** runs on a disposable Ganache node. Double-click `Run_Blockchain_Demo_Windows.cmd` or run the commands in [the EVM guide](docs/governance.md). Python and Node.js with npm are required for this experiment. The offline replay requires only a browser.
+
+This research build has no new release DOI. The archive badge above refers to the published release history. The configuration cannot retrospectively add on-chain assurance to older records.
 
 ## Start
 
@@ -17,7 +39,7 @@ credreview --db training.sqlite3 demo --seed
 credreview --db training.sqlite3 serve
 ```
 
-Open <http://127.0.0.1:8765>. The training accounts are `admin`, `analyst`, `reviewer1` through `reviewer5`, `audit1`, `audit2` and `audit3`. Their common training-only password is `CredReview-demo-2026`. Windows users can also launch `Start_Training_Windows.cmd`.
+Open <http://127.0.0.1:8765>. The training accounts are `admin`, `analyst`, `reviewer1` through `reviewer5`, `audit1` through `audit4`. Their common training-only password is `CredReview-demo-2026`. Windows users can also launch `Start_Training_Windows.cmd`.
 
 For an operational shadow workspace use a separate database and set your own password.
 
@@ -61,7 +83,7 @@ Authorised auditors can export a complete bundle, a minimal checkpoint, or a clo
 
 ## Cite CredReview
 
-CredReview v0.1.1 is an MIT-licensed release for research and controlled internal shadow use. Use the version DOI to cite the archived software and reproduce results from this release. [CredReview v0.1.1 on Zenodo](https://doi.org/10.5281/zenodo.25039898)
+For v0.2.1 cite the exact source revision you used. The earlier v0.1.1 archive covers the original experiments only. [CredReview v0.1.1 on Zenodo](https://doi.org/10.5281/zenodo.25039898)
 
 The archive corresponds to the published GitHub tag. [`v.0.1.1` on GitHub](https://github.com/SHELLY000/CredReview/tree/v.0.1.1)
 
@@ -69,6 +91,6 @@ The repository badge follows the latest archived release. [Citation metadata](CI
 
 ## Upgrade an existing installation
 
-Use the wheel supplied with the public release when upgrading from an earlier development build that used the same version number. For an existing manual installation, use a fresh virtual environment or reinstall that wheel with `python -m pip install --force-reinstall dist/credreview_workbench-0.1.1-py3-none-any.whl`.
+Back up the workspace before upgrading. Do not open a database with an older client after recording new event types. For an existing manual installation, use a fresh virtual environment or reinstall that wheel with `python -m pip install --force-reinstall dist/credreview_workbench-0.2.1-py3-none-any.whl`.
 
 When upgrading a database with active unclassified restrictions from 0.1.0, the relevant institutional domain pauses opening and registration. Assessments carrying a source label enter the weights of same-class batches; unlabelled 0.1.0 assessments do not feed new-batch weights (they remain auditable in the unfiltered ledger view). See [migration and Windows acceptance](docs/operations.md#migrate-an-existing-database).

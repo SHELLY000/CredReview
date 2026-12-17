@@ -49,7 +49,7 @@ with sync_playwright() as pw:
 
     analyst = session("analyst")
     admin = session("admin")
-    for user in ("reviewer1", "reviewer2", "reviewer3", "audit1", "audit2", "audit3"):
+    for user in ("reviewer1", "reviewer2", "reviewer3", "audit1", "audit2", "audit3", "audit4"):
         session(user)
     submit(admin, "#createUser", username="reviewer6", role="reviewer", password="Unique-local-demo-secret")
     expect(admin.get_by_role("cell", name="reviewer6", exact=True)).to_be_visible()
@@ -118,6 +118,45 @@ with sync_playwright() as pw:
     expect(auditor).not_to_have_title("")
     log.append({"case":case, "final":"LC-012", "tested":"exception retained after independent reconsideration"})
 
+    # Both assessors must recuse from a subsequent decision review.
+    p = open_case("analyst", case)
+    p.locator("#changeDecision").locator("xpath=..").locator("summary").click()
+    submit(p, "#changeDecision", candidate="LC-018", topic="Independent inquiry",
+           reason="A later disclosure requires a new check.", reference="LATER")
+    for account in ("audit1", "audit3"):
+        check = open_case(account, case)
+        expect(check.locator("h1")).to_have_text("小微信贷 · 季节性现金流")
+        expect(check.locator("#review-revision")).to_have_count(0)
+    expect(open_case("audit4", case).locator("#review-revision")).to_have_count(1)
+    p.locator("#withdraw-revision").locator("xpath=..").locator("summary").click()
+    submit(p, "#withdraw-revision", reason="The source withdrew its claim.", reference="W1")
+
+    for count in (0, 1):
+        case = "LIMIT-" + str(count)
+        create(case, "有效票检查" + str(count))
+        for n in (1, 2, 3):
+            who = "reviewer" + str(n)
+            if n == 3 and count:
+                vote(who, case, "LC-018", "按合规评分排序推荐")
+            else:
+                q = open_case(who, case)
+                q.locator("#ballot [name=candidate]").select_option("LC-021")
+                q.locator("#ballot [name=reason]").fill("尝试提交超限申请")
+                q.locator("#ballot button[type=submit]").click()
+                expect(q.locator("#message")).to_contain_text("outside hard")
+        submit(open_case("analyst", case), "#tally")
+        submit(open_case("audit1", case), "#authorise", action="uphold", candidate="LC-018",
+               reason="核对预算与申请人评分排序", reference="RANK")
+        submit(open_case("analyst", case), "#release", reference="REG")
+        q = open_case("audit2", case)
+        expect(q.locator("h1")).to_have_text("有效票检查" + str(count))
+        if count:
+            expect(q.locator("#assess [name=reviewer] option")).to_have_text(["reviewer3"])
+        else:
+            expect(q.get_by_text("本批无有效票，无需评价", exact=False)).to_be_visible()
+            expect(q.locator("#assess, #assessResolve")).to_have_count(0)
+        log.append({"case":case, "valid_votes":count, "assessment_options":count})
+
     case = "LIVE-TEST-2"
     create(case, "小微信贷 · 无充分证据的偏离")
     vote("reviewer1", case, "LC-012", "主张优先考虑低分申请")
@@ -129,6 +168,38 @@ with sync_playwright() as pw:
     submit(open_case("analyst", case), "#release", reference="CREDIT-REG-002")
     log.append({"case":case, "final":"LC-018", "tested":"unsupported priority corrected before registration"})
 
+    # Append a materially new reason after the first registration.
+    p = open_case("analyst", case)
+    p.locator("#changeDecision").locator("xpath=..").locator("summary").click()
+    attachment = p.locator("#changeDecision input[type=file]")
+    attachment.set_input_files({"name":"source.txt", "mimeType":"text/plain", "buffer":b"receipt-7"})
+    submit(p, "#changeDecision", candidate="LC-012", topic="Seasonal receipts",
+           reason="The newly supplied receipt changes the comparison.", reference="NEW-7")
+    expect(p.locator("#withdraw-revision")).to_have_count(1)
+    expect(open_case("audit1", case).locator("#review-revision")).to_have_count(0)
+    submit(open_case("audit2", case), "#review-revision", approve="true",
+           reason="The buyer confirmed the contract.", reference="SECOND-7")
+    check = open_case("audit2", case)
+    expect(check.locator("h1")).to_have_text("小微信贷 · 无充分证据的偏离")
+    expect(check.locator("#assess")).to_have_count(0)
+    submit(open_case("analyst", case), "#register-revision", reference="REG-CORRECT-7")
+    check = open_case("audit4", case)
+    expect(check.locator("#linkSupport")).to_be_hidden()
+    check.locator("#assess [name=finding]").select_option("supported")
+    check.locator("#linkSupport input").check()
+    submit(check, "#assess", reason="Confirmed with the buyer.", reference="RELATED")
+    expect(check.get_by_role("cell", name="RELATED", exact=True)).to_be_visible()
+    expect(analyst.locator(".overview")).to_contain_text("LC-012")
+    analyst.locator("#changePolicy").locator("xpath=..").locator("summary").click()
+    submit(analyst, "#changePolicy", topic="Seasonal receipts", policy="DEMO-RULE-v2",
+           clause="Request and compare seasonal receipts across applicants.",
+           reason="Ensure consistent treatment.", reference="POL-7")
+    submit(open_case("audit3", case), "#review-revision", approve="true",
+           reason="Approved after policy review.", reference="POL-REVIEW")
+    submit(open_case("analyst", case), "#register-revision", reference="REG-POL-7")
+    expect(analyst.locator(".notice").filter(has_text="DEMO-RULE-v2")).to_be_visible()
+    log.append({"case":case, "original":"LC-018","amended":"LC-012","policy":"DEMO-RULE-v2"})
+
     auditor = open_case("audit1", case)
     with auditor.expect_download() as download:
         auditor.locator("#downloadCase").click()
@@ -137,6 +208,14 @@ with sync_playwright() as pw:
     with auditor.expect_download() as download:
         auditor.locator("#downloadBundle").click()
     download.value.save_as(work / "browser-evidence.json")
+    import hashlib
+    bundle = json.loads((work / "browser-evidence.json").read_text(encoding="utf-8"))
+    amendments = [e for e in bundle["events"] if e["type"] == "revision_proposed"]
+    assert any(e["payload"].get("support_link", {}).get("topic") == "Seasonal receipts"
+               for e in bundle["events"])
+    amendments = [e for e in amendments if e["batch"] == "LIVE-TEST-2"]
+    assert amendments[0]["payload"]["file_sha256"] == hashlib.sha256(b"receipt-7").hexdigest()
+    assert "source.txt" not in json.dumps(bundle) and "receipt-7" not in json.dumps(bundle)
     assert not js_errors, js_errors
     print(json.dumps({"browser": browser.version, "cases":log, "assessment_revision":"dismissal preserved the original and separate confirmation updated it", "uncaught_errors": js_errors}, indent=2))
     browser.close()

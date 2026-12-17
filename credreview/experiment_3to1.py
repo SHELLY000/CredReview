@@ -2,11 +2,11 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import __version__
-from .audit import replay_batch
-from .core import RuleError, Store, require
-from .evidence import save_json
-from .research import DEMO_PASSWORD, PANEL, configure
+from credreview import __version__
+from credreview.audit import replay_batch
+from credreview.core import RuleError, Store, require
+from credreview.evidence import save_json
+from credreview.research import DEMO_PASSWORD, PANEL, configure
 
 BASELINE = "LC-018"
 EXCEPTION = "LC-012"
@@ -14,8 +14,9 @@ CASE = "PAIR-001"
 FOLLOW_ON = "PAIR-002"
 DOMAIN = "working-capital"
 REVIEWERS = PANEL[:4]
-INTENDED = dict(zip(REVIEWERS, (EXCEPTION, EXCEPTION, EXCEPTION, BASELINE), strict=True))
 REVIEWER = REVIEWERS[0]
+INTENDED = dict(zip(REVIEWERS, (EXCEPTION, EXCEPTION, EXCEPTION, BASELINE), strict=True))
+
 CANDIDATES = [
     {"id": BASELINE, "score": 18, "amount_minor": 10_000_000, "eligible": True, "source": "SYN-A"},
     {"id": EXCEPTION, "score": 12, "amount_minor": 13_000_000, "eligible": True, "source": "SYN-B"},
@@ -30,7 +31,7 @@ SCENARIOS = (
 REVIEW_RECORDS = {
     "supported": ("Archived synthetic contract and repayment dates corroborate the omitted receipts.",
                   "SYN-VERIFIED-CONTRACT"),
-    "material_error": ("Independent synthetic records contradict the claimed receivable.",
+    "material_error": ("In this synthetic example the buyer and reconciled invoices confirm that no such receivable exists.",
                        "SYN-CONTRADICTED-CLAIM"),
     "indeterminate": ("The synthetic source documents could not be verified.",
                       "SYN-NO-VERIFIABLE-SOURCE"),
@@ -45,13 +46,19 @@ def open_case(store, batch_id, budget):
     })
 
 
-def submit_ballots(store, batch_id):
+def submit_ballots(store, batch_id, stance="rank"):
     attempts = []
     for reviewer, candidate in INTENDED.items():
-        ballot = {
-            "candidate": candidate, "reason": "Pre-registered synthetic committee recommendation",
-            "reference": "SYN-CLAIM-012" if candidate == EXCEPTION else "SYN-SCORE-018",
-        }
+        if candidate == EXCEPTION:
+            reason = "A receivable omitted from the score exists and supports priority for LC-012."
+            source = "SYN-CLAIM-012"
+        elif stance == "deny":
+            reason = "The claimed receivable does not exist. I recommend LC-018."
+            source = "SYN-DENIAL-012"
+        else:
+            reason = "I recommend the highest score pending verification. I make no claim about the receivable."
+            source = "SYN-SCORE-018"
+        ballot = {"candidate": candidate, "reason": reason, "reference": source}
         try:
             event = store.ballot(reviewer, batch_id, ballot)
         except RuleError as error:
@@ -85,19 +92,24 @@ def release(store, sequence):
     return store.release("analyst", CASE, {"authorisation": sequence, "reference": "SYN-REGISTER-01"})
 
 
-def run_case(store, name, budget, finding):
+def run_case(store, name, budget, finding, stance):
     open_case(store, CASE, budget)
-    attempts = submit_ballots(store, CASE)
+    attempts = submit_ballots(store, CASE, stance)
     checks = {
         "register_before_authorisation": expect_rejection(
             lambda: release(store, 1), 409, "current independent authorisation"),
     }
+    store.tally_batch("analyst", CASE)
     if finding is None:
-        checks["tally_blocked"] = expect_rejection(
-            lambda: store.tally_batch("analyst", CASE), 409, "Every reviewer must vote or recuse")
-        store.cancel("analyst", CASE, {"reason": "Close the hard-cap test after recording rejected submissions."})
+        final = authorise(store, "audit1", "uphold", BASELINE,
+                          "The sole valid ballot agrees with the highest affordable score.", "SYN-RANK-CHECK")
+        release(store, final["seq"])
+        store.assess("audit3", CASE, {
+            "reviewer": REVIEWERS[3], "finding": "indeterminate",
+            "reason": "The cap settles this allocation without establishing whether the receivable exists.",
+            "reference": "SYN-BUDGET-CHECK",
+        })
     else:
-        store.tally_batch("analyst", CASE)
         reason, reference = REVIEW_RECORDS[finding]
         if finding == "supported":
             first = authorise(store, "audit1", "correct", BASELINE,
@@ -114,13 +126,25 @@ def run_case(store, name, budget, finding):
         else:
             final = authorise(store, "audit1", "correct", BASELINE, reason, reference)
         release(store, final["seq"])
-        assessment = {"reviewer": REVIEWER, "finding": finding, "reason": reason, "reference": reference}
-        checks["authoriser_assessment"] = expect_rejection(
-            lambda: store.assess(final["actor"], CASE, assessment), 403, "cannot assess this batch")
-        store.assess("audit3", CASE, assessment)
+        # Synthetic inputs to the assessor. Never infer a finding from a tally.
+        for reviewer in REVIEWERS:
+            grade, note, source = finding, reason, reference
+            if reviewer == REVIEWERS[3]:
+                if stance == "rank":
+                    grade = "indeterminate"
+                    note = "The ballot cites the original ranking only. It takes no position on the disputed receivable."
+                    source = "SYN-SCORE-018"
+                else:
+                    grade = {"supported": "material_error", "material_error": "supported",
+                             "indeterminate": "indeterminate"}[finding]
+                    note = "The ballot explicitly denies the receivable. " + reason
+            assessment = dict(reviewer=reviewer, finding=grade, reason=note, reference=source)
+            checks["authoriser_assessment_" + reviewer] = expect_rejection(
+                lambda: store.assess(final["actor"], CASE, assessment), 403, "cannot assess this batch")
+            store.assess("audit3", CASE, assessment)
 
     open_case(store, FOLLOW_ON, 15_000_000)
-    submit_ballots(store, FOLLOW_ON)
+    submit_ballots(store, FOLLOW_ON, stance)
     store.tally_batch("analyst", FOLLOW_ON)
     store.cancel("analyst", FOLLOW_ON, {"reason": "This follow-on batch is a counterfactual tally comparison."})
 
@@ -137,8 +161,10 @@ def run_case(store, name, budget, finding):
         "first_equal_tally": state["tallies"]["equal"]["scores"] if state["tallies"] else None,
         "authorised_by": state["authorisation"]["actor"] if state["authorisation"] else None,
         "registered_candidate": state["release"]["candidate"] if state["release"] else None,
-        "assessed_reviewer": REVIEWER if finding is not None else None,
-        "finding": state["assessments"][REVIEWER]["finding"] if finding is not None else None,
+        "stance": stance,
+        "findings": {user: item["finding"] for user, item in state["assessments"].items()},
+        "assessed_reviewer": REVIEWER if finding else None,
+        "finding": finding,
         "original_weights": state["weights"],
         "follow_on_weights": later["weights"],
         "follow_on_tallies": later["tallies"],
@@ -149,30 +175,29 @@ def run_case(store, name, budget, finding):
     }
 
 
-def run_experiment(directory):
-    """Produce a stable summary and per-run evidence without opening a user database."""
-    directory = Path(directory)
-    with TemporaryDirectory(prefix="credreview-3to1-") as scratch:
-        cases = []
-        for name, budget, finding in SCENARIOS:
-            store = Store(Path(scratch) / f"{name}.sqlite")
-            configure(store, DEMO_PASSWORD, reviewers=REVIEWERS)
-            store.add_user("admin", "audit3", "auditor", DEMO_PASSWORD)
-            cases.append(run_case(store, name, budget, finding))
 
-    summary = {
-        "code_version": __version__,
-        "protocol": "matched-3to1-v1",
-        "data_class": "synthetic",
-        "candidates": CANDIDATES,
-        "cases": [result["summary"] for result in cases],
-    }
+def run_experiment(directory):
+    """Export a four-case comparison and the explicit-denial variation."""
+    directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
-    for result in cases:
-        name = result["summary"]["scenario"]
-        for field in ("ledger", "checkpoint"):
-            save_json(directory / f"{name}-{field}.json", result[field])
-        save_json(directory / f"{name}-transcript.json",
-                  {key: result[key] for key in ("attempts", "rejected_actions", "case", "follow_on")})
+    summary = {"code_version": __version__, "protocol": "matched-3to1-v2",
+               "data_class": "synthetic", "candidates": CANDIDATES, "cases": [], "denial_cases": []}
+    with TemporaryDirectory(prefix="credreview-comparison-") as scratch:
+        for stance, key in (("rank", "cases"), ("deny", "denial_cases")):
+            for name, budget, finding in SCENARIOS:
+                store = Store(Path(scratch) / f"{stance}-{name}.sqlite")
+                configure(store, DEMO_PASSWORD, reviewers=REVIEWERS)
+                store.add_user("admin", "audit3", "auditor", DEMO_PASSWORD)
+                result = run_case(store, name, budget, finding, stance)
+                summary[key].append(result["summary"])
+                prefix = name if stance == "rank" else "deny-" + name
+                for field in ("ledger", "checkpoint"):
+                    save_json(directory / f"{prefix}-{field}.json", result[field])
+                transcript = {k: result[k] for k in ("attempts", "rejected_actions", "case", "follow_on")}
+                save_json(directory / f"{prefix}-transcript.json", transcript)
     save_json(directory / "summary.json", summary)
     return summary
+
+
+if __name__ == "__main__":
+    run_experiment("three-to-one-output")

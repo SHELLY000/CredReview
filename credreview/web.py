@@ -23,6 +23,8 @@ MAX_BODY = 192_000
 BATCH_ACTIONS = {
     "ballot": "ballot", "tally": "tally_batch", "authorise": "authorise",
     "challenge": "challenge", "release": "release", "assess": "assess",
+    "propose-revision": "propose_revision", "review-revision": "review_revision",
+    "register-revision": "register_revision", "withdraw-revision": "withdraw_revision",
     "outcome": "outcome", "cancel": "cancel",
 }
 
@@ -69,12 +71,12 @@ class LoginRate:
             self.accounts.pop(username, None)
 
 
-def create_app(db_path=None, secure_cookie=False, allowed_hosts=None):
+def create_app(db_path=None, secure_cookie=False, allowed_hosts=None, gate=None):
     database = Path(db_path or os.environ.get("CREDREVIEW_DB", "credreview.sqlite3"))
 
     @asynccontextmanager
     async def lifespan(app):
-        app.state.store = Store(database)
+        app.state.store = Store(database, gate=gate)
         yield
 
     app = FastAPI(title="CredReview", version=__version__, lifespan=lifespan, docs_url=None,

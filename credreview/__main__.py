@@ -87,6 +87,10 @@ def cli():
     research.add_argument("--out", default="reproduction-output")
     matched = sub.add_parser("experiment-3to1", help="Replay a synthetic matched 3-to-1 governance experiment")
     matched.add_argument("--out", default="three-to-one-output")
+    serve.add_argument("--gate", help="Require the EVM gate described in this local configuration file")
+    check_gate = sub.add_parser("verify-gate", help="Check historical gate approvals against an EVM RPC")
+    check_gate.add_argument("bundle")
+    check_gate.add_argument("--gate", required=True)
     args = parser.parse_args()
     try:
         run(args)
@@ -114,7 +118,19 @@ def run(args):
     elif args.command == "demo":
         from .research import setup_demo
         setup_demo(Store(args.db), args.seed)
+    elif args.command == "verify-gate":
+        from .gate import Gate, verify_witnesses
+        evidence = read_json(args.bundle)
+        if evidence.get("format") == "credreview-case-evidence-v1":
+            events = verify_case_packet(evidence)["events"]
+        else:
+            verify_bundle(evidence)
+            events = evidence["events"]
+        count = verify_witnesses(events, Gate(read_json(args.gate)))
+        print(json.dumps({"evm_registrations_checked": count, "latest_ledger_head_proven": False}))
     elif args.command == "serve":
+        from .gate import Gate
+        gate = Gate(read_json(args.gate)) if args.gate else None
         require(Path(args.db).is_file(), "Initialize this database with credreview init or credreview demo")
         import uvicorn
         from .web import create_app
@@ -130,7 +146,7 @@ def run(args):
         print("演示口令仅限训练，正式影子使用必须改密。")
         print("The demo password is for training only; change it before any real shadow pilot.")
         print("!" * 72)
-        uvicorn.run(create_app(args.db, secure_cookie, ["localhost", "127.0.0.1", *args.trusted_host]),
+        uvicorn.run(create_app(args.db, secure_cookie, ["localhost", "127.0.0.1", *args.trusted_host], gate=gate),
                     host=bind_host, port=args.port, proxy_headers=False, server_header=False)
     elif args.command == "keygen":
         make_keys(args.private, args.public)

@@ -6,6 +6,7 @@ import re
 from .core import (EVENT_FIELDS, GENESIS, HISTORY_EVENTS, LEGACY_WEIGHT_FORMULA, OPAQUE_HEADER,
                    SCOPED_METHOD, ZERO_SCORED_WEIGHT_FORMULA, event_digest, identifier, integer,
                    project, reliability, require, scope_mark, sha, tally, validate_transitions,
+                   decision_tally, TALLY_RULE,
                    verify_bundle)
 
 CASE_FORMAT = "credreview-case-evidence-v1"
@@ -87,8 +88,8 @@ def verify_case_packet(packet, trusted_checkpoint=None):
     point = {"format": "credreview-checkpoint-v1", "deployment": deployment, "seq": seq, "head": previous}
     require(packet.get("checkpoint") == point, "Case checkpoint differs from the computed head")
     require(not trusted_checkpoint or checkpoint_matched, "Trusted checkpoint is outside the evidence path")
-    state = project(revealed)
     validate_transitions(revealed)
+    state = project(revealed)
     require(state.get("scope_token") == token and state["phase"] in ("released", "cancelled"),
             "Packet does not disclose a closed scoped case")
     return {"checkpoint": point, "events": revealed, "state": state,
@@ -118,7 +119,9 @@ def replay_batch(bundle, batch_id, checkpoint=None):
         require(any(state["weights"] == weights for weights in candidates),
                 "Recorded weights differ from the reconstructed opening snapshot")
     actual = state["tallies"]
-    if actual:
+    if actual and state.get("tally_rule") == TALLY_RULE:
+        require(actual == decision_tally(state), "Stored and reconstructed decision differ")
+    elif actual:
         require(actual["equal"] == tally(state["votes"]) and
                 actual["adaptive"] == tally(state["votes"], state["weights"]),
                 "Stored and reconstructed tally differ")

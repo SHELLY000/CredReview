@@ -1,0 +1,228 @@
+{
+  "environment": "Disposable local Ganache, synthetic data only",
+  "version": "0.2.1",
+  "pin": {
+    "chain": 31337,
+    "depth": 2,
+    "contract": "0xece03ed509cae352820826915ec441b9d408c4e7",
+    "runtime_sha256": "a2086fff4b5c631993b602c7416c9f016d3ebbb5287ff21e32ba8459d62b49db"
+  },
+  "transactions": [
+    {
+      "action": "lock",
+      "accepted": true,
+      "hash": "0xa6802de9c3ac95d65dc20ebf19aa2f8deb37bb625741492d7a772631af3e55fb",
+      "height": 3
+    },
+    {
+      "action": "duplicate lock",
+      "accepted": false,
+      "hash": "0x6118cf5c94ba1bc4174253bebdf1e0e24d4a0526953a55c2dcf467271ead652d",
+      "height": 5
+    },
+    {
+      "action": "untrusted proposer",
+      "accepted": false,
+      "hash": "0x2525477905451ef00765131f845a568fe10b00af81836b6fe64e66968f8cdf9f",
+      "height": 7
+    },
+    {
+      "action": "ineligible choice",
+      "accepted": false,
+      "hash": "0x351c00c3790f50d09af7f01bd0184a07cb5ff10d1b3c46e1926b95725724bedc",
+      "height": 9
+    },
+    {
+      "action": "propose original",
+      "accepted": true,
+      "hash": "0xaa93ea55f221100f728e316eccc0420440780ca2ddf0e5a49dc8b2b7d18753ce",
+      "height": 11
+    },
+    {
+      "action": "self-confirmation",
+      "accepted": false,
+      "hash": "0xae390bddc97a807e1a77c9d90db814bb3ac92fdc6b728d5ef086636d2cdf4aa4",
+      "height": 13
+    },
+    {
+      "action": "wrong evidence",
+      "accepted": false,
+      "hash": "0xa44db203239406be37813a888f993a372e041f133ad7d8ba36650e9ae2c69b67",
+      "height": 15
+    },
+    {
+      "action": "confirm original",
+      "accepted": true,
+      "hash": "0x17cc595f02a2e4c06b14e46e9db9c271428c526c05f310ab906cae8ddfd8f9ae",
+      "height": 17
+    },
+    {
+      "action": "propose correction",
+      "accepted": true,
+      "hash": "0x910842bd29411603cb1c18cd3b0e282ec9dbf14dfd1f7ae2737db4b846ce07ca",
+      "height": 19
+    },
+    {
+      "action": "stale confirmation",
+      "accepted": false,
+      "hash": "0xc00069080f03c1f8f5173d9327f1bcc53ac1c335b39899f2d6f52fb91dfe17ea",
+      "height": 21
+    },
+    {
+      "action": "confirm correction",
+      "accepted": true,
+      "hash": "0xf0c4c97c55c2308a8ebe8f2bb0d2b3791d99a5e080485f89b37871b4180fbb40",
+      "height": 23
+    },
+    {
+      "action": "replayed original",
+      "accepted": false,
+      "hash": "0xf0b77968542ba372bf843ab0692b050e89a38793fe880bf016f992483c9f2caf",
+      "height": 25
+    },
+    {
+      "action": "propose policy",
+      "accepted": true,
+      "hash": "0x0066c9d79bf729f4ce89e2a8605dd5f32102410b0fff3c3d482de6fd31593cd0",
+      "height": 27
+    },
+    {
+      "action": "confirm policy",
+      "accepted": true,
+      "hash": "0x2de63a6f839b8ff64583276c7f8316e3cb4c5256f3d520b0762fc24860449e06",
+      "height": 29
+    }
+  ],
+  "application_blocks": [
+    "Lock the correct shortlist",
+    "both EVM approvals",
+    "both EVM approvals",
+    "both EVM approvals",
+    "both EVM approvals",
+    "Retired policy"
+  ],
+  "checkpoint": {
+    "format": "credreview-checkpoint-v1",
+    "deployment": "95ff484f71ee44329b7542da985a7b1c",
+    "seq": 26,
+    "head": "ae2ba86474b5cfb74dd510120f3b57205efcda9701fc4ea748c891eb3af90926"
+  },
+  "original": "LC-018",
+  "effective": "LC-012",
+  "scores": {
+    "LC-012": "3",
+    "LC-018": "1"
+  },
+  "case_history": [
+    {
+      "event": "authorised",
+      "seq": 18,
+      "actor": "audit1",
+      "time": "2026-12-17T15:22:42.245+00:00",
+      "action": "correct",
+      "candidate": "LC-018",
+      "reason": "Original file lacks a contract.",
+      "reference": "ORIGINAL"
+    },
+    {
+      "event": "released",
+      "seq": 19,
+      "actor": "analyst",
+      "time": "2026-12-17T15:22:42.470+00:00",
+      "authorisation": 18,
+      "candidate": "LC-018",
+      "reference": "SYN-REGISTER-01",
+      "witness": {
+        "block": 17,
+        "block_hash": "0xbeabce93d49d73b1e056aa4fb4f59a6c30e18a38dd2a4ea85bdadd72050e788f",
+        "confirmed_at": 17,
+        "digest": "8f3024131651825fe03465470621777bee8c07e2a34b3e69ce58e858026df2ea"
+      }
+    },
+    {
+      "event": "revision_proposed",
+      "seq": 20,
+      "actor": "analyst",
+      "time": "2026-12-17T15:22:42.472+00:00",
+      "base": 19,
+      "candidate": "LC-012",
+      "file_sha256": "91220fb64aca69ae1409a27d438efcca985477a98365522019d8ae7367097c3e",
+      "kind": "decision",
+      "reason": "The signed seasonal contract was absent from the original score.",
+      "reference": "SUPPLEMENT-7",
+      "topic": "seasonal receipts"
+    },
+    {
+      "event": "revision_reviewed",
+      "seq": 21,
+      "actor": "audit2",
+      "time": "2026-12-17T15:22:42.472+00:00",
+      "approve": true,
+      "candidate": "LC-012",
+      "kind": "decision",
+      "proposal": 20,
+      "reason": "Verified with the buyer and reconciled receipt dates.",
+      "reference": "AUDIT-7"
+    },
+    {
+      "event": "revision_registered",
+      "seq": 22,
+      "actor": "analyst",
+      "time": "2026-12-17T15:22:42.558+00:00",
+      "authorisation": 21,
+      "candidate": "LC-012",
+      "kind": "decision",
+      "proposal": 20,
+      "reference": "AMEND-1",
+      "witness": {
+        "block": 23,
+        "block_hash": "0x3d2a5e9a69cf1a85ef09822c7592746c7993607ef096eb8b80a6d1bee43b708c",
+        "confirmed_at": 23,
+        "digest": "a1c9b0af193e474c1fb668372031dd07704132bb57862b4265560efe76eed88d"
+      }
+    },
+    {
+      "event": "revision_proposed",
+      "seq": 24,
+      "actor": "analyst",
+      "time": "2026-12-17T15:22:42.569+00:00",
+      "base": 22,
+      "clause": "Compare verified seasonal receipts for every shortlisted applicant.",
+      "kind": "policy",
+      "policy": "SYN-CREDIT-RANK-v2",
+      "reason": "Apply the evidence check consistently.",
+      "reference": "POLICY-7",
+      "topic": "seasonal receipts"
+    },
+    {
+      "event": "revision_reviewed",
+      "seq": 25,
+      "actor": "audit3",
+      "time": "2026-12-17T15:22:42.570+00:00",
+      "approve": true,
+      "candidate": null,
+      "kind": "policy",
+      "proposal": 24,
+      "reason": "Verified the policy applies to future cases.",
+      "reference": "REVIEW-7"
+    },
+    {
+      "event": "revision_registered",
+      "seq": 26,
+      "actor": "analyst",
+      "time": "2026-12-17T15:22:42.633+00:00",
+      "authorisation": 25,
+      "candidate": null,
+      "kind": "policy",
+      "proposal": 24,
+      "reference": "RULES-2",
+      "witness": {
+        "block": 29,
+        "block_hash": "0x4966afc8d5275728d943e85d7bf27ff211e7014a6a972840db40f5183db15b2f",
+        "confirmed_at": 29,
+        "digest": "71c5573e2b5d145cd45b991455a6fa9eddefaf351a15861be5f4b2e150fd8b55"
+      }
+    }
+  ],
+  "historical_approvals_rechecked": 3
+}

@@ -1,5 +1,5 @@
 {
-  "browser": "158.0.8127.0",
+  "browser": "141.0.7390.0",
   "cases": [
     {
       "case": "LIVE-TEST-1",
@@ -7,9 +7,25 @@
       "tested": "exception retained after independent reconsideration"
     },
     {
+      "case": "LIMIT-0",
+      "valid_votes": 0,
+      "assessment_options": 0
+    },
+    {
+      "case": "LIMIT-1",
+      "valid_votes": 1,
+      "assessment_options": 1
+    },
+    {
       "case": "LIVE-TEST-2",
       "final": "LC-018",
       "tested": "unsupported priority corrected before registration"
+    },
+    {
+      "case": "LIVE-TEST-2",
+      "original": "LC-018",
+      "amended": "LC-012",
+      "policy": "DEMO-RULE-v2"
     }
   ],
   "assessment_revision": "dismissal preserved the original and separate confirmation updated it",

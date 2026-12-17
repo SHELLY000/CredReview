@@ -69,7 +69,15 @@ function register(id, callback) {
     const button = node.querySelector('button[type="submit"]');
     if (button) button.disabled = true;
     try {
-      await callback(Object.fromEntries(new FormData(node)), node);
+      const data = Object.fromEntries(new FormData(node));
+      if (data.attachment?.name) {
+        if (!window.crypto?.subtle) throw Error("请在本机或 HTTPS 下计算材料摘要。");
+        if (data.attachment.size > 64*1024*1024) throw Error("请选择不超过 64 MB 的文件。");
+        const digest = await crypto.subtle.digest("SHA-256", await data.attachment.arrayBuffer());
+        data.file_sha256 = Array.from(new Uint8Array(digest), n=>n.toString(16).padStart(2,"0")).join("");
+      }
+      delete data.attachment;
+      await callback(data, node);
     } catch (error) {
       showMessage(error.message, true);
     } finally {
@@ -84,7 +92,7 @@ function messageMarkup() {
 
 function frame(contents, login = false) {
   const u = ui.user;
-  root.innerHTML = `<header><div class="bar"><div class="brand">CredReview <em>授信审批复核</em></div>
+  root.innerHTML = `<header><div class="bar"><div class="brand">CredReview v0.2.1 <em>授信审批复核</em></div>
     ${u ? `<div class="user"><span>${esc(u.name)} · ${ROLE[u.role]}</span><button id="logout">退出登录</button></div>` : ""}
     </div></header><main class="${login ? "login" : ""}">${contents}</main>`;
   const logout = named("logout");
@@ -256,6 +264,84 @@ function minorUnits(raw) {
   return Number(whole)*100 + Number(part.padEnd(2, "0"));
 }
 
+const attachment = () => '<label>核对材料（可选，仅在本机计算 SHA-256）<input type="file" name="attachment"></label>';
+const revisionLabels = {revision_withdrawn:"撤回修订",authorised:"独立复核",challenge:"复核异议",released:"首次登记",revision_proposed:"提出修订",revision_reviewed:"独立复审",revision_registered:"修订登记"};
+
+function governanceView(b, choices, analyst, auditor) {
+  let html = "";
+  if (b.policy_revision) html += card("本批次适用的新条款", '<p>' + esc(b.policy_revision.clause) +
+    '</p><small>此前版本 ' + esc(b.policy_revision.previous) + ' · 修订记录 #' + b.policy_revision.registration + '</small>');
+  if (b.gate_plan) {
+    const g = b.gate_plan;
+    const raw = (title, value) => '<label>' + title + '<textarea readonly rows="2">' + esc(value) + '</textarea></label>';
+    html += card("链上双人授权", '<p>网络 ' + esc(b.gate.chain) + ' · 确认深度 ' + esc(b.gate.depth) + '</p>' +
+      '<p class="mono">' + esc(b.gate.contract) + '</p>' +
+      (g.digest ? '<p>待核对记录 #' + g.seq + '。两位保管人核验材料后分别用自己的钱包发送零金额交易，确认后才能登记。</p>' +
+        raw("第一位保管人 · 提交本次摘要", g.propose) + raw("第二位保管人 · 独立确认", g.confirm) :
+        b.phase === "voting" ? '<p>第一位保管人核对本批次名单并在链上锁定后，委员方可提交意见。</p>' : "") +
+      '<details' + (b.phase === "voting" ? " open" : "") + '><summary>开批交易数据（只发送一次）</summary>' +
+      raw("锁定合格选项", g.lock) + '</details>');
+  } else if (analyst || auditor) {
+    html += '<p class="subtle">本地账本模式 · 本批次未启用链上授权。</p>';
+  }
+  if (b.rejected_attempts?.length) {
+    html += card("未计票的提交", table(["记录","委员","申请","原因"], b.rejected_attempts.map(x =>
+      [x.seq,esc(x.actor),esc(x.candidate),"未通过资格或额度校验，不参与评价"])));
+  }
+  if (b.decision_log?.length) {
+    html += card("决定与修订记录", '<details><summary>按发生顺序查看 ' + b.decision_log.length + ' 条记录</summary>' +
+      b.decision_log.map(x => '<article class="record"><strong>#' + x.seq + ' · ' +
+        revisionLabels[x.event] + (x.kind === "policy" ? " · 规则" : "") +
+        (x.approve == null ? "" : x.approve ? " · 同意" : " · 驳回") + ' · ' + esc(x.actor) +
+        '</strong><small>' + esc(x.time) + '</small><p>' +
+        [x.topic,x.policy,x.clause,x.candidate,x.reason,x.reference].filter(Boolean).map(esc).join(" · ") + '</p>' +
+        (x.file_sha256 ? '<small>材料 SHA-256 · ' + esc(x.file_sha256) + '</small>' : "") +
+        (x.witness ? '<small>链上确认区块 ' + x.witness.confirmed_at + ' · 摘要 ' + esc(x.witness.digest) + '</small>' : "") +
+        '</article>').join("") + '</details>');
+  }
+  if (!b.release || !(analyst || auditor)) return html;
+  if (b.policy_signals?.length) html += card("建议复查现行规则", b.policy_signals.map(x =>
+    '<p>“' + esc(x.topic) + '”在 ' + x.count + ' 个不同批次得到独立评价支持。请核对这些案件的可比性，系统不会自动修改规则。</p>').join(""));
+  if (b.retired_by) html += '<p class="notice">后续批次请使用 ' + esc(b.retired_by) + '。本案仍保留开批时的规则。</p>';
+  const pending = b.pending_revision;
+  const pool = b.staffing;
+  const noPair = pool.pair_required && pool.assessors.length < 2;
+  const shortage = noPair || (!pending?.approval && !pool.reviewers.length) ||
+    (pending?.kind === "decision" && pending.approval && !pool.ready);
+  const staffingNote = shortage ?
+    '<p class="notice">当前可用人手不足。请管理员在“账户管理”新增或恢复独立审计员，再刷新本案。已批准的更正还需原复审人处于启用状态。</p>' : "";
+  if (!pending || pending.kind === "decision") {
+    html += card("同案回避与改派", '<p>可复审本案更正　' +
+      (pending?.approval ? esc(pending.approval.actor) + '（已办理）' : esc(pool.reviewers.join("、")) || "暂无") +
+      '</p><p>可办理委员评价　' + (pool.pair_required ? esc(pool.assessors.join("、")) || "暂无" : "本批无需评价") +
+      '</p><small>复审授信更正与评价委员须由不同人员办理。有有效票时须保留两人办理评价纠错。请将本批编号交给符合条件的人员独立登录。</small>' +
+      staffingNote + '<div class="actions"><button id="handoff" type="button">退出并切换经办账号</button></div>');
+  }
+  if (!pending) {
+    const common = field("新情况或共同主题（自行填写）","topic",'required maxlength="120"') +
+      note("此前遗漏了什么，为什么需要更改？") + source("补充材料编号") + attachment() + submit("提交独立复审");
+    const next = Object.fromEntries(Object.entries({"":"暂缓分配",...choices}).filter(([k])=>(k||null)!==b.effective.candidate));
+    html += card("登记后纠错", '<p>旧决定和理由始终保留。更正仅更新本工作台的记录，评委评价另行复核。</p>' +
+      (pool.reviewers.length ? '<details><summary>更正本案决定</summary>' + form("changeDecision",select("拟更正为","candidate",next) + common) + '</details>' : "") +
+      (b.retired_by ? "" : '<details><summary>提出以后适用的新规则</summary>' + form("changePolicy",
+        field("新规则版本编号","policy",'required maxlength="400"') + note("新条款全文","clause") + common) + '</details>'));
+  } else {
+    const independent = auditor && (pending.kind === "decision" ? pool.reviewers.includes(ui.user.name)
+      : ![pending.actor,b.effective.auditor,b.authorisation.actor].includes(ui.user.name));
+    const target = pending.kind === "policy" ? pending.policy + " · " + pending.clause : (pending.candidate ?? "暂缓分配");
+    const control = pending.approval && pending.kind === "decision" && !pool.ready ? "暂停登记，请先补足可用人手。"
+      : pending.approval ? (analyst ? form("register-revision",source("修订登记编号（本案内不得重复）") + submit("登记已确认的修订")) : "已复审，等待经办登记。")
+      : independent ? form("review-revision",select("独立结论","approve",{"":"请选择","true":"同意","false":"驳回"}) +
+        note("独立核实的理由") + source("独立证据编号") + attachment() + submit("签发修订复审结论"))
+      : "等待未参与提案及原决定的审计员复审。";
+    if (pending.actor === ui.user.name) html += card("撤回提案", '<details><summary>撤回且保留记录</summary>' +
+      form("withdraw-revision",note("撤回理由") + source() + submit("撤回本次修订")) + '</details>');
+    html += card("修订待处理 · #" + pending.seq, '<p><strong>' + esc(target) + '</strong></p><p>' +
+      [pending.actor,pending.topic,pending.reason,pending.reference].map(esc).join(" · ") + '</p>' + control);
+  }
+  return html;
+}
+
 function batchView(b) {
   const analyst = ui.user.role === "analyst";
   const auditor = ui.user.role === "auditor";
@@ -271,26 +357,36 @@ function batchView(b) {
     <p class="subtle"><span class="mono">${esc(b.id)}</span> · ${DATA[b.data_class]} · ${esc(b.domain)}</p></div>${status(PHASE[b.phase], b.phase)}</div>
     <div class="overview"><div><small>可分配额度</small><strong>${money(b.budget_minor,b.currency)}</strong></div>
     <div><small>基准优先项</small><strong>${esc(b.baseline.join("、"))}</strong></div>
-    <div><small>当前安排</small><strong>${esc(b.release?.candidate ?? b.authorisation?.candidate ?? b.tallies?.proposed ?? "未确定")}</strong></div></div>
+    <div><small>当前安排</small><strong>${esc(b.effective ? (b.effective.candidate ?? "未分配") : b.authorisation ? (b.authorisation.candidate ?? "暂缓") : (b.tallies?.proposed ?? "未确定"))}</strong></div></div>
     <p class="subtle">适用规则 ${esc(b.policy)} · ${b.mode === "equal" ? "等权表决" : "动态权重演练"}</p>${candidates}</section>`;
   const own = b.votes[ui.user.name];
   const exceptionNotice = `<div class="notice" id="exceptionNotice" hidden>该申请偏离评分排序。请说明差别并登记可复核的证据编号。</div>`;
-  let sections = "";
+  let sections = governanceView(b, choices, analyst, auditor);
   if (reviewer && b.phase === "voting") {
+    const ballotChoices = {...choices};
+    if (b.tally_rule) {
+      for (const c of b.candidates) {
+        if (!eligible.includes(c)) ballotChoices[c.id] = c.id + "（不符合硬约束，提交将被拒收）";
+      }
+    }
     sections += card(own ? "修改已提交意见" : "独立提交审批意见", form("ballot",
-      select("拟优先申请", "candidate", {"":"回避本案", ...choices}, own?.candidate ?? b.baseline[0]) +
+      select("拟优先申请", "candidate", {"":"回避本案", ...ballotChoices}, own?.candidate ?? b.baseline[0]) +
       exceptionNotice + note("具名说明或回避理由") +
       field("支持证据编号（偏离基准时必填）", "reference", 'maxlength="400"') +
-      submit(own ? "保存新版本" : "提交签认")));
+      attachment() + submit(own ? "保存新版本" : "提交签认")));
   }
   if (analyst && b.phase === "voting") {
     sections += card("表决进度", `<p>已回应 ${b.response_count} / ${b.reviewers.length} 位委员</p>
-     <p class="subtle">全部委员需要表决或回避。至少两张有效票才能封存计票。</p>
+     <p class="subtle">${b.tally_rule ? "每人须投票、回避或有超限拒收记录。仅一票有效也计票，零票按基准送独立复核。" : "此批按开批规则须至少两张有效票。"}</p>
      ${form("tally", submit("封存并计算两种表决结果"))}`);
   }
   if (b.cancellation) sections += card("取消依据", `<p>${esc(b.cancellation.reason)} · ${esc(b.cancellation.actor)}</p>`);
   if (b.tallies) {
     const t = b.tallies;
+    if (t.basis === "baseline") {
+      sections += card("零张有效票 · 独立复核", "<p>按基准排序送审，" +
+        (t.proposed ? "优先复核 " : "并列最高分需人工判断，候选为 ") + esc(b.baseline.join("、")) + "。</p>");
+    }
     const reports = [["等权表决",t.equal], ["动态权重",t.adaptive]];
     sections += card("表决结果", table(["模式", "推荐", "票值"], reports.map(([label, row]) => [
       label, esc(row.candidate ?? (row.leaders.length ? "并列 " + row.leaders.join("、") : "无票")),
@@ -299,13 +395,13 @@ function batchView(b) {
       '<p class="notice">正式推荐偏离基准，需独立复核。</p>' : ""));
   }
   const ballots = Object.entries(b.votes_history).flatMap(([name, history]) =>
-    history.map(v => [esc(name), esc(v.seq), esc(v.candidate ?? "回避"), esc(v.reason), esc(v.reference), v.exception ? status("偏离", "warning") : ""]));
+    history.map(v => [esc(name), esc(v.seq), esc(v.candidate ?? "回避"), esc(v.reason), esc(v.reference) + (v.file_sha256 ? "<small class=hash>" + esc(v.file_sha256) + "</small>" : ""), v.exception ? status("偏离", "warning") : ""]));
   if (ballots.length) sections += card("具名意见与修改记录", table(["委员", "序号", "申请", "理由", "证据编号", "提示"], ballots));
   if (b.challenge) sections += card("复核异议", `<p>${esc(b.challenge.reason)} · ${esc(b.challenge.reference)} · 原复核人 ${esc(b.challenge.previous.actor)}</p>`);
   if (auditor && b.phase === "review") sections += card("独立复核", form("authorise",
     `<div class="formgrid">${select("结论", "action", ACTION, b.tallies?.proposed ? "uphold" : "correct")}
     ${select("核准对象", "candidate", {"":"暂缓时留空",...choices}, b.tallies?.proposed || "")}</div>` +
-    note("独立复核理由") + source("独立证据编号") + submit("签发复核结论")));
+    field("例外主题（自拟，选填）", "topic", 'maxlength="120"') + note("独立复核理由") + source("独立证据编号") + attachment() + submit("签发复核结论")));
   if (b.authorisation) {
     const a = b.authorisation;
     sections += card("复核结论", `<p><strong>${ACTION[a.action]} · ${esc(a.candidate ?? "未分配")}</strong></p>
@@ -316,10 +412,12 @@ function batchView(b) {
       ? '<p class="notice" id="migrationReleaseNotice">本机构领域有旧诚信限制待归类。审计员完成双人确认后方可登记。</p>'
       : form("release", source("银行业务登记编号或演练编号") + submit("登记复核后的决定")));
     if (analyst || auditor) sections += card("对复核结论提出异议",
-      `<details><summary>提交异议并交另一位审计员复核</summary>${form("challenge", note("异议理由") + source() + submit("提交异议"))}</details>`);
+      `<details><summary>提交异议并交另一位审计员复核</summary>${form("challenge", note("异议理由") + source() + attachment() + submit("提交异议"))}</details>`);
   }
   if (b.release) {
-    sections += card("最终决定登记", `<p>${esc(b.release.candidate ?? "未分配")} · ${esc(b.release.reference)} · ${esc(b.release.actor)}</p>`);
+    sections += card("首次决定登记", `<p>${esc(b.release.candidate ?? "未分配")} · ${esc(b.release.reference)} · ${esc(b.release.actor)}</p>`);
+    if (b.effective.seq !== b.revision_head || b.effective.authorisation !== b.release.authorisation)
+      sections += card("目前有效的决定", `<p>${esc(b.effective.candidate ?? "未分配")} · ${esc(b.effective.reference)} · #${b.effective.seq}</p>`);
     if (analyst || auditor) sections += assessmentView(b, auditor);
   }
   if (analyst && ["voting","review","authorised"].includes(b.phase)) {
@@ -343,15 +441,26 @@ function assessmentView(b, auditor) {
     [esc(name), FINDING[record.finding], esc(record.actor), esc(record.reason), esc(record.reference)]);
   let result = card("开批时的权重快照", table(["委员", "已验证次数", "累计均分", "判断权重", "生效权重", "诚信状态"], weightRows));
   if (records.length) result += card("当前判断证据", table(["委员", "结论", "评价人", "理由", "证据编号"], records));
-  if (auditor && b.authorisation?.actor !== ui.user.name) {
-    const eligible = Object.fromEntries(Object.entries(b.votes).filter(([,v]) => v.candidate).map(([name]) => [name,name]));
-    result += card("登记判断证据", form("assess", `<div class="formgrid">${select("审批委员", "reviewer", eligible)}
+  if (!b.staffing.pair_required) {
+    result += card("委员评价", "<p>本批无有效票，无需评价。被拒绝的提交和回避记录均不改变委员权重。</p>");
+  } else if (auditor && b.staffing.assessors.includes(ui.user.name)) {
+    const eligible = Object.fromEntries(Object.entries(b.votes).filter(([name,v]) =>
+      v.candidate && !b.pending_assessments?.[name] && b.assessments[name]?.actor !== ui.user.name)
+      .map(([name]) => [name,name]));
+    const binding = b.effective.topic && b.effective.candidate && !b.baseline.includes(b.effective.candidate)
+      ? '<label id="linkSupport" hidden><input type="checkbox" name="supports_decision" value="' + b.effective.seq +
+        '">本次证据明确支持第 ' + b.effective.seq + ' 条登记的理由“' + esc(b.effective.topic) +
+        '”，可用于跨批次规则复查</label>' : "";
+    if (Object.keys(eligible).length) result += card("登记判断证据", form("assess", `<div class="formgrid">${select("审批委员", "reviewer", eligible)}
       ${select("评价结论", "finding", FINDING, "indeterminate")}</div>` +
       '<small>证据不足的结论仍会留痕。按现行规则，该结论暂不计入新批次的委员权重。</small>' +
-      note("先写明这次判断如何被验证") + source("独立证据编号。已有评价时，此操作提交待确认的修订") + submit("登记／提出修订")));
+      binding + note("先写明这次判断如何被验证") + source("独立证据编号。已有评价时，此操作提交待确认的修订") + submit("登记／提出修订")));
+    else result += '<p class="notice">暂无可直接评价的委员。修订自己的评价须由其他评价人提出。</p>';
     const pending = Object.fromEntries(Object.entries(b.pending_assessments ?? {})
       .filter(([,record]) => record.actor !== ui.user.name).map(([name, record]) =>
-      [name, `${name} · ${FINDING[record.finding]} · ${record.actor}`]));
+      [name, `${name} · ${FINDING[record.finding]} · ${record.actor}` +
+        (record.support_link ? " · 支持 #" + record.support_link.decision + " " + record.support_link.topic +
+          (record.support_link.decision !== b.effective.seq ? "（决定已变更，请驳回重提）" : "") : "")]));
     if (Object.keys(pending).length) {
       result += card("审理待确认的评价修订", form("assessResolve",
         select("修订提案", "reviewer", pending) + select("处置", "action", {confirm:"确认修订",dismiss:"驳回修订"}) +
@@ -359,8 +468,8 @@ function assessmentView(b, auditor) {
     }
   }
   if (b.outcomes.length) result += card("后续履约观察", table(["日期","状态","依据","登记人"], b.outcomes.map(o =>
-    [esc(o.observed_on),PAY[o.status],esc(o.reference),esc(o.actor)])));
-  if (b.release.candidate) result += card("追加履约观察", form("outcome",
+    [esc(o.observed_on) + " · " + esc(o.candidate),PAY[o.status],esc(o.reference),esc(o.actor)])));
+  if (b.effective.candidate) result += card("追加履约观察 · " + esc(b.effective.candidate), form("outcome",
     `<div class="formgrid">${select("状态", "status", PAY)}${field("观察日期", "observed_on", 'type="date" required')}</div>` +
     source("贷后材料编号") + submit("追加观察")));
   return result;
@@ -407,6 +516,19 @@ function bindBatches() {
   const path = `/batches/${encodeURIComponent(b.id)}`;
   if (named("downloadCase")) named("downloadCase").onclick = () =>
     downloadAudit(`cases/${encodeURIComponent(b.id)}`, `credreview-case-${b.id}.json`);
+  if (named("handoff")) named("handoff").onclick = () => named("logout").click();
+  if (named("linkSupport")) {
+    const form = named("assess"), box = form.elements.supports_decision;
+    const updateLink = () => {
+      const matching = form.elements.finding.value === "supported" &&
+        b.votes[form.elements.reviewer.value]?.candidate === b.effective.candidate;
+      box.checked = false;
+      box.disabled = !matching;
+      named("linkSupport").hidden = !matching;
+    };
+    form.elements.reviewer.onchange = form.elements.finding.onchange = updateLink;
+    updateLink();
+  }
   register("assessResolve", async data => {
     await api(`${path}/assess`, {...data, proposal: b.pending_assessments[data.reviewer].seq,
       supersedes: b.assessments[data.reviewer].seq});
@@ -422,21 +544,40 @@ function bindBatches() {
     }
     const selectCandidate = ballot.elements.candidate;
     if (previous && previous.candidate === null) selectCandidate.value = "";
+    const notice = named("exceptionNotice");
+    const description = notice.textContent;
     const flag = () => {
-      const exception = Boolean(selectCandidate.value && !b.baseline.includes(selectCandidate.value));
-      named("exceptionNotice").hidden = !exception;
+      const selected = b.candidates.find(c => c.id === selectCandidate.value);
+      const rejected = selected && (!selected.eligible || selected.amount_minor > b.budget_minor);
+      const exception = Boolean(selected && !rejected && !b.baseline.includes(selected.id));
+      notice.hidden = !exception && !rejected;
+      notice.textContent = rejected ? "此项超预算或不符合资格。提交仅留痕，计为已回应，不会替换已接受的投票。封存前可改投。" : description;
       ballot.elements.reference.required = exception;
     };
     selectCandidate.onchange = flag;
     flag();
   }
+  for (const [id, kind] of [["changeDecision","decision"],["changePolicy","policy"]]) {
+    register(id, async data => {
+      await api(path + "/propose-revision", {...data, kind, candidate:data.candidate || null, base:b.revision_head});
+      showMessage("已提交独立复审，当前决定仍有效。");
+      await render();
+    });
+  }
   const transform = {
+    "withdraw-revision": data => ({...data, proposal:b.pending_revision.seq}),
+    "review-revision": data => {
+      if (!data.approve) throw Error("请选择独立复审结论。");
+      return {...data, approve:data.approve==="true", proposal:b.pending_revision.seq};
+    },
+    "register-revision": data => ({...data,authorisation:b.pending_revision.approval.seq}),
     ballot: data => ({...data, candidate: data.candidate || null, supersedes: b.votes[ui.user.name]?.seq ?? null}),
     tally: () => ({}),
     authorise: data => ({...data, candidate: data.candidate || null}),
     release: data => ({...data, authorisation: b.authorisation.seq}),
     challenge: data => ({...data, authorisation: b.authorisation.seq}),
-    assess: data => ({...data, supersedes: b.assessments[data.reviewer]?.seq ?? null}),
+    assess: data => ({...data, ...(data.supports_decision ? {supports_decision:Number(data.supports_decision)} : {}),
+      supersedes: b.assessments[data.reviewer]?.seq ?? null}),
     outcome: data => data,
     cancel: data => data,
   };

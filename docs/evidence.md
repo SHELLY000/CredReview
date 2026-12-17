@@ -28,6 +28,10 @@ credreview replay credreview-bundle.json LIVE-TEST-2 --signed signed-checkpoint.
 
 Use a checkpoint from the same deployment at or after the case's last disclosed event. When only an older prefix is witnessed, the result reports the exact covered sequence and whether every disclosed event is covered. An unsigned checkpoint should only be used if obtained independently over a trusted channel. The packet's own head only supports self-consistency. A scoped packet cannot independently recompute opening weights because other cases' grades remain hidden. Use full-bundle replay for this purpose. The legacy prefix is represented by its tip commitment when verifying a newly opened case in an upgraded database. A case opened under 0.1.0 requires the full export instead. Specify a witness within the disclosed version-2 path for scoped verification.
 
+## EVM registration gate
+
+The v0.2.1 [two-party gate](governance.md) checks contract state before voting and registration in a separately configured workspace. Its archived evidence can be checked with `verify-gate` against an RPC retaining historical state. Regular bundle verification validates the recorded links only. The earlier checkpoint transaction procedure below remains available separately.
+
 ## Optional EVM witness
 
 `credreview anchor-digest signed-checkpoint.json witness-public.pem` prints a domain-separated 32-byte digest suitable as the transaction's calldata. An organisation can submit a zero-value transaction to its own chosen wallet address using that wallet's trusted signing interface and the printed calldata. The sender and recipient must both be that same previously trusted external signer; never package keys or send case files. Whether a network is independent depends on its custody and consensus arrangements. The app exports the digest and the CLI verifies a mined receipt. The operator authorises and pays any network fee separately.

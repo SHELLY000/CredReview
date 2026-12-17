@@ -1,11 +1,8 @@
 cff-version: 1.2.0
-message: "If you use CredReview, cite this software release. Corresponding author: Li Zhou (20200122@wbu.edu.cn)."
+message: "If you use CredReview, cite the version and source revision you used. Corresponding author: Li Zhou (20200122@wbu.edu.cn)."
 title: CredReview
 type: software
-version: 0.1.1
-date-released: "2026-12-10"
-doi: 10.5281/zenodo.25039898
-commit: 7bedea42892660f087c5df0f4a43ec173ade53f3
+version: 0.2.1
 repository-code: "https://github.com/SHELLY000/CredReview"
 authors:
   - family-names: Zhou

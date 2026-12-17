@@ -57,13 +57,14 @@ def training_batch(batch_id, title):
 def setup_demo(store, seed):
     configure(store, DEMO_PASSWORD)
     store.add_user("admin", "audit3", "auditor", DEMO_PASSWORD)
+    store.add_user("admin", "audit4", "auditor", DEMO_PASSWORD)
     if seed:
         for batch_id, title in (
             ("TRAIN-001", "小微授信额度分配（演练）"),
             ("TRAIN-002", "季节性现金流复核（演练）"),
         ):
             store.open_batch("analyst", training_batch(batch_id, title))
-    print("Training accounts: admin, analyst, audit1–audit3, reviewer1–reviewer5")
+    print("Training accounts: admin, analyst, audit1–audit4, reviewer1–reviewer5")
     print(f"Training-only password: {DEMO_PASSWORD}")
     print("!" * 72)
     print("演示口令仅限训练，正式影子使用必须改密。")

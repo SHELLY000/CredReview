@@ -10,9 +10,9 @@ from credreview.experiment_3to1 import BASELINE, EXCEPTION, REVIEWER, run_experi
 class MatchedGovernanceTests(unittest.TestCase):
     def test_matched_vote_intentions_and_follow_on_weights(self):
         expected = (
-            ("blocked", 1, 3, None, None, "1", "3"),
-            ("supported", 4, 0, EXCEPTION, "supported", "37/36", "109/36"),
-            ("material_error", 4, 0, BASELINE, "material_error", "35/36", "107/36"),
+            ("blocked", 1, 3, BASELINE, None, "1", "3"),
+            ("supported", 4, 0, EXCEPTION, "supported", "37/36", "37/12"),
+            ("material_error", 4, 0, BASELINE, "material_error", "35/36", "35/12"),
             ("indeterminate", 4, 0, BASELINE, "indeterminate", "1", "3"),
         )
         with tempfile.TemporaryDirectory() as scratch:
@@ -40,6 +40,12 @@ class MatchedGovernanceTests(unittest.TestCase):
                     self.assertEqual(replay["tallies_recalculated"], bool(candidate))
                     self.assertEqual(len(replay["state"]["votes"]), accepted)
                     self.assertEqual(transcript["rejected_actions"]["register_before_authorisation"]["status"], 409)
+                    for reviewer in ("reviewer1", "reviewer2", "reviewer3"):
+                        self.assertEqual(case["follow_on_weights"][reviewer]["effective"], weight)
+                    self.assertEqual(case["follow_on_weights"]["reviewer4"]["effective"], "1")
+                    if name == "blocked":
+                        self.assertEqual(case["first_equal_tally"], {BASELINE: "1"})
+                        self.assertEqual(case["findings"], {"reviewer4": "indeterminate"})
                     if name == "supported":
                         self.assertEqual(case["authorised_by"], "audit2")
                         self.assertEqual(transcript["rejected_actions"]["stale_authorisation"]["status"], 409)
