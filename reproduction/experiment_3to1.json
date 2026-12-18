@@ -1,6 +1,6 @@
 {
-  "code_version": "0.2.1",
-  "protocol": "matched-3to1-v2",
+  "code_version": "0.3.1",
+  "protocol": "matched-3to1-v4",
   "data_class": "synthetic",
   "candidates": [
     {
@@ -46,8 +46,12 @@
       "findings": {
         "reviewer4": "indeterminate"
       },
-      "assessed_reviewer": null,
-      "finding": null,
+      "assessment_status": {
+        "reviewer1": "not_assessed",
+        "reviewer2": "not_assessed",
+        "reviewer3": "not_assessed",
+        "reviewer4": "unscored"
+      },
       "original_weights": {
         "reviewer1": {
           "effective": "1",
@@ -157,8 +161,12 @@
         "reviewer3": "supported",
         "reviewer4": "indeterminate"
       },
-      "assessed_reviewer": "reviewer1",
-      "finding": "supported",
+      "assessment_status": {
+        "reviewer1": "scored",
+        "reviewer2": "scored",
+        "reviewer3": "scored",
+        "reviewer4": "unscored"
+      },
       "original_weights": {
         "reviewer1": {
           "effective": "1",
@@ -268,8 +276,12 @@
         "reviewer3": "material_error",
         "reviewer4": "indeterminate"
       },
-      "assessed_reviewer": "reviewer1",
-      "finding": "material_error",
+      "assessment_status": {
+        "reviewer1": "scored",
+        "reviewer2": "scored",
+        "reviewer3": "scored",
+        "reviewer4": "unscored"
+      },
       "original_weights": {
         "reviewer1": {
           "effective": "1",
@@ -379,8 +391,12 @@
         "reviewer3": "indeterminate",
         "reviewer4": "indeterminate"
       },
-      "assessed_reviewer": "reviewer1",
-      "finding": "indeterminate",
+      "assessment_status": {
+        "reviewer1": "unscored",
+        "reviewer2": "unscored",
+        "reviewer3": "unscored",
+        "reviewer4": "unscored"
+      },
       "original_weights": {
         "reviewer1": {
           "effective": "1",
@@ -488,8 +504,12 @@
       "findings": {
         "reviewer4": "indeterminate"
       },
-      "assessed_reviewer": null,
-      "finding": null,
+      "assessment_status": {
+        "reviewer1": "not_assessed",
+        "reviewer2": "not_assessed",
+        "reviewer3": "not_assessed",
+        "reviewer4": "unscored"
+      },
       "original_weights": {
         "reviewer1": {
           "effective": "1",
@@ -599,8 +619,12 @@
         "reviewer3": "supported",
         "reviewer4": "material_error"
       },
-      "assessed_reviewer": "reviewer1",
-      "finding": "supported",
+      "assessment_status": {
+        "reviewer1": "scored",
+        "reviewer2": "scored",
+        "reviewer3": "scored",
+        "reviewer4": "scored"
+      },
       "original_weights": {
         "reviewer1": {
           "effective": "1",
@@ -710,8 +734,12 @@
         "reviewer3": "material_error",
         "reviewer4": "supported"
       },
-      "assessed_reviewer": "reviewer1",
-      "finding": "material_error",
+      "assessment_status": {
+        "reviewer1": "scored",
+        "reviewer2": "scored",
+        "reviewer3": "scored",
+        "reviewer4": "scored"
+      },
       "original_weights": {
         "reviewer1": {
           "effective": "1",
@@ -821,8 +849,12 @@
         "reviewer3": "indeterminate",
         "reviewer4": "indeterminate"
       },
-      "assessed_reviewer": "reviewer1",
-      "finding": "indeterminate",
+      "assessment_status": {
+        "reviewer1": "unscored",
+        "reviewer2": "unscored",
+        "reviewer3": "unscored",
+        "reviewer4": "unscored"
+      },
       "original_weights": {
         "reviewer1": {
           "effective": "1",

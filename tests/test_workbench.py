@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from oversight_fixture import proof, clear, supervisors, draft
 from unittest import mock
 
 from fastapi.testclient import TestClient
@@ -27,6 +28,7 @@ class WorkbenchTests(unittest.TestCase):
         cls.path = Path(cls.temp.name)
         initial = cls.path / "initial.sqlite3"
         configure(Store(initial), DEMO_PASSWORD)
+        supervisors(Store(initial))
         cls.initial = initial.read_bytes()
 
     @classmethod
@@ -53,7 +55,7 @@ class WorkbenchTests(unittest.TestCase):
             "reason": "Independent review of the submitted reasons", "reference": "AUDIT-1"})
 
     def register(self, seq):
-        return self.store.release("analyst", "B1", {"authorisation": seq, "reference": "REGISTER-1"})
+        return self.store.release("analyst", "B1", {**proof(self.store,"B1"), "authorisation": seq, "reference": "REGISTER-1"})
 
     def test_roles_blindness_revision_budget(self):
         initial = self.vote(PANEL[0], "LC-018")
@@ -88,6 +90,7 @@ class WorkbenchTests(unittest.TestCase):
         second = self.authorise("audit2", "LC-012", "uphold")
         with self.assertRaisesRegex(RuleError, "changed"):
             self.register(first["seq"])
+        clear(self.store, "B1")
         self.assertEqual(self.register(second["seq"])["payload"]["candidate"], "LC-012")
         with self.assertRaisesRegex(RuleError, "current independent"):
             self.register(second["seq"])
@@ -108,8 +111,9 @@ class WorkbenchTests(unittest.TestCase):
     def test_assessment_replacement_and_outcome_separation(self):
         self.tally()
         decision = self.authorise()
-        self.register(decision["seq"])
-        self.store.outcome("analyst", "B1", {"status": "performing", "observed_on": str(date.today()),
+        registration = self.register(decision["seq"])
+        self.store.outcome("analyst", "B1", {"decision": registration["seq"], "candidate": "LC-018",
+                                             "status": "performing", "observed_on": str(date.today()),
                                              "reference": "REPAY-1"})
         with self.store.tx() as db:
             untouched = reliability(self.store.history(db), "working-capital", PANEL[0])
@@ -408,6 +412,7 @@ class WorkbenchTests(unittest.TestCase):
             self.authorise("audit2")
         self.store.add_user("admin", "audit3", "auditor", DEMO_PASSWORD)
         second = self.authorise("audit3", "LC-012", "uphold")
+        clear(self.store, "B1")
         self.assertEqual(self.register(second["seq"])["payload"]["candidate"], "LC-012")
 
     @staticmethod
@@ -666,6 +671,7 @@ class WorkbenchTests(unittest.TestCase):
         self.store.challenge("analyst", "B1", {"authorisation": first["seq"],
                           "reason": "New verified income evidence", "reference": "INCOME-1"})
         second = self.authorise("audit2", "LC-012", "uphold")
+        clear(self.store, "B1")
         self.register(second["seq"])
         self.assertIsNone(self.store.batch("audit2", "B1").get("challenge"))
         events = self.store.export("audit2")["events"]

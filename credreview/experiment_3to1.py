@@ -89,7 +89,28 @@ def authorise(store, actor, action, candidate, reason, reference):
 
 
 def release(store, sequence):
-    return store.release("analyst", CASE, {"authorisation": sequence, "reference": "SYN-REGISTER-01"})
+    return store.release("analyst", CASE, {**(store.batch("analyst", CASE).get("oversight") or {}).get("proof", {}), "authorisation": sequence, "reference": "SYN-REGISTER-01"})
+
+
+def training_hearing(store, batch_id):
+    """Scripted evidence only for the synthetic matched experiment and local chain run."""
+    s = store.batch("analyst", batch_id)
+    require(s["data_class"]=="synthetic" and batch_id==CASE,"Synthetic matched cases only")
+    review = s["oversight"]
+    policy = review["kind"] == "policy"
+    clause = s["pending_revision"]["clause"] if policy else (
+        "Check omitted receivables for every shortlisted applicant. Count only amounts confirmed "
+        "by the buyer with payment dates inside the loan term. Keep eligibility and budget limits.")
+    notice = store.publish_rule("analyst", batch_id, {
+        "authority":review["authority"], "clause":clause,
+        "scope_ids":[x["id"] for x in review["current"]], "operation":"add",
+        "rationale":"Apply the same verification to every applicant before accepting omitted cash flows.",
+        "checks":{"LC-018":"Confirmed existing score includes all receipts.",
+                  "LC-012":"Buyer confirmed the omitted receivable and payment date.",
+                  "LC-010":"No additional receivable was substantiated."}})
+    for person, text in [("oversight1","The same evidence standard covers all applicants."),
+                         ("oversight2","The comparison preserves eligibility and budget constraints.")]:
+        store.rule_opinion(person,{"notice":notice["seq"],"opinion":"approve","comment":text})
 
 
 def run_case(store, name, budget, finding, stance):
@@ -125,6 +146,10 @@ def run_case(store, name, budget, finding, stance):
             final = authorise(store, "audit2", "uphold", EXCEPTION, reason, reference)
         else:
             final = authorise(store, "audit1", "correct", BASELINE, reason, reference)
+        if finding=="supported":
+            checks["premature_exception"] = expect_rejection(
+                lambda: release(store,final["seq"]),409,"Public rule review")
+            training_hearing(store, CASE)
         release(store, final["seq"])
         # Synthetic inputs to the assessor. Never infer a finding from a tally.
         for reviewer in REVIEWERS:
@@ -163,8 +188,11 @@ def run_case(store, name, budget, finding, stance):
         "registered_candidate": state["release"]["candidate"] if state["release"] else None,
         "stance": stance,
         "findings": {user: item["finding"] for user, item in state["assessments"].items()},
-        "assessed_reviewer": REVIEWER if finding else None,
-        "finding": finding,
+        "assessment_status": {
+            user: ("not_assessed" if user not in state["assessments"] else
+                   "unscored" if state["assessments"][user]["finding"] == "indeterminate" else "scored")
+            for user in REVIEWERS
+        },
         "original_weights": state["weights"],
         "follow_on_weights": later["weights"],
         "follow_on_tallies": later["tallies"],
@@ -180,7 +208,7 @@ def run_experiment(directory):
     """Export a four-case comparison and the explicit-denial variation."""
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
-    summary = {"code_version": __version__, "protocol": "matched-3to1-v2",
+    summary = {"code_version": __version__, "protocol": "matched-3to1-v4",
                "data_class": "synthetic", "candidates": CANDIDATES, "cases": [], "denial_cases": []}
     with TemporaryDirectory(prefix="credreview-comparison-") as scratch:
         for stance, key in (("rank", "cases"), ("deny", "denial_cases")):
@@ -188,6 +216,9 @@ def run_experiment(directory):
                 store = Store(Path(scratch) / f"{stance}-{name}.sqlite")
                 configure(store, DEMO_PASSWORD, reviewers=REVIEWERS)
                 store.add_user("admin", "audit3", "auditor", DEMO_PASSWORD)
+                if finding=="supported":
+                    for person in ("oversight1","oversight2"):
+                        store.add_user("admin",person,"supervisor",DEMO_PASSWORD)
                 result = run_case(store, name, budget, finding, stance)
                 summary[key].append(result["summary"])
                 prefix = name if stance == "rank" else "deny-" + name

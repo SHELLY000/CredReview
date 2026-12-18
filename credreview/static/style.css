@@ -82,3 +82,7 @@ textarea[readonly]{font:12px/1.5 Consolas,monospace;background:#eff5f6;word-brea
 #linkSupport[hidden] { display: none; }
 #linkSupport { display: flex; align-items: center; gap: .5rem; }
 #linkSupport input { width: auto; }
+#proposalEvidence { background: var(--bg); border-radius: 8px; padding: 12px; min-width: 0; overflow-wrap: anywhere; }
+#proposalEvidence p { margin: 8px 0 0; }
+#proposalEvidence td { white-space: normal; overflow-wrap: anywhere; }
+#proposalEvidence td:nth-child(4) { min-width: 10rem; }

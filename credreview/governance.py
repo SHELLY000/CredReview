@@ -20,7 +20,7 @@ def support(data):
             **attachment(data)}
 
 
-def proposal(state, actor, data):
+def proposal(state, actor, data, *, replay=False):
     require(state["phase"] == "released" and not state.get("pending_revision"),
             "A registered case without a pending revision is required", 409)
     base = integer(data.get("base"), "Prior decision", 1, 2**53-1)
@@ -38,7 +38,12 @@ def proposal(state, actor, data):
     else:
         policy = description(data.get("policy"), "new policy version", maximum=400)
         require(policy != state["policy"], "Use a new policy version")
-        result.update(policy=policy, clause=description(data.get("clause"), "new rule", minimum=5))
+        if replay and state.get("public_review", 0) < 2:
+            clause = description(data.get("clause"), "new rule", minimum=5)
+        else:
+            from .oversight import public_text
+            clause = public_text(state, data.get("clause"), "new rule")
+        result.update(policy=policy, clause=clause)
     return result
 
 
@@ -90,7 +95,7 @@ def current_link(state, reviewer):
 def review(state, actor, data, *, strict=True):
     pending = state.get("pending_revision")
     seq = integer(data.get("proposal"), "Proposal", 1, 2**53-1)
-    require(pending and seq == pending["seq"] and not pending.get("approval"),
+    require(pending and seq == pending["seq"] and not pending.get("approval") and not pending.get("closure"),
             "Review the current pending proposal only", 409)
     require(actor not in (pending["actor"], state["effective"]["auditor"], state["authorisation"]["actor"]),
             "An auditor independent of the proposal and prior decision is required", 403)
@@ -100,6 +105,50 @@ def review(state, actor, data, *, strict=True):
     require(type(data.get("approve")) is bool, "An explicit review decision is required")
     return {"proposal": seq, "approve": data["approve"], "kind": pending["kind"],
             "candidate": pending.get("candidate"), **support(data)}
+
+
+def account_active(db, name):
+    row = db.execute("SELECT active FROM users WHERE name=?", (name,)).fetchone()
+    return bool(row and row["active"])
+
+
+def require_active_approver(db, name):
+    require(account_active(db, name), "Approver inactive. Obtain a fresh approval or restore the account.", 409)
+
+
+def can_close(state, actor):
+    pending = state["pending_revision"]
+    return actor not in {pending["actor"], pending.get("approval", {}).get("actor"),
+                          pending.get("closure", {}).get("actor"), *decision_auditors(state)}
+
+
+def closure_payload(state, actor, data, decide, *, replay=False):
+    """End an abandoned proposal only. Never transfer its approval or change the allocation."""
+    pending = state.get("pending_revision")
+    seq = integer(data.get("proposal"), "Proposal", 1, 2**53-1)
+    require(pending and pending["seq"] == seq, "No matching pending revision", 409)
+    result = {"proposal": seq, "kind": pending["kind"], **support(data)}
+    request = pending.get("closure")
+    if not decide:
+        require(not request, "Closure already requested", 409)
+        require(actor != pending["actor"], "Use ordinary withdrawal for your own proposal", 403)
+        approval = pending.get("approval", {}).get("seq")
+        require(data.get("approval") == approval, "Approval changed. Refresh the case.", 409)
+        history = pending.get("closure_history", [])
+        if not replay or state.get("submission_checks") or "last_close" in data:
+            last = history[-1]["decision"]["seq"] if history else None
+            seen = data.get("last_close")
+            require(seen == last and type(seen) is type(last),
+                    "Closure history changed. Refresh and review the latest decision.", 409)
+            require(all(row["request"]["reference"].strip().casefold() != result["reference"].casefold()
+                        for row in history), "New closure evidence required after dismissal.", 409)
+            result["last_close"] = last
+        return {**result, "approval": approval}
+    request_id = integer(data.get("request"), "Closure request", 1, 2**53-1)
+    require(request and request["seq"] == request_id, "Closure request changed", 409)
+    require(can_close(state, actor), "An independent auditor must decide closure", 403)
+    require(type(data.get("close")) is bool, "Explicit closure disposition required")
+    return {**result, "request": request_id, "close": data["close"]}
 
 
 def withdrawal(state, actor, data):
@@ -113,7 +162,7 @@ def withdrawal(state, actor, data):
 def registration(state, data, *, strict=True):
     pending = state.get("pending_revision")
     auth = integer(data.get("authorisation"), "Authority", 1, 2**53-1)
-    require(pending and pending.get("approval") and pending["approval"]["seq"] == auth,
+    require(pending and not pending.get("closure") and pending.get("approval") and pending["approval"]["seq"] == auth,
             "A current independent revision approval is required", 409)
     if strict:
         if pending["kind"] == "decision":
@@ -136,7 +185,15 @@ def apply_revision(state, event):
         state["revisions"].append(item)
         return
     pending = state["pending_revision"]
-    if kind == "revision_withdrawn":
+    if kind == "revision_close_requested":
+        pending["closure"] = item
+        return
+    if kind == "revision_close_decided":
+        request = pending.pop("closure")
+        pending.setdefault("closure_history", []).append({"request": request, "decision": item})
+        if not data["close"]:
+            return
+    elif kind == "revision_withdrawn":
         pending["withdrawal"] = item
     elif kind == "revision_reviewed":
         if data["approve"]:
@@ -157,13 +214,20 @@ def validate_revision(state, event):
     strict = state.get("separate_duties") or data.get("separate_duties")
     require(actor not in state["reviewers"], "A voter cannot revise this decision")
     if kind == "revision_proposed":
-        expected = proposal(state, actor, data)
+        expected = proposal(state, actor, data, replay=True)
     elif kind == "revision_reviewed":
         expected = review(state, actor, data, strict=strict)
+    elif kind in ("revision_close_requested", "revision_close_decided"):
+        expected = closure_payload(state, actor, data, kind == "revision_close_decided", replay=True)
     elif kind == "revision_withdrawn":
         expected = withdrawal(state, actor, data)
     else:
         expected = registration(state, data, strict=strict)
+        for k in ("mandate","rule_id","rule_hash"):
+            if k in data:
+                expected[k]=data[k]
+        if "active_required" in data:
+            expected["active_required"] = True
         if "witness" in data:
             expected["witness"] = data["witness"]
     if "separate_duties" in data:
@@ -234,7 +298,8 @@ def signals(store, db, state):
 
 def revise(store, actor, batch_id, data, action):
     with store.tx(write=True) as db:
-        roles = {"withdraw": ("analyst", "auditor"), "propose": ("analyst", "auditor"), "review": ("auditor",), "register": ("analyst",)}
+        roles = {"request_close": ("analyst",), "decide_close": ("auditor",),
+                 "withdraw": ("analyst", "auditor"), "propose": ("analyst", "auditor"), "review": ("auditor",), "register": ("analyst",)}
         store.guard(db, actor, *roles[action])
         from .core import project
         events = store.events(db, batch_id)
@@ -247,6 +312,13 @@ def revise(store, actor, batch_id, data, action):
             else:
                 require(staffing(db, state, actor)["reviewers"], STAFFING_ERROR, 409)
             name = "revision_proposed"
+        elif action in ("request_close", "decide_close"):
+            deciding = action == "decide_close"
+            payload = closure_payload(state, actor, data, deciding)
+            if not deciding:
+                require(not account_active(db, state["pending_revision"]["actor"]),
+                        "An active proposer must withdraw their own proposal", 409)
+            name = "revision_close_decided" if deciding else "revision_close_requested"
         elif action == "withdraw":
             payload = withdrawal(state, actor, data)
             name = "revision_withdrawn"
@@ -258,6 +330,8 @@ def revise(store, actor, batch_id, data, action):
             name = "revision_reviewed"
         else:
             payload = registration(state, data)
+            require_active_approver(db, state["pending_revision"]["approval"]["actor"])
+            payload["active_required"] = True
             if payload["kind"] == "decision":
                 require(staffing(db, state, state["pending_revision"]["actor"])["ready"],
                         STAFFING_ERROR, 409)
@@ -266,8 +340,58 @@ def revise(store, actor, batch_id, data, action):
                 policy_check(store.policy_index(db), state, state["pending_revision"]["policy"])
             elif payload["candidate"] is not None:
                 store.check_restrictions(db, state, [u for u, v in state["votes"].items() if v["candidate"]])
-            payload.update(store.witness(db, events, payload["authorisation"]))
+            from .oversight import ensure
+            payload.update(ensure(db,state,data))
+            payload.update(store.witness(db, events, payload.get("mandate",payload["authorisation"])))
             name = "revision_registered"
         if not state.get("separate_duties"):
             payload["separate_duties"] = True
         return store.append(db, actor, name, batch_id, payload)
+
+def validate_staff(events):
+    """Replay the roster at each action, preserving the historical registration rule."""
+    from .core import project
+    roles, enabled, auditors, prefixes = {}, set(), set(), defaultdict(list)
+    allowed = {"revision_withdrawn": ("analyst", "auditor"), "revision_proposed": ("analyst", "auditor"),
+               "revision_reviewed": ("auditor",), "revision_registered": ("analyst",),
+               "revision_close_requested": ("analyst",), "revision_close_decided": ("auditor",)}
+    for e in events:
+        kind, data, actor = e["type"], e["payload"], e["actor"]
+        if kind in ("user_created", "user_status"):
+            name = data["username"]
+            if kind == "user_created":
+                roles[name] = data["role"]
+            if kind == "user_created" or data["active"]:
+                enabled.add(name)
+                if roles.get(name) == "auditor":
+                    auditors.add(name)
+            else:
+                enabled.discard(name)
+                auditors.discard(name)
+            continue
+        if e.get("batch") is None:
+            continue
+        earlier = prefixes[e["batch"]]
+        if kind in allowed or kind == "released":
+            strict = earlier[0]["payload"].get("registration_checks") or data.get("active_required")
+            if kind in allowed:
+                require(roles.get(actor) in allowed[kind] and actor in enabled, "Invalid revision actor")
+            if strict and kind in ("released", "revision_registered"):
+                authority = next((v for v in reversed(earlier) if v["seq"] == data["authorisation"]), None)
+                require(authority and authority["actor"] in auditors, "Inactive approver at registration")
+            if kind == "revision_close_requested":
+                require(project(earlier)["pending_revision"]["actor"] not in enabled,
+                        "Closure requested while the proposer was active")
+            if data.get("kind") == "decision" and kind in (
+                    "revision_proposed", "revision_reviewed", "revision_registered") and (
+                    earlier[0]["payload"].get("separate_duties") or data.get("separate_duties")):
+                state = project(earlier)
+                proposer = state.get("pending_revision", {}).get("actor", actor)
+                pool = eligible_staff(auditors, state, proposer)
+                if kind == "revision_proposed":
+                    require(pool["reviewers"], STAFFING_ERROR)
+                elif kind == "revision_reviewed":
+                    require(actor in pool["reviewers"], STAFFING_ERROR)
+                else:
+                    require(pool["ready"], STAFFING_ERROR)
+        earlier.append(e)

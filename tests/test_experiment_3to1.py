@@ -27,7 +27,13 @@ class MatchedGovernanceTests(unittest.TestCase):
                     self.assertEqual(case["accepted_ballots"], accepted)
                     self.assertEqual(case["rejected_ballots"], rejected)
                     self.assertEqual(case["registered_candidate"], candidate)
-                    self.assertEqual(case["finding"], finding)
+                    self.assertEqual(case["findings"].get(REVIEWER), finding)
+                    self.assertNotIn("assessed_reviewer", case)
+                    self.assertNotIn("finding", case)
+                    self.assertEqual(case["assessment_status"]["reviewer4"], "unscored")
+                    for person in ("reviewer1", "reviewer2", "reviewer3"):
+                        self.assertEqual(case["assessment_status"][person], "not_assessed" if name == "blocked"
+                                         else "unscored" if name == "indeterminate" else "scored")
                     self.assertEqual(case["original_weights"][REVIEWER]["effective"], "1")
                     self.assertEqual(case["follow_on_weights"][REVIEWER]["effective"], weight)
                     self.assertEqual(case["follow_on_weights"][REVIEWER]["n"], int(weight != "1"))

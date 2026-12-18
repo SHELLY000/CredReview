@@ -1,6 +1,7 @@
 """Optional browser acceptance run against a clean, running demo database."""
 from pathlib import Path
 import argparse
+import re
 import json
 from playwright.sync_api import sync_playwright, expect
 
@@ -38,6 +39,10 @@ with sync_playwright() as pw:
 
     def submit(page, form, **data):
         node = page.locator(form)
+        if form in ("#release", "#publish-rule"):
+            expect(node).to_be_visible()
+            for i, field in enumerate(node.locator("[name^=item]").all()):
+                field.fill(["核查原有材料已含回款 REF-001","已向买方确认回款 REF-002","没有其他可确认款项 REF-003"][i])
         for name, value in data.items():
             field = node.locator(f"[name={name}]")
             if field.evaluate("el => el.tagName") == "SELECT":
@@ -74,6 +79,25 @@ with sync_playwright() as pw:
         p.locator(f"[data-batch={case}]").click()
         return p
 
+    def hearing(case, response=None):
+        page = open_case("analyst", case)
+        expect(page.locator("#publish-rule")).to_be_visible()
+        expect(page.locator("#register-revision, #release")).to_have_count(0)
+        fields = {"rationale":"统一核验符合期限的材料，保障相同申请同等对待。"}
+        if page.locator("#publish-rule [name=clause]").count():
+            fields["clause"] = "所有申请均核查签约日在截止日前的应收款。"
+        if page.locator("#publish-rule [name=operation]").count():
+            fields["operation"] = "add"
+        if response:
+            fields.update(response=response, clause="所有申请均核查签约日在截止日前且买方确认的应收款。")
+        submit(page, "#publish-rule", **fields)
+        for user in ("oversight1", "oversight2"):
+            p = pages.get(user) or session(user)
+            p.reload()
+            p.locator("[data-page=rules]").click()
+            form = p.locator("form[id^=opinion-]").first
+            submit(p, "#" + form.get_attribute("id"), opinion="approve", comment="已核实所有申请适用相同标准。")
+
     def vote(actor, case, target, reason):
         p = open_case(actor, case)
         p.locator("#ballot [name=candidate]").select_option(target)
@@ -99,16 +123,42 @@ with sync_playwright() as pw:
     submit(p, "#challenge", reason="独立审计收到可验证补充材料", reference="NEW_EVIDENCE_001")
     submit(open_case("audit2", case), "#authorise", action="uphold", candidate="LC-012",
            reason="追加的现金流合同证实该例外有依据", reference="INDEPENDENT-002")
-    submit(open_case("analyst", case), "#release", reference="CREDIT-REG-001")
+    hearing(case)
+    expect(open_case("analyst",case).locator("#release")).to_be_visible()
+    stale = analyst.context.new_page()
+    stale.goto(args.base_url.rstrip("/") + "/")
+    stale.locator(f"[data-batch={case}]").click()
+    expect(stale.locator("#release")).to_be_visible()
+    old_notice = re.search(r"公示 #(\d+) · 同意 2 / 2", stale.inner_text("body"))
+    assert old_notice
+    member = pages["reviewer3"]
+    member.locator("[data-page=rules]").click()
+    notice = member.locator("form[id^=opinion-]").first
+    submit(member, "#" + notice.get_attribute("id"), opinion="object", comment="应明确如何核实买方是否确认。")
+    hearing(case, "新增买方确认条件，所有申请按相同要求重新核查。")
+    stale.fill("#release [name=reference]", "OLD-FORM")
+    with stale.expect_response(lambda r: r.url.endswith("/release")) as result:
+        stale.click("#release button")
+    assert result.value.status == 409
+    expect(stale.locator("#message")).to_contain_text("刷新核对")
+    stale.close()
+    current = open_case("analyst", case)
+    new_notice = re.search(r"公示 #(\d+) · 同意 2 / 2", current.inner_text("body"))
+    assert new_notice and int(new_notice[1]) > int(old_notice[1])
+    submit(current, "#release", reference="CREDIT-REG-001")
     submit(open_case("audit1", case), "#assess", reviewer="reviewer1", finding="supported",
            reason="独立复核确认变更所依据的回款合同", reference="FINDING-001")
     submit(open_case("audit3", case), "#assess", reviewer="reviewer1", finding="minor_error",
            reason="第三位审计员请求核对评价材料", reference="FINDING-PENDING-01")
     audit1 = open_case("audit1", case)
+    expect(audit1.locator("#proposalEvidence")).to_contain_text("FINDING-PENDING-01")
+    expect(audit1.locator("#proposalEvidence")).to_contain_text("第三位审计员请求核对评价材料")
+    expect(audit1.locator("#proposalEvidence")).to_contain_text("FINDING-001")
+    expect(audit1.locator("#assessResolve [name=action]")).to_have_value("")
     submit(audit1, "#assessResolve", reviewer="reviewer1", action="dismiss",
            reason="原评价事实依据完整，保留原评价", reference="FINDING-DISMISSED-01")
-    expect(audit1.get_by_role("cell", name="FINDING-001", exact=True)).to_be_visible()
     expect(audit1.locator("#assessResolve")).to_have_count(0)
+    expect(audit1.get_by_role("cell", name="FINDING-001", exact=True)).to_be_visible()
     submit(open_case("audit3", case), "#assess", reviewer="reviewer1", finding="minor_error",
            reason="新增签字档案支持调整评价", reference="FINDING-PENDING-02")
     audit1 = open_case("audit1", case)
@@ -182,7 +232,21 @@ with sync_playwright() as pw:
     check = open_case("audit2", case)
     expect(check.locator("h1")).to_have_text("小微信贷 · 无充分证据的偏离")
     expect(check.locator("#assess")).to_have_count(0)
+    old = open_case("audit3", case)
+    expect(old.locator("#outcome").locator("xpath=..")).to_contain_text("LC-018")
+    old.select_option("#outcome [name=status]", "late")
+    old.fill("#outcome [name=observed_on]", "2025-10-10")
+    old.fill("#outcome [name=reference]", "OLD-018")
+    hearing(case)
     submit(open_case("analyst", case), "#register-revision", reference="REG-CORRECT-7")
+    with old.expect_response(lambda r: r.url.endswith("/outcome")) as response:
+        old.locator("#outcome button").click()
+    assert response.value.status == 409
+    expect(old.locator("#message")).to_contain_text("本次未写入")
+    fresh = open_case("audit3", case)
+    expect(fresh.locator("#outcome").locator("xpath=..")).to_contain_text("LC-012")
+    submit(fresh, "#outcome", status="performing", observed_on="2025-10-11", reference="CURRENT-012")
+    expect(fresh.get_by_role("cell", name="CURRENT-012", exact=True)).to_be_visible()
     check = open_case("audit4", case)
     expect(check.locator("#linkSupport")).to_be_hidden()
     check.locator("#assess [name=finding]").select_option("supported")
@@ -196,6 +260,7 @@ with sync_playwright() as pw:
            reason="Ensure consistent treatment.", reference="POL-7")
     submit(open_case("audit3", case), "#review-revision", approve="true",
            reason="Approved after policy review.", reference="POL-REVIEW")
+    hearing(case)
     submit(open_case("analyst", case), "#register-revision", reference="REG-POL-7")
     expect(analyst.locator(".notice").filter(has_text="DEMO-RULE-v2")).to_be_visible()
     log.append({"case":case, "original":"LC-018","amended":"LC-012","policy":"DEMO-RULE-v2"})
@@ -210,6 +275,9 @@ with sync_playwright() as pw:
     download.value.save_as(work / "browser-evidence.json")
     import hashlib
     bundle = json.loads((work / "browser-evidence.json").read_text(encoding="utf-8"))
+    outcomes = [e["payload"] for e in bundle["events"] if e["type"] == "outcome"]
+    assert len(outcomes) == 1 and outcomes[0]["candidate"] == "LC-012" and outcomes[0]["decision"]
+    assert outcomes[0]["reference"] == "CURRENT-012"
     amendments = [e for e in bundle["events"] if e["type"] == "revision_proposed"]
     assert any(e["payload"].get("support_link", {}).get("topic") == "Seasonal receipts"
                for e in bundle["events"])

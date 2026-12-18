@@ -29,5 +29,39 @@
     }
   ],
   "assessment_revision": "dismissal preserved the original and separate confirmation updated it",
-  "uncaught_errors": []
+  "uncaught_errors": [],
+  "registration_retry": {
+    "old": 24,
+    "current": 28,
+    "responses": [
+      409,
+      200
+    ]
+  },
+  "oversight": {
+    "publications": 4,
+    "opinions": 9,
+    "objection_after_two_approvals": true,
+    "republished_and_reapproved": true,
+    "ledger_events": 73
+  },
+  "offline_demo": {
+    "languages": [
+      "en",
+      "zh"
+    ],
+    "matched_cases_per_language": 8,
+    "mispaired_ledger_detected_in_both_languages": true,
+    "notice_comparison": {
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "viewport_width": 390,
+      "results": [
+        409,
+        200
+      ]
+    }
+  }
 }

@@ -1,16 +1,52 @@
-# CredReview v0.2.1
+# CredReview v0.3.1
 
 [![Zenodo DOI](https://zenodo.org/badge/github/1488484696.svg)](https://doi.org/10.5281/zenodo.25039897)
 
 CredReview is an authenticated, self-hosted workbench for reviewing credit-ranking exceptions. Risk and audit teams can freeze a shortlist and its policy reference, collect independent votes, authorize or correct a recommendation, and export evidence for later replay. Researchers can run paired comparisons of fixed and evidence-updated panel weights. The workbench makes one priority allocation per batch and registers an approved recommendation in its own log.
 
-## Changes in v0.2.1
+## Changes in v0.3.1
+
+### What changes for a reviewer
+
+- The registration form binds the notice number, its digest and the last consent to the draft on screen. If someone replaces that draft, an old tab gets HTTP 409. Reload and read the revised terms before trying again. Routine registrations without a notice still use the original authorisation.
+- A withdrawal leaves the objection on file. The next notice of that kind in the same case links the earlier discussion and requires a public response. For a refiled dispute, both supervisors must give reasons and agree on whether it was addressed or is unrelated. Identical text for the same recipient, including spacing changes, cannot be labelled unrelated.
+- A policy clause must contain 5 to 500 characters. Give a distinct finding and private source reference for each applicant. If a clause contains a decimal digit, explain the treatment just above and below the threshold in the public comparison field. This prompt also applies to dates and version numbers. Do not disclose names or individual records.
+- Compare the proposal with the current list of rules. Choose **add** for a compatible clause. Choose **replace** and its target for a superseding clause. A policy revision may **retire** a selected clause without adding a replacement. A concurrent change to the list requires fresh publication and consent. Already opened batches retain their original snapshots.
+- The board displays the posting time and the earliest registration time. The training default is zero minutes. Administrators can set `CREDREVIEW_NOTICE_MINUTES` from 0 to 525600 before starting the server. The interval is fixed at publication. Members may object throughout the wait and until registration. Refresh when the interval ends. There is no early override.
+
+The public board is internal. A posting timestamp does not show that a member saw a notice. Institutions must arrange delivery, document acknowledgements and audit source evidence separately. No text check can establish impartiality or detect every contradiction.
+
+### How a new rule takes effect
+
+A verified document can trigger reconsideration even when nobody anticipated it at voting time. To give a particular applicant priority on that basis, the analyst must publish a general clause internally and document how the same test applies to every applicant in the batch. Two distinct supervisor accounts must approve the same draft. An objection by any signed-in member before registration or a supervisor's rejection stops that draft. A response and fresh review are required.
+
+Registration adopts the clause and the decision in one transaction. Future batches in the same decision domain and data class inherit the clause even if the policy label changes. Previously opened batches keep their snapshots. A rule cannot make an ineligible or over-budget application selectable.
+
+**Try it.** Open the bilingual HTML file and choose Case B for the pre-registration path or Blockchain replay for a correction after registration. For a live objection, see the training exercise in the [manual](docs/user-manual.md). Administrators upgrading a database must create two independent supervisor accounts for this workflow. New demo databases include both.
+
+## Changes in v0.2.3
+
+- Repeating a payment submission returns its original receipt. Independent reports of the same finding appear as corroboration. A conflicting finding requires an explicit correction linked to the previous entry.
+- The demo builder replays eight cases before replacing the page. The offline verifier checks the selected case, evidence, summary and checkpoint together.
+- A declined closure request invalidates older handover forms. The next request must identify the latest decision and supply a new evidence reference.
+
+## Controls introduced in v0.2.2
+
+- A payment observation names the applicant and effective registration shown on the form. Stale submissions return HTTP 409 without writing a record. Refresh and verify the applicant before resubmitting.
+- A second assessor can compare the original finding and the proposed replacement, including both evidence references, before explicitly choosing a disposition.
+- When a proposer leaves, a replacement analyst can ask an independent auditor to close the pending proposal. Closing it retires its unused approval. A new proposal requires fresh review.
+- Initial registrations, decision corrections and future policy changes all require an active approver at registration. The check does not revoke completed registrations.
+- The experiment now exports four individual scoring statuses. Consumers should read `assessment_status` and `findings`. See the [experiment format](docs/experiment-3to1.md).
+
+Back up old databases. Reload open browser tabs and update API clients before sharing the upgraded service. The [migration guide](docs/governance.md) covers new fields, accepted histories and limitations.
+
+## Voting and review controls
 
 Decision review and reviewer assessment are separated in either order. A decision correction must leave two active, independent assessors when any vote counts. New training databases include four auditors. For an existing database, an administrator can add eligible people in Account management. No new accounts are automatically added on upgrade.
 
 The assessment form appears only for eligible ballots. Review signals use explicit support for a specific registration and topic. A correction needs a fresh registration reference. Retired policies point to the current successor.
 
-See the [user manual](docs/user-manual.md), [governance controls](docs/governance.md) and [validation record](docs/TESTING-v0.2.1.md).
+See the [user manual](docs/user-manual.md), [governance controls](docs/governance.md) and [validation record](docs/TESTING-v0.3.1.md).
 
 ## Counting valid votes
 
@@ -18,7 +54,7 @@ Each assigned member must cast a ballot, recuse or have a recorded hard-limit re
 
 ## Correction after registration
 
-Open `CredReview_Reviewer_Demo.html` and select **Blockchain replay**. An initially unverified contract becomes available after registration. The first decision stays visible as a different auditor checks the new facts, a stale confirmation fails and a fresh confirmation authorises the correction. A separate review introduces a versioned clause for future cases. Only individual evidence assessments update reviewer weights.
+Open `CredReview_Reviewer_Demo.html` and select **Blockchain replay**. An initially unverified contract becomes available after registration. The first decision stays visible as a different auditor checks the new facts, supervisors approve a general rule, a stale confirmation fails and a fresh confirmation authorises the correction. A separate review introduces a versioned clause for future cases. Only individual evidence assessments update reviewer weights.
 
 - **Local workbench** runs without a chain. It records corrections, proposal withdrawals and rejections, optional evidence file hashes, and policy history.
 - **Guarded workbench** uses `serve --gate gate.json` on a separate workspace. It checks two independent wallet addresses through a Solidity contract before registration. The host never receives wallet keys.
@@ -39,7 +75,7 @@ credreview --db training.sqlite3 demo --seed
 credreview --db training.sqlite3 serve
 ```
 
-Open <http://127.0.0.1:8765>. The training accounts are `admin`, `analyst`, `reviewer1` through `reviewer5`, `audit1` through `audit4`. Their common training-only password is `CredReview-demo-2026`. Windows users can also launch `Start_Training_Windows.cmd`.
+Open <http://127.0.0.1:8765>. The training accounts are `admin`, `analyst`, `reviewer1` through `reviewer5`, `audit1` through `audit4`, `oversight1` and `oversight2`. Their common training-only password is `CredReview-demo-2026`. Windows users can also launch `Start_Training_Windows.cmd`.
 
 For an operational shadow workspace use a separate database and set your own password.
 
@@ -55,6 +91,7 @@ The administrator creates separate named accounts. Open a batch as an analyst, i
 | Role | Tasks |
 | --- | --- |
 | Administrator | Creates accounts, resets passwords, and manages account status |
+| Supervisor | Reviews general clauses on the internal notice board and approves or rejects each draft independently |
 | Analyst | Freezes the batch, seals the ballots, and registers the current independent decision |
 | Reviewer | Selects an eligible candidate, provides exception evidence, revises a ballot, or recuses |
 | Auditor | Upholds, corrects or withholds a recommendation, assesses a ballot, and exports evidence |
@@ -83,7 +120,7 @@ Authorised auditors can export a complete bundle, a minimal checkpoint, or a clo
 
 ## Cite CredReview
 
-For v0.2.1 cite the exact source revision you used. The earlier v0.1.1 archive covers the original experiments only. [CredReview v0.1.1 on Zenodo](https://doi.org/10.5281/zenodo.25039898)
+For v0.3.1 cite the exact source revision you used. The earlier v0.1.1 archive covers the original experiments only. [CredReview v0.1.1 on Zenodo](https://doi.org/10.5281/zenodo.25039898)
 
 The archive corresponds to the published GitHub tag. [`v.0.1.1` on GitHub](https://github.com/SHELLY000/CredReview/tree/v.0.1.1)
 
@@ -91,6 +128,6 @@ The repository badge follows the latest archived release. [Citation metadata](CI
 
 ## Upgrade an existing installation
 
-Back up the workspace before upgrading. Do not open a database with an older client after recording new event types. For an existing manual installation, use a fresh virtual environment or reinstall that wheel with `python -m pip install --force-reinstall dist/credreview_workbench-0.2.1-py3-none-any.whl`.
+Back up the workspace before upgrading. Do not open a database with an older client after recording new event types. For an existing manual installation, use a fresh virtual environment or reinstall that wheel with `python -m pip install --force-reinstall dist/credreview_workbench-0.3.1-py3-none-any.whl`.
 
 When upgrading a database with active unclassified restrictions from 0.1.0, the relevant institutional domain pauses opening and registration. Assessments carrying a source label enter the weights of same-class batches; unlabelled 0.1.0 assessments do not feed new-batch weights (they remain auditable in the unfiltered ledger view). See [migration and Windows acceptance](docs/operations.md#migrate-an-existing-database).

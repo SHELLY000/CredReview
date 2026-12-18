@@ -119,7 +119,7 @@ def verify_witnesses(events, gate):
         if e["type"] in ("released", "revision_registered"):
             start = opened[e["batch"]]
             require(start["payload"].get("gate") == gate.pin, "Registration outside the pinned gate")
-            plan = instructions(start, records[e["payload"]["authorisation"]])
+            plan = instructions(start, records[e["payload"].get("mandate",e["payload"]["authorisation"])])
             gate.verify(plan, e["payload"]["witness"])
             count += 1
     require(count, "No EVM registrations to check")

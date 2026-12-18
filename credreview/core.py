@@ -16,7 +16,7 @@ import sqlite3
 import time
 import uuid
 
-ROLES = {"admin", "analyst", "reviewer", "auditor"}
+ROLES = {"supervisor", "admin", "analyst", "reviewer", "auditor"}
 GENESIS = "0" * 64
 EVENT_FIELDS = {
     "v", "seq", "deployment", "timestamp", "nonce", "actor",
@@ -37,6 +37,8 @@ INTEGRITY_EVENTS = ("integrity_proposed", "integrity_confirmed",
                     "integrity_restore_proposed", "integrity_restored")
 HISTORY_EVENTS = ("batch_opened", "assessed", "integrity_confirmed", "integrity_restored")
 MERIT_POINTS = {"supported": 100, "minor_error": 70, "material_error": 0}
+REVISION_TYPES = ("revision_proposed", "revision_reviewed", "revision_registered",
+                  "revision_withdrawn", "revision_close_requested", "revision_close_decided")
 SESSION_SECONDS = 8 * 3600
 
 
@@ -267,8 +269,7 @@ def project(events):
     state.update(revisions=[], rejected_attempts=[], decision_log=[], assessment_actors=[])
     for event in events[1:]:
         event_type, data, actor = event["type"], event["payload"], event["actor"]
-        if event_type in ("authorised", "challenge", "released", "revision_proposed",
-                          "revision_reviewed", "revision_registered", "revision_withdrawn"):
+        if event_type in ("authorised", "challenge", "released") + REVISION_TYPES:
             state["decision_log"].append({"event": event_type, "seq": event["seq"],
                                           "actor": actor, "time": event["timestamp"], **data})
         if event_type in ("assessment_proposed", "assessment_dismissed", "assessed"):
@@ -303,9 +304,12 @@ def project(events):
             state["effective"] = {**state["release"], "seq": event["seq"],
                                   "auditor": state["authorisation"]["actor"],
                                   "topic": state["authorisation"].get("topic")}
-        elif event_type in ("revision_proposed", "revision_reviewed", "revision_registered", "revision_withdrawn"):
+        elif event_type in REVISION_TYPES:
             from .governance import apply_revision
             apply_revision(state, event)
+        elif event_type in ("rule_published","rule_opinion"):
+            from .oversight import project_notice
+            project_notice(state,event)
         elif event_type == "assessment_proposed":
             state["pending_assessments"][data["reviewer"]] = {
                 **data, "actor": actor, "seq": event["seq"],
@@ -318,7 +322,8 @@ def project(events):
                 **data, "actor": actor, "seq": event["seq"],
             }
         elif event_type == "outcome":
-            state["outcomes"].append({"actor": actor, **data})
+            from .observations import apply_observation
+            apply_observation(state["outcomes"], event)
     return state
 
 
@@ -534,6 +539,14 @@ class Store:
         from .governance import revise
         return revise(self, actor, batch_id, data, "withdraw")
 
+    def request_revision_close(self, actor, batch_id, data):
+        from .governance import revise
+        return revise(self, actor, batch_id, data, "request_close")
+
+    def decide_revision_close(self, actor, batch_id, data):
+        from .governance import revise
+        return revise(self, actor, batch_id, data, "decide_close")
+
     def review_revision(self, actor, batch_id, data):
         from .governance import revise
         return revise(self, actor, batch_id, data, "review")
@@ -541,6 +554,18 @@ class Store:
     def register_revision(self, actor, batch_id, data):
         from .governance import revise
         return revise(self, actor, batch_id, data, "register")
+
+    def publish_rule(self, actor, batch_id, data):
+        from .oversight import submit
+        return submit(self, actor, batch_id, data, "rule_published")
+
+    def rule_opinion(self, actor, data):
+        from .oversight import submit
+        return submit(self, actor, None, data, "rule_opinion")
+
+    def rule_board(self, actor):
+        from .oversight import board
+        return board(self, actor)
 
     def open_batch(self, actor, data):
         batch_id = identifier(data.get("id"), "batch ID")
@@ -584,14 +609,18 @@ class Store:
             _, retired, active = self.policy_index(db)
             key = (domain, data_class, policy)
             require(key not in retired, "Retired policy. Use " + retired.get(key, ""), 409)
+            from .oversight import rules
+            standards = rules(self.events(db,kinds=("batch_opened","rule_published","released","revision_registered")),
+                              domain,data_class) if db.execute("SELECT 1 FROM events WHERE kind='rule_published' LIMIT 1").fetchone() else []
             event = self.append(db, actor, "batch_opened", batch_id, {
+                "public_review":2, "standards":standards,
                 **({"gate": self.gate.pin} if self.gate else {}),
                 **({"policy_revision": active[key]} if key in active else {}),
                 "title": label, "policy": policy, "domain": domain, "reviewers": reviewers,
                 "mode": mode, "currency": currency, "candidates": rows, "baseline": baseline,
                 "budget_minor": budget, "data_class": data_class, "weights": weights,
                 "weight_formula": WEIGHT_FORMULA, "tally_rule": TALLY_RULE,
-                "separate_duties": True, "method": SCOPED_METHOD, "scope_token": secrets.token_hex(32),
+                "submission_checks": 1, "registration_checks": True, "separate_duties": True, "method": SCOPED_METHOD, "scope_token": secrets.token_hex(32),
             })
         return event
 
@@ -601,19 +630,36 @@ class Store:
             events = self.events(db, batch_id)
             state = project(events)
             if user["role"] != "reviewer":
+                from .governance import account_active, can_close
+                if state["phase"] == "authorised":
+                    state["approver_active"] = account_active(db, state["authorisation"]["actor"])
                 if state["phase"] == "released":
                     from .governance import signals, staffing
+                    pending = state.get("pending_revision")
+                    if pending:
+                        state["proposer_active"] = account_active(db, pending["actor"])
+                        if pending.get("approval"):
+                            state["approver_active"] = account_active(db, pending["approval"]["actor"])
+                        if pending.get("closure"):
+                            state["can_decide_close"] = user["role"] == "auditor" and can_close(state, actor)
                     proposer = state.get("pending_revision", {}).get("actor", actor)
                     state["staffing"] = staffing(db, state, proposer)
                     state["policy_signals"] = signals(self, db, state)
                     key = (state["domain"], state.get("data_class"), state["policy"])
                     state["retired_by"] = self.policy_index(db)[1].get(key)
+                from .oversight import describe
+                state["oversight"] = describe(state,db)
                 if state.get("gate"):
                     from .gate import instructions
                     auth = state.get("pending_revision", {}).get("approval")
                     if state["phase"] == "authorised":
                         auth = state["authorisation"]
                     authority = next((e for e in events if auth and e["seq"] == auth["seq"]), None)
+                    if state.get("approver_active") is False or state.get("pending_revision", {}).get("closure"):
+                        authority = None
+                    if authority and state["oversight"]:
+                        from .oversight import active
+                        authority = next((e for e in events if e["seq"]==active(state)["opinions"][-1]["seq"]),None) if state["oversight"]["ready"] else None
                     state["gate_plan"] = instructions(events[0], authority)
                 state["migration_pending"] = self.migration_counts(db).get(state["domain"], 0)
             return self.view(state, user)
@@ -625,7 +671,7 @@ class Store:
         if user["role"] != "auditor":
             state.pop("pending_assessments", None)
         if user["role"] == "reviewer":
-            for key in ("pending_revision", "revisions", "decision_log", "rejected_attempts"):
+            for key in ("notices", "pending_revision", "revisions", "decision_log", "rejected_attempts"):
                 state.pop(key, None)
             name = user["name"]
             require(name in state["reviewers"], "Batch not found", 404)
@@ -752,6 +798,8 @@ class Store:
             return self.append(db, actor, "authorised", batch_id, {
                 **attachment(data),
                 **({"topic": description(data["topic"], "topic", maximum=120)} if data.get("topic") else {}),
+                **({"reconsidered":True} if state.get("challenge") and
+                    state["challenge"]["previous"]["candidate"] != candidate else {}),
                 "action": action, "candidate": candidate, "reason": reason, "reference": evidence,
             })
 
@@ -778,13 +826,19 @@ class Store:
             # Domain-wide migration pause also gates registration (SEC-002).
             self.require_migration_resolved(db, state["domain"])
             authority = state["authorisation"]
+            from .governance import require_active_approver
+            require_active_approver(db, authority["actor"])
             if authority["candidate"] is not None:
                 voting = [name for name, vote in state["votes"].items() if vote["candidate"] is not None]
                 self.check_restrictions(db, state, voting)
             require(data.get("authorisation") == authority["seq"],
                     "Authorisation changed. Refresh and retry.", 409)
+            from .oversight import ensure, coverage
+            approval=ensure(db,state,data)
             return self.append(db, actor, "released", batch_id, {
-                **self.witness(db, self.events(db, batch_id), authority["seq"]),
+                **approval, **(coverage(state,data) if authority["candidate"] else {}),
+                **self.witness(db, self.events(db, batch_id), approval.get("mandate",authority["seq"])),
+                "active_required": True,
                 "authorisation": authority["seq"], "candidate": authority["candidate"],
                 "reference": description(data.get("reference"), "register reference", maximum=400),
             })
@@ -836,26 +890,20 @@ class Store:
                 common["support_link"] = link
             if prior:
                 require(prior["actor"] != actor, "A different assessor must propose the revision", 403)
-                return self.append(db, actor, "assessment_proposed", batch_id, {**common, "finding": finding})
+                return self.append(db, actor, "assessment_proposed", batch_id, {
+                    **common, "finding": finding, "decision_at_proposal": state["effective"]["seq"]})
             return self.append(db, actor, "assessed", batch_id, {**common, "finding": finding})
 
     def outcome(self, actor, batch_id, data):
-        require(isinstance(data.get("status"), str) and data["status"] in PAYMENT_CODES, "Unknown outcome")
-        observation = description(data.get("observed_on"), "date", minimum=10, maximum=10)
-        try:
-            parsed = datetime.strptime(observation, "%Y-%m-%d").date()
-            require(str(parsed) == observation and parsed <= datetime.now(timezone.utc).date(), "Invalid outcome date")
-        except ValueError as error:
-            raise RuleError("Use an observation date as YYYY-MM-DD") from error
+        from .observations import prepare
         with self.tx(write=True) as db:
             self.guard(db, actor, "analyst", "auditor")
-            state = project(self.events(db, batch_id))
-            require(state["phase"] == "released" and state["effective"]["candidate"] is not None,
-                    "Observations require a released candidate", 409)
-            return self.append(db, actor, "outcome", batch_id, {
-                "candidate": state["effective"]["candidate"], "status": data["status"], "observed_on": observation,
-                "reference": description(data.get("reference"), "outcome reference", maximum=400),
-            })
+            events = self.events(db, batch_id)
+            state = project(events)
+            payload, previous = prepare(state, actor, data, datetime.now(timezone.utc).date())
+            if previous is not None:
+                return next(event for event in events if event["seq"] == previous)
+            return self.append(db, actor, "outcome", batch_id, payload)
 
     def integrity(self, actor, data):
         action = data.get("action")
@@ -997,38 +1045,13 @@ def validate_transitions(events):
     for batch, chain in chains.items():
         _validate_chain(batch, chain)
     _validate_integrity_chain(integrity)
-    if any(e["type"] in ("revision_proposed", "revision_reviewed", "revision_registered", "revision_withdrawn") for e in events):
-        from .governance import eligible_staff, STAFFING_ERROR
-        roles, active, prefixes = {}, set(), {}
-        for event in events:
-            if event["type"] == "user_created":
-                name = event["payload"]["username"]
-                roles[name] = event["payload"]["role"]
-                if roles[name] == "auditor":
-                    active.add(name)
-            elif event["type"] == "user_status":
-                name = event["payload"]["username"]
-                if roles.get(name) == "auditor":
-                    (active.add if event["payload"]["active"] else active.discard)(name)
-            elif roles and event["type"] in ("revision_proposed", "revision_reviewed",
-                                                "revision_registered", "revision_withdrawn"):
-                expected = {"revision_withdrawn": ("analyst", "auditor"), "revision_proposed": ("analyst", "auditor"), "revision_reviewed": ("auditor",),
-                            "revision_registered": ("analyst",)}
-                require(roles.get(event["actor"]) in expected[event["type"]], "Invalid revision actor")
-                earlier = prefixes[event["batch"]]
-                if event["payload"].get("kind") == "decision" and (
-                        earlier[0]["payload"].get("separate_duties") or event["payload"].get("separate_duties")):
-                    state = project(earlier)
-                    proposer = state.get("pending_revision", {}).get("actor", event["actor"])
-                    pool = eligible_staff(active, state, proposer)
-                    if event["type"] == "revision_proposed":
-                        require(pool["reviewers"], STAFFING_ERROR)
-                    elif event["type"] == "revision_reviewed":
-                        require(event["actor"] in pool["reviewers"], STAFFING_ERROR)
-                    elif event["type"] == "revision_registered":
-                        require(pool["ready"], STAFFING_ERROR)
-            if event.get("batch") is not None:
-                prefixes.setdefault(event["batch"], []).append(event)
+    # A scoped packet contains no user roster. Full exports also prove the
+    # status of each approver at the instant of registration.
+    if any(e["type"] == "user_created" for e in events):
+        from .governance import validate_staff
+        validate_staff(events)
+        from .oversight import validate_staff as validate_supervision
+        validate_supervision(events)
 
 
 def _validate_integrity_chain(events):
@@ -1078,6 +1101,8 @@ def _validate_chain(batch, chain):
     tallied_payload = None
     authorisation = challenge = None
     released_candidate = "unset"
+    effective_seq = None
+    observation_rows = []
     opening = chain[0]["payload"]
     require(opening.get("tally_rule") in (None, TALLY_RULE),
             f"Invalid event chain for {batch}: unsupported tally rule")
@@ -1089,19 +1114,31 @@ def _validate_chain(batch, chain):
     for position, event in enumerate(chain[1:], 1):
         kind, data, seq = event["type"], event["payload"], event["seq"]
         where = f"Invalid event chain for {batch}: {kind} at event {seq}"
+        if kind in ("rule_published","rule_opinion"):
+            from .oversight import make
+            require(make(project(chain[:position]),event["actor"],kind,data,replay=True)==data,where+" invalid rule event")
+            continue
         if kind in ("released", "revision_registered"):
+            if opening.get("public_review") or "mandate" in data or any(e["type"]=="rule_published" for e in chain[:position]):
+                from .oversight import seal, coverage
+                prior=project(chain[:position])
+                proof=seal(prior,event["timestamp"])
+                require(proof=={k:data[k] for k in ("mandate","rule_id","rule_hash") if k in data},where+" invalid mandate")
+                if kind=="released" and data.get("candidate"):
+                    coverage(prior,data,replay=True)
             if gate:
                 from .gate import check_proof, instructions
-                source = next((e for e in chain[:position] if e["seq"] == data.get("authorisation")), None)
-                require(source and source["type"] in ("authorised", "revision_reviewed"), where)
+                source = next((e for e in chain[:position] if e["seq"] == data.get("mandate",data.get("authorisation"))), None)
+                require(source and source["type"] in ("authorised", "revision_reviewed","rule_opinion"), where)
                 check_proof(instructions(chain[0], source), data.get("witness"))
             else:
                 require("witness" not in data, where + " has an unexpected witness")
-        if kind in ("revision_proposed", "revision_reviewed", "revision_registered", "revision_withdrawn"):
+        if kind in REVISION_TYPES:
             from .governance import validate_revision
             require(phase == "released", where + " precedes registration")
             validate_revision(project(chain[:position]), event)
             if kind == "revision_registered" and data["kind"] == "decision":
+                effective_seq = seq
                 released_candidate = data["candidate"]
                 authorisers.add(next(e["actor"] for e in chain[:position] if e["seq"] == data["authorisation"]))
         elif kind == "ballot_rejected":
@@ -1129,6 +1166,9 @@ def _validate_chain(batch, chain):
             phase = "review"
         elif kind == "authorised":
             require(phase == "review", where + " is out of order")
+            if opening.get("public_review"):
+                reconsidered = bool(challenge and challenge["candidate"] != data.get("candidate"))
+                require(data.get("reconsidered", False) is reconsidered, where + " invalid review history")
             if challenge is not None:
                 require(event["actor"] not in (challenge["actor"], challenge["previous"]),
                         where + " was issued by a party to the challenge")
@@ -1155,7 +1195,8 @@ def _validate_chain(batch, chain):
             require(phase == "authorised" and authorisation is not None, where + " is out of order")
             require(data.get("authorisation") == authorisation["seq"],
                     where + " references another authorisation")
-            challenge = {"actor": event["actor"], "previous": authorisation["actor"]}
+            challenge = {"actor": event["actor"], "previous": authorisation["actor"],
+                         "candidate": authorisation["payload"].get("candidate")}
             authorisation = None
             phase = "review"
         elif kind == "released":
@@ -1164,6 +1205,7 @@ def _validate_chain(batch, chain):
                     data.get("candidate") == authorisation["payload"].get("candidate"),
                     where + " does not match the current authorisation")
             authorisers.add(authorisation["actor"])
+            effective_seq = seq
             released_candidate = data.get("candidate")
             phase = "released"
         elif kind == "cancelled":
@@ -1193,6 +1235,9 @@ def _validate_chain(batch, chain):
             require(user in panel and latest_ballot.get(user),
                     where + " names a reviewer without a substantive ballot")
             if kind == "assessment_proposed":
+                if opening.get("registration_checks") or "decision_at_proposal" in data:
+                    require(type(data.get("decision_at_proposal")) is int and
+                            data["decision_at_proposal"] == effective_seq, where + " stale assessment context")
                 # A revision needs an existing finding, no other pending
                 # revision, and a proposer different from the assessed auditor.
                 prior = assessments.get(user)
@@ -1226,8 +1271,16 @@ def _validate_chain(batch, chain):
                         where + " was dismissed by its proposer")
                 revisions.pop(user, None)
         elif kind == "outcome":
+            if opening.get("registration_checks") or "decision" in data:
+                require(type(data.get("decision")) is int and data["decision"] == effective_seq,
+                        where + " observation refers to a different registration")
             require(phase == "released" and released_candidate is not None and
                     data.get("candidate") == released_candidate, where + " is out of order")
+            from .observations import apply_observation, validate_observation
+            if opening.get("submission_checks") or "request_id" in data:
+                validate_observation({"phase": phase, "outcomes": observation_rows,
+                                      "effective": {"candidate": released_candidate, "seq": effective_seq}}, event)
+            apply_observation(observation_rows, event)
         else:
             raise RuleError(where + " is not a batch event")
 

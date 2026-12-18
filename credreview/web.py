@@ -21,10 +21,11 @@ STATIC = Path(__file__).parent / "static"
 COOKIE = "credreview_session"
 MAX_BODY = 192_000
 BATCH_ACTIONS = {
-    "ballot": "ballot", "tally": "tally_batch", "authorise": "authorise",
+    "publish-rule": "publish_rule", "ballot": "ballot", "tally": "tally_batch", "authorise": "authorise",
     "challenge": "challenge", "release": "release", "assess": "assess",
     "propose-revision": "propose_revision", "review-revision": "review_revision",
     "register-revision": "register_revision", "withdraw-revision": "withdraw_revision",
+    "request-revision-close": "request_revision_close", "decide-revision-close": "decide_revision_close",
     "outcome": "outcome", "cancel": "cancel",
 }
 
@@ -231,6 +232,17 @@ def create_app(db_path=None, secure_cookie=False, allowed_hosts=None, gate=None)
         if action == "tally":
             return await run_in_threadpool(db.tally_batch, actor, batch_id)
         return await run_in_threadpool(getattr(db, BATCH_ACTIONS[action]), actor, batch_id, data)
+
+    @app.get("/api/rules")
+    def rule_board(request: Request):
+        return store(request).rule_board(current(request)["name"])
+
+    @app.post("/api/rules")
+    async def rule_opinion(request: Request):
+        from starlette.concurrency import run_in_threadpool
+        name=current(request,True)["name"]
+        result = await run_in_threadpool(store(request).rule_opinion, name, await body(request))
+        return {"seq":result["seq"]}
 
     @app.get("/api/migration")
     def migration_status(request: Request):

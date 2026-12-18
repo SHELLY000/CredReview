@@ -9,7 +9,7 @@ from credreview.audit import replay_batch, verify_case_packet
 from credreview.core import Store, sha, verify_bundle
 from credreview.evidence import save_json
 from credreview.experiment_3to1 import (open_case, submit_ballots, BASELINE, EXCEPTION, CASE,
-                                         authorise, release, expect_rejection, REVIEWERS)
+                                         authorise, release, expect_rejection, training_hearing, REVIEWERS)
 from credreview.gate import Gate, verify_witnesses
 from credreview.research import configure, DEMO_PASSWORD
 
@@ -30,6 +30,8 @@ def exercise(folder, config):
     configure(db, DEMO_PASSWORD)
     db.add_user("admin", "audit3", "auditor", DEMO_PASSWORD)
     db.add_user("admin", "audit4", "auditor", DEMO_PASSWORD)
+    for name in ("oversight1","oversight2"):
+        db.add_user("admin",name,"supervisor",DEMO_PASSWORD)
     open_case(db, CASE, 15_000_000)
 
     def state():
@@ -77,7 +79,10 @@ def exercise(folder, config):
         "reference": "SUPPLEMENT-7", "file_sha256": sha("synthetic contract 7")})
     audit = db.review_revision("audit2", CASE, {"approve": True, "proposal": proposal["seq"],
         "reason": "Verified with the buyer and reconciled receipt dates.", "reference": "AUDIT-7"})
-    apply = lambda: db.register_revision("analyst", CASE, {"authorisation": audit["seq"], "reference": "AMEND-1"})
+    apply = lambda: db.register_revision("analyst", CASE, {**state()["oversight"]["proof"], "authorisation": audit["seq"], "reference": "AMEND-1"})
+    denied(apply, "Public rule review")
+    assert "propose" not in state()["gate_plan"] and state()["effective"]["candidate"] == BASELINE
+    training_hearing(db,CASE)
     denied(apply, "both EVM approvals")
     new = state()["gate_plan"]
     send(a, new["propose"], "propose correction")
@@ -93,10 +98,11 @@ def exercise(folder, config):
         "topic": topic, "reason": "Apply the evidence check consistently.", "reference": "POLICY-7"})
     reviewed = db.review_revision("audit3", CASE, {"approve": True, "proposal": policy["seq"],
         "reason": "Verified the policy applies to future cases.", "reference": "REVIEW-7"})
+    training_hearing(db,CASE)
     nxt = state()["gate_plan"]
     send(a, nxt["propose"], "propose policy")
     send(b, nxt["confirm"], "confirm policy")
-    db.register_revision("analyst", CASE, {"authorisation": reviewed["seq"], "reference": "RULES-2"})
+    db.register_revision("analyst", CASE, {**state()["oversight"]["proof"], "authorisation": reviewed["seq"], "reference": "RULES-2"})
     denied(lambda: open_case(db, "FUTURE", 15_000_000), "Retired policy")
     ledger, packet = db.export("audit1"), db.export_case("audit1", CASE)
     verified = verify_bundle(ledger)
@@ -104,7 +110,7 @@ def exercise(folder, config):
     assert projected["release"]["candidate"] == BASELINE and projected["effective"]["candidate"] == EXCEPTION
     assert verify_witnesses(ledger["events"], gate) == 3
     assert verify_witnesses(verify_case_packet(packet)["events"], gate) == 3
-    return {"environment": "Disposable local Ganache, synthetic data only", "version": "0.2.1",
+    return {"environment": "Disposable local Ganache, synthetic data only", "version": "0.3.1",
             "pin": gate.pin, "transactions": txs, "application_blocks": checks, "checkpoint": verified,
             "original": projected["release"]["candidate"], "effective": projected["effective"]["candidate"],
             "scores": projected["tallies"]["equal"]["scores"], "case_history": projected["decision_log"],

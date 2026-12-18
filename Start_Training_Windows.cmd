@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-set "CREDREVIEW_WHEEL=dist\credreview_workbench-0.2.1-py3-none-any.whl"
+set "CREDREVIEW_WHEEL=dist\credreview_workbench-0.3.1-py3-none-any.whl"
 set "CREDREVIEW_TRAINING_DB=training.sqlite3"
 if not exist ".venv\Scripts\python.exe" (
   where py >nul 2>nul
@@ -14,7 +14,7 @@ if not exist ".venv\Scripts\python.exe" (
 )
 ".venv\Scripts\python.exe" -c "import sys; assert sys.version_info >= (3,11)" >nul 2>nul
 if errorlevel 1 goto problem
-".venv\Scripts\python.exe" -c "from importlib.metadata import version; assert version('credreview-workbench') == '0.2.1'; import credreview.experiment_3to1, credreview.web, uvicorn, cryptography; from credreview.core import WEIGHT_FORMULA, TALLY_RULE; assert WEIGHT_FORMULA == 'merit-v3'" >nul 2>nul
+".venv\Scripts\python.exe" -c "from importlib.metadata import version; assert version('credreview-workbench') == '0.3.1'; import credreview.experiment_3to1, credreview.web, uvicorn, cryptography; from credreview.core import WEIGHT_FORMULA, TALLY_RULE; assert WEIGHT_FORMULA == 'merit-v3'" >nul 2>nul
 if errorlevel 1 (
   if not exist "%CREDREVIEW_WHEEL%" goto problem
   ".venv\Scripts\python.exe" -m pip install --no-input --force-reinstall "%CREDREVIEW_WHEEL%"
