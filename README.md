@@ -1,6 +1,8 @@
 # CredReview v0.3.13
 
-[![Zenodo DOI](https://zenodo.org/badge/github/1488484696.svg)](https://doi.org/10.5281/zenodo.25039897)
+**Version DOI (v0.3.13)** · https://doi.org/10.5281/zenodo.25442754
+
+[![Zenodo DOI for the latest release](https://zenodo.org/badge/github/1488484696.svg)](https://doi.org/10.5281/zenodo.25039897)
 
 CredReview is an authenticated, self-hosted workbench for reviewing credit-ranking exceptions. Risk and audit teams can freeze a shortlist and its policy reference, collect independent votes, authorize or correct a recommendation, and export evidence for later replay. Researchers can run paired comparisons of fixed and evidence-updated panel weights. The workbench makes one priority allocation per batch and registers an approved recommendation in its own log.
 
@@ -10,7 +12,7 @@ Open `CredReview_Reviewer_Demo.html` locally. Select English or Chinese. Start w
 
 ## What changed in v0.3.13
 
-This local release candidate separates historical verification from the rules for new decisions. It retains the v0.3.12 reviewer assessment and voting model. See the [release notes](docs/SoftwareX_Release_Notes.md). The manuscript is distributed separately from the software. The badge above refers to the existing archive. A version-specific DOI has not been assigned to this candidate.
+CredReview v0.3.13 separates historical verification from the rules for new decisions. It retains the v0.3.12 reviewer assessment and voting model. See the [GitHub release notes](https://github.com/SHELLY000/CredReview/releases/tag/v0.3.13).
 
 Protocol 11 compares the objects of evidence duties. A ban on verifying invoices can coexist with a duty to verify loans. A duty to verify those invoices still stops for clarification. Manual edits and restored text require a fresh preview. The workbench checks the current draft again on submission.
 
@@ -38,7 +40,7 @@ Open `CredReview_Reviewer_Demo.html` and select **Blockchain replay**. An initia
 - **Guarded workbench** uses `serve --gate gate.json` on a separate workspace. It checks two independent wallet addresses through a Solidity contract before registration. The host never receives wallet keys.
 - **Local blockchain experiment** runs on a disposable Ganache node. Double-click `Run_Blockchain_Demo_Windows.cmd` or run the commands in [the EVM guide](docs/governance.md). Python and Node.js with npm are required for this experiment. The offline replay requires only a browser.
 
-This research build has no new release DOI. The archive badge above refers to the published release history. The configuration cannot retrospectively add on-chain assurance to older records.
+The configuration cannot retrospectively add on-chain assurance to older records.
 
 ## Start
 
@@ -98,11 +100,15 @@ Authorised auditors can export a complete bundle, a minimal checkpoint, or a clo
 
 ## Cite CredReview
 
-For v0.3.13 cite the exact source revision you used. The earlier v0.1.1 archive covers the original experiments only. [CredReview v0.1.1 on Zenodo](https://doi.org/10.5281/zenodo.25039898)
+If you used this version, cite the archived software as follows.
 
-The archive corresponds to the published GitHub tag. [`v.0.1.1` on GitHub](https://github.com/SHELLY000/CredReview/tree/v.0.1.1)
+> Zhou, L. (2026). CredReview (Version 0.3.13) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25442754
 
-The repository badge follows the latest archived release. [Citation metadata](CITATION.cff)
+- **Version DOI for v0.3.13** · https://doi.org/10.5281/zenodo.25442754
+- **GitHub release, 20 December 2026** · https://github.com/SHELLY000/CredReview/releases/tag/v0.3.13
+- **Concept DOI for all versions** · https://doi.org/10.5281/zenodo.25039897
+
+The badge at the top follows the latest archived release. Use the version DOI above to identify the exact software used in your experiments. Machine-readable citation metadata is available in [CITATION.cff](CITATION.cff).
 
 ## Upgrade an existing installation
 
