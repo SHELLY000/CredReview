@@ -1,44 +1,22 @@
-# CredReview v0.3.1
+# CredReview v0.3.13
 
 [![Zenodo DOI](https://zenodo.org/badge/github/1488484696.svg)](https://doi.org/10.5281/zenodo.25039897)
 
 CredReview is an authenticated, self-hosted workbench for reviewing credit-ranking exceptions. Risk and audit teams can freeze a shortlist and its policy reference, collect independent votes, authorize or correct a recommendation, and export evidence for later replay. Researchers can run paired comparisons of fixed and evidence-updated panel weights. The workbench makes one priority allocation per batch and registers an approved recommendation in its own log.
 
-## Changes in v0.3.1
+## Review a decision
 
-### What changes for a reviewer
+Open `CredReview_Reviewer_Demo.html` locally. Select English or Chinese. Start with the same 3-to-1 voting intentions in Cases A to D. Compare eligibility, the registered applicant and each reviewer’s next weight. In Case B open **Rule review** and switch from domestic to foreign receipts.
 
-- The registration form binds the notice number, its digest and the last consent to the draft on screen. If someone replaces that draft, an old tab gets HTTP 409. Reload and read the revised terms before trying again. Routine registrations without a notice still use the original authorisation.
-- A withdrawal leaves the objection on file. The next notice of that kind in the same case links the earlier discussion and requires a public response. For a refiled dispute, both supervisors must give reasons and agree on whether it was addressed or is unrelated. Identical text for the same recipient, including spacing changes, cannot be labelled unrelated.
-- A policy clause must contain 5 to 500 characters. Give a distinct finding and private source reference for each applicant. If a clause contains a decimal digit, explain the treatment just above and below the threshold in the public comparison field. This prompt also applies to dates and version numbers. Do not disclose names or individual records.
-- Compare the proposal with the current list of rules. Choose **add** for a compatible clause. Choose **replace** and its target for a superseding clause. A policy revision may **retire** a selected clause without adding a replacement. A concurrent change to the list requires fresh publication and consent. Already opened batches retain their original snapshots.
-- The board displays the posting time and the earliest registration time. The training default is zero minutes. Administrators can set `CREDREVIEW_NOTICE_MINUTES` from 0 to 525600 before starting the server. The interval is fixed at publication. Members may object throughout the wait and until registration. Refresh when the interval ends. There is no early override.
+## What changed in v0.3.13
 
-The public board is internal. A posting timestamp does not show that a member saw a notice. Institutions must arrange delivery, document acknowledgements and audit source evidence separately. No text check can establish impartiality or detect every contradiction.
+This local release candidate separates historical verification from the rules for new decisions. It retains the v0.3.12 reviewer assessment and voting model. See the [English manuscript](CredReview_SoftwareX_Manuscript_v0.3.13.docx) and [release notes](docs/SoftwareX_Release_Notes.md). The badge above refers to the existing archive. A version-specific DOI has not been assigned to this candidate.
 
-### How a new rule takes effect
+Protocol 11 compares the objects of evidence duties. A ban on verifying invoices can coexist with a duty to verify loans. A duty to verify those invoices still stops for clarification. Manual edits and restored text require a fresh preview. The workbench checks the current draft again on submission.
 
-A verified document can trigger reconsideration even when nobody anticipated it at voting time. To give a particular applicant priority on that basis, the analyst must publish a general clause internally and document how the same test applies to every applicant in the batch. Two distinct supervisor accounts must approve the same draft. An objection by any signed-in member before registration or a supervisor's rejection stops that draft. A response and fresh review are required.
+New rules use controlled English. Analysts can select the subject, scope, action and an optional CNY bound. The server records an English clause and its interpretation. A single procedural evidence duty remains subject to human judgement. The [English manual](docs/user-manual.md) describes the fields and the [API guide](docs/governance.md) gives a payload.
 
-Registration adopts the clause and the decision in one transaction. Future batches in the same decision domain and data class inherit the clause even if the policy label changes. Previously opened batches keep their snapshots. A rule cannot make an ineligible or over-budget application selectable.
-
-**Try it.** Open the bilingual HTML file and choose Case B for the pre-registration path or Blockchain replay for a correction after registration. For a live objection, see the training exercise in the [manual](docs/user-manual.md). Administrators upgrading a database must create two independent supervisor accounts for this workflow. New demo databases include both.
-
-## Changes in v0.2.3
-
-- Repeating a payment submission returns its original receipt. Independent reports of the same finding appear as corroboration. A conflicting finding requires an explicit correction linked to the previous entry.
-- The demo builder replays eight cases before replacing the page. The offline verifier checks the selected case, evidence, summary and checkpoint together.
-- A declined closure request invalidates older handover forms. The next request must identify the latest decision and supply a new evidence reference.
-
-## Controls introduced in v0.2.2
-
-- A payment observation names the applicant and effective registration shown on the form. Stale submissions return HTTP 409 without writing a record. Refresh and verify the applicant before resubmitting.
-- A second assessor can compare the original finding and the proposed replacement, including both evidence references, before explicitly choosing a disposition.
-- When a proposer leaves, a replacement analyst can ask an independent auditor to close the pending proposal. Closing it retires its unused approval. A new proposal requires fresh review.
-- Initial registrations, decision corrections and future policy changes all require an active approver at registration. The check does not revoke completed registrations.
-- The experiment now exports four individual scoring statuses. Consumers should read `assessment_status` and `findings`. See the [experiment format](docs/experiment-3to1.md).
-
-Back up old databases. Reload open browser tabs and update API clients before sharing the upgraded service. The [migration guide](docs/governance.md) covers new fields, accepted histories and limitations.
+Use `credreview preflight FILE.json` on a full export before upgrading. Earlier records replay in their original form. Review `unresolved`, `revision_required`, `split_required` and `conflicts` together. Resolve flagged clauses by supervised replacement or retirement before opening a new batch in that scope. Republish old pending notices. Back up first.
 
 ## Voting and review controls
 
@@ -46,7 +24,7 @@ Decision review and reviewer assessment are separated in either order. A decisio
 
 The assessment form appears only for eligible ballots. Review signals use explicit support for a specific registration and topic. A correction needs a fresh registration reference. Retired policies point to the current successor.
 
-See the [user manual](docs/user-manual.md), [governance controls](docs/governance.md) and [validation record](docs/TESTING-v0.3.1.md).
+See the [user manual](docs/user-manual.md), [governance controls](docs/governance.md) and [validation record](docs/TESTING-v0.3.13.md).
 
 ## Counting valid votes
 
@@ -120,7 +98,7 @@ Authorised auditors can export a complete bundle, a minimal checkpoint, or a clo
 
 ## Cite CredReview
 
-For v0.3.1 cite the exact source revision you used. The earlier v0.1.1 archive covers the original experiments only. [CredReview v0.1.1 on Zenodo](https://doi.org/10.5281/zenodo.25039898)
+For v0.3.13 cite the exact source revision you used. The earlier v0.1.1 archive covers the original experiments only. [CredReview v0.1.1 on Zenodo](https://doi.org/10.5281/zenodo.25039898)
 
 The archive corresponds to the published GitHub tag. [`v.0.1.1` on GitHub](https://github.com/SHELLY000/CredReview/tree/v.0.1.1)
 
@@ -128,6 +106,6 @@ The repository badge follows the latest archived release. [Citation metadata](CI
 
 ## Upgrade an existing installation
 
-Back up the workspace before upgrading. Do not open a database with an older client after recording new event types. For an existing manual installation, use a fresh virtual environment or reinstall that wheel with `python -m pip install --force-reinstall dist/credreview_workbench-0.3.1-py3-none-any.whl`.
+Back up the workspace before upgrading. Do not open a database with an older client after recording new event types. For an existing manual installation, use a fresh virtual environment or reinstall that wheel with `python -m pip install --force-reinstall dist/credreview_workbench-0.3.13-py3-none-any.whl`.
 
 When upgrading a database with active unclassified restrictions from 0.1.0, the relevant institutional domain pauses opening and registration. Assessments carrying a source label enter the weights of same-class batches; unlabelled 0.1.0 assessments do not feed new-batch weights (they remain auditable in the unfiltered ledger view). See [migration and Windows acceptance](docs/operations.md#migrate-an-existing-database).
