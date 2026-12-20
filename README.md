@@ -10,7 +10,7 @@ Open `CredReview_Reviewer_Demo.html` locally. Select English or Chinese. Start w
 
 ## What changed in v0.3.13
 
-This local release candidate separates historical verification from the rules for new decisions. It retains the v0.3.12 reviewer assessment and voting model. See the [English manuscript](CredReview_SoftwareX_Manuscript_v0.3.13.docx) and [release notes](docs/SoftwareX_Release_Notes.md). The badge above refers to the existing archive. A version-specific DOI has not been assigned to this candidate.
+This local release candidate separates historical verification from the rules for new decisions. It retains the v0.3.12 reviewer assessment and voting model. See the [release notes](docs/SoftwareX_Release_Notes.md). The manuscript is distributed separately from the software. The badge above refers to the existing archive. A version-specific DOI has not been assigned to this candidate.
 
 Protocol 11 compares the objects of evidence duties. A ban on verifying invoices can coexist with a duty to verify loans. A duty to verify those invoices still stops for clarification. Manual edits and restored text require a fresh preview. The workbench checks the current draft again on submission.
 
