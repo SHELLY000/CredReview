@@ -99,18 +99,20 @@ def training_hearing(store, batch_id):
     review = s["oversight"]
     policy = review["kind"] == "policy"
     clause = s["pending_revision"]["clause"] if policy else (
-        "Check omitted receivables for every shortlisted applicant. Count only amounts confirmed "
-        "by the buyer with payment dates inside the loan term. Keep eligibility and budget limits.")
+        "Verify omitted receivables for each shortlisted applicant using contracts confirmed "
+        "by the buyer with payment dates inside the loan term.")
     notice = store.publish_rule("analyst", batch_id, {
-        "authority":review["authority"], "clause":clause,
+        "authority":review["authority"], "clause":clause, "seen_opinion":0, "limited":False,
+        "compatibility":{str(x["id"]): "Seasonal comparisons retain the buyer and payment date checks." for x in review["current"]},
         "scope_ids":[x["id"] for x in review["current"]], "operation":"add",
         "rationale":"Apply the same verification to every applicant before accepting omitted cash flows.",
-        "checks":{"LC-018":"Confirmed existing score includes all receipts.",
-                  "LC-012":"Buyer confirmed the omitted receivable and payment date.",
-                  "LC-010":"No additional receivable was substantiated."}})
+        "checks":{"LC-018":{"reference":"FILE-A","finding":"Confirmed existing score includes all receipts."},
+                  "LC-012":{"reference":"FILE-B","finding":"Buyer confirmed the omitted receivable and payment date."},
+                  "LC-010":{"reference":"FILE-C","finding":"No additional receivable was substantiated."}}})
     for person, text in [("oversight1","The same evidence standard covers all applicants."),
                          ("oversight2","The comparison preserves eligibility and budget constraints.")]:
-        store.rule_opinion(person,{"notice":notice["seq"],"opinion":"approve","comment":text})
+        store.rule_opinion(person,{"notice":notice["seq"],"opinion":"approve","comment":text,
+            "compatibility":{str(x["id"]): text for x in review["current"]}})
 
 
 def run_case(store, name, budget, finding, stance):

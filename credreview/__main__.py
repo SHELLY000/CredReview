@@ -91,6 +91,8 @@ def cli():
     check_gate = sub.add_parser("verify-gate", help="Check historical gate approvals against an EVM RPC")
     check_gate.add_argument("bundle")
     check_gate.add_argument("--gate", required=True)
+    inspect = sub.add_parser("preflight", help="Check active clauses before opening new batches")
+    inspect.add_argument("bundle", help="Full ledger export (read only)")
     args = parser.parse_args()
     try:
         run(args)
@@ -110,7 +112,19 @@ def reference_checkpoint(args):
 
 
 def run(args):
-    if args.command == "init":
+    if args.command == "preflight":
+        from .oversight import preflight
+        report = preflight(read_json(args.bundle))
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        require(not any(row["conflicts"] for row in report["scopes"]),
+                "Conflicting rules. Review the listed pairs before opening a new batch.")
+        require(not any(row["split_required"] for row in report["scopes"]),
+                "Split the listed entries by policy revision before opening a new batch.")
+        require(not any(row["revision_required"] for row in report["scopes"]),
+                "Replace or retire the listed legacy rules under English review before opening new batches.")
+        require(not any(row["unresolved"] for row in report["scopes"]),
+                "Review unresolved pairs. Restate the obligation or revise policy before opening a batch.")
+    elif args.command == "init":
         password = getpass("New administrator password (12–240 characters): ")
         require(password == getpass("Repeat password: "), "Passwords differ")
         Store(args.db).bootstrap(args.admin, password)

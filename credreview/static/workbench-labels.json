@@ -1,0 +1,11 @@
+{
+  "logout": "退出登录",
+  "notice_heading": "公示通用条款并核对同批申请",
+  "notice_result": "公示 #(\\d+) · 同意 2 / 2",
+  "draft_kept": "草稿已保留",
+  "refresh": "刷新核对",
+  "no_votes": "本批无有效票，无需评价",
+  "not_saved": "本次未写入",
+  "audit": "审计与书面认定",
+  "legacy": "旧限制"
+}

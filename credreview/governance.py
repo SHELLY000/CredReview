@@ -20,7 +20,7 @@ def support(data):
             **attachment(data)}
 
 
-def proposal(state, actor, data, *, replay=False):
+def proposal(state, actor, data, *, replay=False, current=()):
     require(state["phase"] == "released" and not state.get("pending_revision"),
             "A registered case without a pending revision is required", 409)
     base = integer(data.get("base"), "Prior decision", 1, 2**53-1)
@@ -42,8 +42,28 @@ def proposal(state, actor, data, *, replay=False):
             clause = description(data.get("clause"), "new rule", minimum=5)
         else:
             from .oversight import public_text
-            clause = public_text(state, data.get("clause"), "new rule")
+            from . import rules_en, _rules_v10
+            clause = public_text(state, rules_en.source(data), "new rule")
+            if not replay:
+                rules_en.check_preview(data,clause)
+            if not replay or state.get("public_review",0)>=11:
+                rules_en.reading(clause)
+            elif state.get("public_review",0)==10:
+                _rules_v10.reading(clause)
         result.update(policy=policy, clause=clause)
+        if not replay or state.get("public_review", 0) >= 3 or "operation" in data:
+            op, old = data.get("operation"), data.get("replaces")
+            require(op in ("add","replace","retire"), "Select the policy operation")
+            require((op == "add" and old is None) or
+                    (op != "add" and type(old) is int and old > 0), "Select a current rule")
+            before = None
+            if old is not None:
+                if replay:
+                    before = description(data.get("old_clause"), "target clause", minimum=5, maximum=500)
+                else:
+                    before = next((r["clause"] for r in current if r["id"] == old), None)
+                    require(before is not None, "Rule target changed. Refresh before proposing.", 409)
+            result.update(operation=op, replaces=old, old_clause=before)
     return result
 
 
@@ -235,6 +255,17 @@ def validate_revision(state, event):
     require(data == expected, "Inconsistent revision event")
 
 
+def policy_snapshot(version, standards, protocol):
+    """Keep the version lineage, but do not reinstate a displaced clause."""
+    if version is None:
+        return {}
+    snapshot = dict(version)
+    rid = snapshot.pop("rule_id", None)
+    if protocol >= 3 and rid is not None and not any(r["id"] == rid for r in standards):
+        return {"policy_history": dict(snapshot, rule_id=rid)}
+    return {"policy_revision": snapshot}
+
+
 def policy_index(events):
     """Validate cross-case version lineage in chronological order on a full export."""
     used, retired, active = set(), {}, {}
@@ -245,7 +276,9 @@ def policy_index(events):
             scope = (p["domain"], p.get("data_class"))
             key = (*scope, p["policy"])
             require(key not in retired, "New batch uses a retired policy", 409)
-            require(p.get("policy_revision") == active.get(key), "Policy snapshot differs from its approval")
+            expected = policy_snapshot(active.get(key), p.get("standards", []), p.get("public_review", 0))
+            require({k:p[k] for k in ("policy_revision","policy_history") if k in p} == expected,
+                    "Policy snapshot differs from its approval")
             openings[batch] = key
             used.add(key)
         elif kind == "revision_proposed" and p["kind"] == "policy":
@@ -258,7 +291,7 @@ def policy_index(events):
             used.add(new)
             retired[old] = new[2]
             active[new] = {"previous": old[2], "clause": source["payload"]["clause"],
-                           "registration": e["seq"], "source": e["hash"]}
+                           "registration": e["seq"], "source": e["hash"], "rule_id": p.get("rule_id")}
     # Resolve each retired label to the end of its own lineage.
     for key, label in retired.items():
         while (*key[:2], label) in retired:
@@ -305,7 +338,9 @@ def revise(store, actor, batch_id, data, action):
         events = store.events(db, batch_id)
         state = project(events)
         if action == "propose":
-            payload = proposal(state, actor, data)
+            from .oversight import scope
+            current = scope(db, state) if data.get("kind") == "policy" else ()
+            payload = proposal(state, actor, data, current=current)
             if payload["kind"] == "policy":
                 index = policy_index(store.events(db, kinds=("batch_opened", "revision_proposed", "revision_registered")))
                 policy_check(index, state, payload["policy"])
@@ -324,6 +359,9 @@ def revise(store, actor, batch_id, data, action):
             name = "revision_withdrawn"
         elif action == "review":
             payload = review(state, actor, data)
+            if payload["kind"] == "policy" and payload["approve"]:
+                from .oversight import scope, reviewed_change
+                reviewed_change(state["pending_revision"], scope(db, state))
             if payload["kind"] == "decision":
                 pool = staffing(db, state, state["pending_revision"]["actor"])
                 require(actor in pool["reviewers"], STAFFING_ERROR, 409)

@@ -233,6 +233,19 @@ def create_app(db_path=None, secure_cookie=False, allowed_hosts=None, gate=None)
             return await run_in_threadpool(db.tally_batch, actor, batch_id)
         return await run_in_threadpool(getattr(db, BATCH_ACTIONS[action]), actor, batch_id, data)
 
+    @app.post("/api/rules/preview")
+    async def preview_rule(request: Request):
+        # No store mutation or draft storage. Publication always reads the clause again.
+        from .rules_en import reading, source, preview_digest
+        actor = current(request, True)
+        require(actor["role"] in ("analyst","auditor"), "Analyst or auditor required", 403)
+        clause = source(await body(request))
+        require(isinstance(clause, str) and 1 <= len(clause.strip()) <= 500,
+                "Provide a clause of at most 500 characters")
+        clause = clause.strip()
+        return dict(reading(clause),clause=clause,
+                    clause_digest=preview_digest(clause))
+
     @app.get("/api/rules")
     def rule_board(request: Request):
         return store(request).rule_board(current(request)["name"])

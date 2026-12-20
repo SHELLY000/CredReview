@@ -153,9 +153,13 @@ def verify_evm(checkpoint, tx_hash, expected_chain, trusted_sender, minimum, cal
     require(hex_uint(receipt.get("status")) == 1, "Transaction failed")
     block_number = hex_uint(receipt.get("blockNumber"))
     block = call("eth_getBlockByNumber", [receipt["blockNumber"], False])
+    # RPCs may return transaction hashes (full=false) or full transaction
+    # objects (full=true or implementation variation). Accept both forms.
+    def tx_id(item):
+        return str(item.get("hash", item) if isinstance(item, dict) else item).lower()
     require(isinstance(block, dict) and str(block.get("hash", "")).lower() == block_hash and
             isinstance(block.get("transactions"), list) and tx_hash in
-            [str(item).lower() for item in block["transactions"]], "Anchor is not in the current canonical block")
+            [tx_id(item) for item in block["transactions"]], "Anchor is not in the current canonical block")
     confirmations = hex_uint(call("eth_blockNumber", [])) - block_number + 1
     require(confirmations >= minimum, "Anchor has too few confirmations")
     return {"chain": observed_chain, "hash": tx_hash, "block": block_number,

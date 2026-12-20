@@ -1,6 +1,6 @@
 # CredReview User Manual
 
-**Version v0.3.1**
+**CredReview v0.3.13**
 
 CredReview is a self-hosted workbench for reviewing exceptions to a credit ranking supplied by your organisation. An analyst freezes the shortlist and policy, committee members vote independently, and an auditor reviews the recommendation before the analyst registers a decision. Each batch allocates one priority slot. The workbench records the decision and its evidence references. Loan disbursement and custody of the underlying documents stay with the organisation.
 
@@ -11,47 +11,53 @@ CredReview is a self-hosted workbench for reviewing exceptions to a credit ranki
 | Set up a separate workspace for an internal shadow review | [Prepare a shadow review](#4-prepare-a-shadow-review) |
 | Re-run the experiment or verify exported records | [Reproduce and verify](#5-reproduce-and-verify) |
 
-## New in v0.3.1
+## English rules in v0.3.13
 
-### What changes for a reviewer
+### Try a scope change
 
-- The registration form binds the notice number, its digest and the last consent to the draft on screen. If someone replaces that draft, an old tab gets HTTP 409. Reload and read the revised terms before trying again. Routine registrations without a notice still use the original authorisation.
-- A withdrawal leaves the objection on file. The next notice of that kind in the same case links the earlier discussion and requires a public response. For a refiled dispute, both supervisors must give reasons and agree on whether it was addressed or is unrelated. Identical text for the same recipient, including spacing changes, cannot be labelled unrelated.
-- A policy clause must contain 5 to 500 characters. Give a distinct finding and private source reference for each applicant. If a clause contains a decimal digit, explain the treatment just above and below the threshold in the public comparison field. This prompt also applies to dates and version numbers. Do not disclose names or individual records.
-- Compare the proposal with the current list of rules. Choose **add** for a compatible clause. Choose **replace** and its target for a superseding clause. A policy revision may **retire** a selected clause without adding a replacement. A concurrent change to the list requires fresh publication and consent. Already opened batches retain their original snapshots.
-- The board displays the posting time and the earliest registration time. The training default is zero minutes. Administrators can set `CREDREVIEW_NOTICE_MINUTES` from 0 to 525600 before starting the server. The interval is fixed at publication. Members may object throughout the wait and until registration. Refresh when the interval ends. There is no early override.
+Finish Case B in the offline demo and open **Rule review**. The active rule counts domestic receipts. Set the action to **Exclude**. Domestic or all receipts conflict with the active rule. Foreign receipts can go to review because the two scopes are disjoint. Switch the interface language and observe that both the generated English clause and the decision stay the same. These nine recorded combinations illustrate the Python checks. The offline page never registers a decision.
 
-The public board is internal. A posting timestamp does not show that a member saw a notice. Institutions must arrange delivery, document acknowledgements and audit source evidence separately. No text check can establish impartiality or detect every contradiction.
+### Create a rule in the workbench
 
-### How a new rule takes effect
+1. Open an authorised exception as the analyst. For a change to future policy, open a registered case and propose a new policy version.
+2. Open **Build an English rule**. Choose a subject, a scope and an action. For a threshold, choose a comparison and enter a decimal amount in CNY. Leave both blank for an unrestricted amount.
+3. Click **Use this rule**. This copies the generated English sentence into the editable clause. After changing any selection, click the button again. The clause field is the text submitted for review. Read it before submitting.
+4. Explain the rationale publicly. For each retained rule, explain why the instructions can coexist. Privately record a reference and finding for every applicant. Add distinct source locations for repeated findings. A threshold also requires a boundary comparison and a separate sample from each approving supervisor.
+5. Publish the notice. Two distinct eligible supervisors must approve that same version. A subsequent objection pauses adoption. Answer the objection, republish and obtain both approvals again. After the notice period, register the decision with its current approval record.
 
-A verified document can trigger reconsideration even when nobody anticipated it at voting time. To give a particular applicant priority on that basis, the analyst must publish a general clause internally and document how the same test applies to every applicant in the batch. Two distinct supervisor accounts must approve the same draft. An objection by any signed-in member before registration or a supervisor's rejection stops that draft. A response and fresh review are required.
+| Field | Supported values |
+| --- | --- |
+| Subject | receipts, receivables, loans, contracts, invoices, payments, documents |
+| Scope | all, domestic, foreign, matured, unmatured, fixed rate, floating rate, buyer-confirmed, unconfirmed, supplier-confirmed |
+| Action | include, exclude, verify, retain, file |
+| Operator | <, <=, =, >=, > or no comparison |
+| Amount | CNY decimal string with up to 12 integral digits and two decimal places |
 
-Registration adopts the clause and the decision in one transaction. Future batches in the same decision domain and data class inherit the clause even if the policy label changes. Previously opened batches keep their snapshots. A rule cannot make an ineligible or over-budget application selectable.
+**Example.** Choose contracts, all, include, <= and 50000. The resulting clause reads “Contracts at most CNY 50000.00 must count.” A proposal excluding amounts above 50000 can be reviewed. Excluding amounts at or above 50000 conflicts at the boundary.
 
-### Two-tab walkthrough
+Controlled English also permits a single procedural instruction such as “Verify buyer confirmation before the contract deadline.” This text requires human review. Submit a separate rule for each duty. The system does not translate, verify evidence or determine the meaning of arbitrary prose. English templates constrain the rule. Applicant findings and other private records may retain their original wording.
 
-Open the bilingual HTML demo. Select Case B and show the outcome. Below the individual assessments, expand **Two-tab test**. Submit the older draft. The replay shows HTTP 409 because the form displays notice 24 while the second tab has notice 28. Compare the buyer confirmation requirement, reload and submit. The replay shows event 31 and HTTP 200. It runs locally without a server or a wallet. The numbered notices come from a separate browser run. The matched 3–1 experiment has its own ledger.
+### Check a manual edit
 
-### Try publication and an objection
+A prohibition on verifying invoices can coexist with “Verify loans.” Both “Verify invoices.” and an ambiguous instruction about the same duty stop for clarification. Use the English fields to make the object or scope explicit. If the intended change reverses an existing rule, use supervised policy replacement.
 
-1. In the training exercise below, have the auditor uphold LC-012 after verifying omitted receipts. This differs from the eligible ranking. The analyst sees a pending notice in place of registration.
-2. As `analyst`, enter a general clause and a public rationale. For example, count omitted receipts for any applicant only when the buyer confirms payment within the loan term. Record private findings for each row, including any budget exclusion. Select 发布到规则公示栏. Keep personal details and document references out of the public fields.
-3. Sign in as `oversight1`. Open 规则公示与异议, select 同意纳入规则 and enter an opinion. Repeat as `oversight2`. The two accounts are for training. Use separate people with independent duties in a real pilot.
-4. To test a challenge before registration, sign in as `reviewer3`, open the same board and select 提出异议. Explain why the proposed time window is ambiguous. As the analyst, refresh the batch. Registration is blocked even after both approvals. Respond, clarify the clause and publish again. Both supervisors must review the new notice. The board keeps the prior discussion.
-5. As the analyst, reopen the batch and register the approved decision. Check that the notice now shows adoption. Open a **new** batch of the same domain and data class to see the clause. A batch created earlier, including TRAIN-002, has its own frozen snapshot. Before allocating to an applicant, enter comparison records for all rows covering the applicable clauses.
+Changing a builder option disables submission. Generate the clause again or edit the text directly. For example, entering 10.123 as a CNY threshold fails because amounts use at most two decimal places. A failed build clears the field. Type a valid English clause or use the restore checkbox on the publication form. Wait for the new preview, read the exact clause and submit. Restoring a clause also triggers a new check. An intervening objection or policy change still requires review.
 
-The board is visible to authenticated members of this installation. It does not show private comparison rows or the original evidence. Staff must redact public text themselves. A check for known applicant IDs cannot remove all identifying details. A supervisor can review the general standard. Authorised case staff verify individual documents. Set the review window before starting the pilot.
+### Upgrade safely
 
-## Changes in v0.2.3
+Back up the database. Export a full bundle and run `credreview preflight FILE.json`. Review any `unresolved`, `revision_required`, `conflicts` or `split_required` entries. Unsupported active clauses prevent a new batch in that scope. In a registered case, propose an English replacement or retirement referencing the active rule ID. Obtain independent review, publish, secure both approvals and register. Repeat for remaining IDs and preflight a fresh export. Earlier entries stay intact. Republish pending older notices under protocol 11. If an older policy proposal cannot be expressed as approved, withdraw it and submit a new proposal.
 
-**Record or correct a payment.** Open a registered batch and check its applicant and registration number. For a new observation, enter the status, observation date and material reference. A second submission from the same account returns the existing entry. The same conclusion from another account is linked as corroboration. Count current observations only. Different items on one voucher need separate line references, for example `PAY-01/2`.
+A successful replay means the recorded sequence passed its historical checks. The upgrade preflight applies the current standard separately. A pair may appear in more than one category. An unresolved pair can stop a new batch even when `revision_required` is empty. To try both paths on synthetic exports, run the following commands from the project root. The second command should report rules 23 and 36 and exit with a nonzero status.
 
-If a status was wrong, refresh the case, select the current observation number under the payment form action and inspect its locked date and reference. Choose the corrected status, enter the reason and submit. The previous entry remains visible with a link to its replacement. A correction never changes reviewer weights. Older duplicate groups are marked for source reconciliation and excluded from current totals. Check the source records before reuse.
+```bash
+credreview preflight reproduction/protocol10/D1d.json
+credreview preflight reproduction/protocol10/D1b.json
+credreview preflight reproduction/transition-D1b.json
+```
 
-**Resubmit a handover.** If closure was declined, read the latest decision on the refreshed case. Supply additional evidence with a new reference. A submitted form from before the decision cannot suspend the proposal again.
+### Interpret a weight
 
-**Refresh the offline demo.** Follow [the experiment instructions](experiment-3to1.md). Use one complete run. When the renderer reports a mismatch, keep the previous HTML and regenerate all eight traces together. The offline verification button checks the selected case as well as the event chain.
+An indeterminate assessment adds no observation. A first supported assessment gives 37/36. A first material error gives 35/36. A first minor error gives 91/90 because its 70 points exceed the prior mean of 50. In a synthetic two-to-two vote, even that small increase can change the adaptive recommendation. The score records assessed performance under these choices and cannot establish integrity.
 
 ## Other review controls
 
@@ -77,13 +83,13 @@ If a status was wrong, refresh the case, select the current observation number u
 
 **Try the recorded blockchain case.** Open `CredReview_Reviewer_Demo.html`, select **Blockchain replay** and follow the six steps. A seasonal contract arrives after the analyst has registered LC-018. The rule is published and approved by two supervisors. The old digest fails when reused. Confirmation of the new digest allows registration of LC-012 together with the addendum. A later policy refinement undergoes its own review. Select **Verify recorded ledger** for an offline hash check. On Windows, `Run_Blockchain_Demo_Windows.cmd` compiles and deploys the contract on a fresh local test chain, checks the decisions, and opens the new replay. It needs Node.js with npm and Python 3.11 or later.
 
-**Correct an existing registration.** In a completed case, the analyst or an auditor can open 登记后纠错 (correction after registration). Select the alternative, write a free-text topic, explain the new circumstance and give a supporting reference. The file picker can compute a local SHA-256 digest. A different auditor, independent of the previous decision and proposer, reviews the evidence. Before registering a new recipient, complete the publication and supervision steps above. The decision history shows the first and current records. A dismissed or withdrawn proposal stays in the history.
+**Correct an existing registration.** In a completed case, the analyst or an auditor can open the correction panel. Select the alternative, write a free-text topic, explain the new circumstance and give a supporting reference. The file picker can compute a local SHA-256 digest. A different auditor, independent of the previous decision and proposer, reviews the evidence. Before registering a new recipient, complete the publication and supervision steps above. The decision history shows the first and current records. A dismissed or withdrawn proposal stays in the history.
 
-**Change future rules.** In the same panel choose 提出以后适用的新规则 (propose a future rule). Supply the new version, written clause, topic and supporting evidence. After independent review, publication of the exact approved clause, supervisory approval and registration, use the new version for subsequent batches. Old cases retain their snapshots. This changes the policy reference and clause, leaving scoring inputs under operator control. Independent assessment of each voter remains a separate action. See `docs/governance.md` for the version scope, review signals and contract setup.
+**Change future rules.** In the same panel choose the future rule option. Select the operation and any required target. Supply the new version, written clause, topic and supporting evidence. After independent review, publication of the exact approved clause, supervisory approval and registration, use the new version for subsequent batches. Old cases retain their snapshots. This changes the policy reference and clause, leaving scoring inputs under operator control. Independent assessment of each voter remains a separate action. See `docs/governance.md` for the version scope, review signals and contract setup.
 
 ## 1. Open the standalone demo
 
-1. Open `CredReview_Reviewer_Demo.html` in a current desktop browser. The demo runs offline and requires no Python installation or account. Select **English** or **中文** in the upper-right corner.
+1. Open `CredReview_Reviewer_Demo.html` in a current desktop browser. The demo runs offline and requires no Python installation or account. Select **English** or **Chinese** in the upper-right corner.
 2. Choose **Case A**, **B**, **C** or **D**. Each begins with the same voting intentions. Three reviewers want to choose LC-012, whose score is 12 and whose request is CNY 130,000. One reviewer prefers the baseline, LC-018, whose score is 18 and whose request is CNY 100,000.
 3. Choose **Play step by step** and **Submit ballots** to see which submissions count. In an eligible case, select **Seal and tally**, then **See the review result**. Follow the remaining buttons to record the authorisation and assessment.
 4. Select **Compare the tallies** to see each reviewer's weight before and after the case. At the bottom of the page, select **Verify ledger** to check the original record. Select **Test a changed ballot** to see how the verifier detects a change to a copy.
@@ -101,11 +107,11 @@ Each accepted ballot is reviewed individually. In A, the first three attempts st
 
 ## 2. Install the workbench
 
-Use **Python 3.11 or later** and the complete v0.3.1 project folder, including `dist/`. If you received the release-update ZIP, first apply it to your existing CredReview project folder. Use the wheel supplied with this release. If you previously installed a development build also labelled 0.3.1, use a fresh virtual environment or add `--force-reinstall` to the wheel installation command below.
+Use **Python 3.11 or later** and the complete v0.3.13 project folder, including `dist/`.
 
 ### Windows
 
-1. Extract the project to a writable local folder. Double-click `Start_Training_Windows.cmd`. The launcher uses the bundled v0.3.1 wheel and creates the seeded training database on first use. Installing missing Python dependencies may require an internet connection.
+1. Extract the project to a writable local folder. Double-click `Start_Training_Windows.cmd`. The launcher uses the bundled v0.3.13 wheel and creates the seeded training database on first use. Installing missing Python dependencies may require an internet connection.
 2. Leave the terminal open and browse to <http://127.0.0.1:8765>.
 3. Sign in with one of the training accounts below. The launcher keeps progress in `training.sqlite3`.
 
@@ -116,7 +122,7 @@ In a terminal, open the project folder and run the following commands. Run the s
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install dist/credreview_workbench-0.3.1-py3-none-any.whl
+python -m pip install dist/credreview_workbench-0.3.13-py3-none-any.whl
 credreview --db training.sqlite3 demo --seed
 credreview --db training.sqlite3 serve
 ```
@@ -166,7 +172,7 @@ LC-012,1200,9000000,true,DEMO-CASHFLOW-012
 
 Use a stable pseudonymous ID and an externally supplied, comparable score. Enter the amount in the currency's smallest unit. For CNY, `10000000` represents CNY 100,000. Use `true` or `false` for eligibility and a controlled source reference in the last column. Keep the underlying documents in your authorised archive.
 
-Internal batches use **equal voting** for the recommendation and show the adaptive tally alongside it for comparison. Research batches can select adaptive voting as the provisional rule. The local service binds to loopback. A shared institutional pilot requires an organisation-managed access setup. See `docs/operations.md` in the v0.3.1 project for proxy configuration and backup procedures.
+Internal batches use **equal voting** for the recommendation and show the adaptive tally alongside it for comparison. Research batches can select adaptive voting as the provisional rule. The local service binds to loopback. A shared institutional pilot requires an organisation-managed access setup. See `docs/operations.md` in the v0.3.13 project for proxy configuration and backup procedures.
 
 ## 5. Reproduce and verify
 
@@ -207,7 +213,7 @@ For an operational audit, obtain the checkpoint independently or use a signed ch
 
 | What you see | What to check |
 | --- | --- |
-| The Windows launcher closes or reports startup failure | Confirm Python 3.11 or later is installed, the files were fully extracted, and the v0.3.1 wheel is in `dist/`. Check the terminal error and network access for installing any missing dependencies. |
+| The Windows launcher closes or reports startup failure | Confirm Python 3.11 or later is installed, the files were fully extracted, and the v0.3.13 wheel is in `dist/`. Check the terminal error and network access for installing any missing dependencies. |
 | The browser cannot connect | Keep the server terminal open and use the address it prints. If port 8765 is occupied, stop the earlier CredReview instance or add `--port 8766` to the manual `serve` command and open that port. |
 | A reviewer cannot vote or an analyst cannot seal | Confirm the reviewer is assigned, the batch is open for voting, and the candidate passes eligibility and budget checks. To seal, check every assigned reviewer has responded. Batches opened under the earlier two-vote rule retain it. |
 | The analyst cannot register | Check that a current independent authorisation exists. After a challenge, a different auditor must issue the replacement. Check the batch for any reported integrity or migration restriction. |

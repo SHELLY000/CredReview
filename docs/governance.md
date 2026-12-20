@@ -1,34 +1,78 @@
-# CredReview v0.3.1 | Corrections and two-party EVM approval
+# CredReview v0.3.13 | Corrections and two-party EVM approval
 
-## Publication and review in v0.3.1
+## English rules in v0.3.13
 
-### What changes for a reviewer
+### Try a scope change
 
-- The registration form binds the notice number, its digest and the last consent to the draft on screen. If someone replaces that draft, an old tab gets HTTP 409. Reload and read the revised terms before trying again. Routine registrations without a notice still use the original authorisation.
-- A withdrawal leaves the objection on file. The next notice of that kind in the same case links the earlier discussion and requires a public response. For a refiled dispute, both supervisors must give reasons and agree on whether it was addressed or is unrelated. Identical text for the same recipient, including spacing changes, cannot be labelled unrelated.
-- A policy clause must contain 5 to 500 characters. Give a distinct finding and private source reference for each applicant. If a clause contains a decimal digit, explain the treatment just above and below the threshold in the public comparison field. This prompt also applies to dates and version numbers. Do not disclose names or individual records.
-- Compare the proposal with the current list of rules. Choose **add** for a compatible clause. Choose **replace** and its target for a superseding clause. A policy revision may **retire** a selected clause without adding a replacement. A concurrent change to the list requires fresh publication and consent. Already opened batches retain their original snapshots.
-- The board displays the posting time and the earliest registration time. The training default is zero minutes. Administrators can set `CREDREVIEW_NOTICE_MINUTES` from 0 to 525600 before starting the server. The interval is fixed at publication. Members may object throughout the wait and until registration. Refresh when the interval ends. There is no early override.
+Finish Case B in the offline demo and open **Rule review**. The active rule counts domestic receipts. Set the action to **Exclude**. Domestic or all receipts conflict with the active rule. Foreign receipts can go to review because the two scopes are disjoint. Switch the interface language and observe that both the generated English clause and the decision stay the same. These nine recorded combinations illustrate the Python checks. The offline page never registers a decision.
 
-The public board is internal. A posting timestamp does not show that a member saw a notice. Institutions must arrange delivery, document acknowledgements and audit source evidence separately. No text check can establish impartiality or detect every contradiction.
+### Create a rule in the workbench
 
-### How a new rule takes effect
+1. Open an authorised exception as the analyst. For a change to future policy, open a registered case and propose a new policy version.
+2. Open **Build an English rule**. Choose a subject, a scope and an action. For a threshold, choose a comparison and enter a decimal amount in CNY. Leave both blank for an unrestricted amount.
+3. Click **Use this rule**. This copies the generated English sentence into the editable clause. After changing any selection, click the button again. The clause field is the text submitted for review. Read it before submitting.
+4. Explain the rationale publicly. For each retained rule, explain why the instructions can coexist. Privately record a reference and finding for every applicant. Add distinct source locations for repeated findings. A threshold also requires a boundary comparison and a separate sample from each approving supervisor.
+5. Publish the notice. Two distinct eligible supervisors must approve that same version. A subsequent objection pauses adoption. Answer the objection, republish and obtain both approvals again. After the notice period, register the decision with its current approval record.
 
-A verified document can trigger reconsideration even when nobody anticipated it at voting time. To give a particular applicant priority on that basis, the analyst must publish a general clause internally and document how the same test applies to every applicant in the batch. Two distinct supervisor accounts must approve the same draft. An objection by any signed-in member before registration or a supervisor's rejection stops that draft. A response and fresh review are required.
+| Field | Supported values |
+| --- | --- |
+| Subject | receipts, receivables, loans, contracts, invoices, payments, documents |
+| Scope | all, domestic, foreign, matured, unmatured, fixed rate, floating rate, buyer-confirmed, unconfirmed, supplier-confirmed |
+| Action | include, exclude, verify, retain, file |
+| Operator | <, <=, =, >=, > or no comparison |
+| Amount | CNY decimal string with up to 12 integral digits and two decimal places |
 
-Registration adopts the clause and the decision in one transaction. Future batches in the same decision domain and data class inherit the clause even if the policy label changes. Previously opened batches keep their snapshots. A rule cannot make an ineligible or over-budget application selectable.
+**Example.** Choose contracts, all, include, <= and 50000. The resulting clause reads “Contracts at most CNY 50000.00 must count.” A proposal excluding amounts above 50000 can be reviewed. Excluding amounts at or above 50000 conflicts at the boundary.
 
-### Scope and responsibility
+Controlled English also permits a single procedural instruction such as “Verify buyer confirmation before the contract deadline.” This text requires human review. Submit a separate rule for each duty. The system does not translate, verify evidence or determine the meaning of arbitrary prose. English templates constrain the rule. Applicant findings and other private records may retain their original wording.
 
-The initial path requires publication for a non-null selection outside the eligible baseline or a changed selection after a challenge. The post-registration path requires it for a replacement recipient and for a proposed policy version. Withholding has no recipient. A routine selection within the baseline can proceed with the normal independent authorisation. A submitted document that fails verification does not by itself become a rule.
+### Check a manual edit
 
-The board shows the domain, data class, clause, rationale, number of comparisons, opinions, responses and status. An auditor can trace named actors in the full evidence export. The dedicated supervisor role has no private case view. Every member with an active account can object before adoption. The application blocks registration on a recorded objection, with a configurable minimum exposure period and no automatic notification. Provide adequate notice time, named accounts, role separation, privacy review and an independent complaints process. A new proposal after withdrawal requires a fresh approval and review. Intent, hidden affiliations and semantic equivalence across proposals cannot be inferred from the ledger.
+A prohibition on verifying invoices can coexist with “Verify loans.” Both “Verify invoices.” and an ambiguous instruction about the same duty stop for clarification. Use the English fields to make the object or scope explicit. If the intended change reverses an existing rule, use supervised policy replacement.
 
-### Interface and evidence
+Changing a builder option disables submission. Generate the clause again or edit the text directly. For example, entering 10.123 as a CNY threshold fails because amounts use at most two decimal places. A failed build clears the field. Type a valid English clause or use the restore checkbox on the publication form. Wait for the new preview, read the exact clause and submit. Restoring a clause also triggers a new check. An intervening objection or policy change still requires review.
 
-Before upgrading, back up the database and close open tabs. Finish or withdraw a pending legacy policy exceeding 500 characters before resubmitting. For older open notices without a current-rule snapshot, republish the draft and obtain new consents. Archived registrations keep their original replay rules. Use the full evidence bundle to check changes across batches.
+### Upgrade safely
 
-- Take `previous` from the case's `oversight.previous` even after a withdrawal. Supply a response if present. The private comparison map needs distinct entries with at least five letters or digits after normalisation. The `boundary` field for numeric clauses needs at least ten letters or digits. Adopted rule IDs in `oversight.current` must be sent in order as `scope_ids`. Set `operation` to `add`, `replace` or `retire`. For the last two, supply `replaces` as an integer. A policy retirement publishes the reviewed retirement text.
+Back up the database. Export a full bundle and run `credreview preflight FILE.json`. Review any `unresolved`, `revision_required`, `conflicts` or `split_required` entries. Unsupported active clauses prevent a new batch in that scope. In a registered case, propose an English replacement or retirement referencing the active rule ID. Obtain independent review, publish, secure both approvals and register. Repeat for remaining IDs and preflight a fresh export. Earlier entries stay intact. Republish pending older notices under protocol 11. If an older policy proposal cannot be expressed as approved, withdraw it and submit a new proposal.
+
+A successful replay means the recorded sequence passed its historical checks. The upgrade preflight applies the current standard separately. A pair may appear in more than one category. An unresolved pair can stop a new batch even when `revision_required` is empty. To try both paths on synthetic exports, run the following commands from the project root. The second command should report rules 23 and 36 and exit with a nonzero status.
+
+```bash
+credreview preflight reproduction/protocol10/D1d.json
+credreview preflight reproduction/protocol10/D1b.json
+credreview preflight reproduction/transition-D1b.json
+```
+
+### Interpret a weight
+
+An indeterminate assessment adds no observation. A first supported assessment gives 37/36. A first material error gives 35/36. A first minor error gives 91/90 because its 70 points exceed the prior mean of 50. In a synthetic two-to-two vote, even that small increase can change the adaptive recommendation. The score records assessed performance under these choices and cannot establish integrity.
+
+## Protocol 11 for API clients
+
+An authenticated analyst can send the following JSON to `POST /api/rules/preview` with the session and CSRF token. Preview never writes a record. The same `rule` object can replace the clause field on a policy proposal or notice. All approval, case, comparison and evidence fields remain mandatory as applicable.
+
+```json
+{"rule":{"subject":"contracts","scope":"all","action":"include","operator":"<=","amount":"50000"}}
+```
+
+The server generates the English clause and a reading with subject, scope, action, direction, amount and operator. If a client also submits a clause, the strings must match exactly. The notice stores the text and derived reading. The same controlled English text can also be submitted directly. Publication rechecks the active set. Opposite actions on the same subject and overlapping scopes conflict when their amount intervals share at least one payable cent. Qualifiers on different axes can overlap. A procedural note leaves substantive comparison to the supervisors.
+
+New notices carry `review_protocol=11`. New batches store `public_review=11`. Historical replay selects the recorded protocol. Versions 0.3.9 through 0.3.12 used the same protocol identifier. The frozen version 10 reader uses the original grammar, so a replay cannot determine which intermediate build originally admitted a clause. Preflight evaluates the active set under the current grammar.
+
+When using the preview service, pass the returned `clause_digest` unchanged with the exact clause. An empty or stale digest returns HTTP 409. Non-interactive clients may omit this preview field. The server still validates the submitted rule and its current context. The digest is a check for stale form text, not an authorisation credential. A fresh registration cannot use an old approval. Case corrections can add a rule. Replacement and retirement require a reviewed policy proposal.
+
+- For publication and each approval submit a public `compatibility` object. Its string keys are all current notice IDs except the target being replaced. Retirement adds no text and needs no such comparison. Each value must explain how the clauses work together in at least ten letters or digits (500 characters maximum). An approving supervisor cannot simply copy the analyst's reason. Example with one retained rule: `{"compatibility":{"28":"Both requirements apply to the same buyer confirmation."}}`. No extra fields are required on a simple objection.
+- A member may object with `opinion="object"` and `request_limit=true`. The supervisor menu exposes this choice. Check `oversight.require_limit` on the revised form. The objection is public. The requirement follows the disputed thread on republication.
+- A private `locator` (2–160 characters) may accompany the reference and finding. For repeated wording, supply distinct reference and locator pairs with meaningful locations. Neither credential nor document truth is established by these checks.
+
+- A policy proposal carries `operation` with one of `add`, `replace` or `retire`, and `replaces` with null for addition or the current integer notice ID otherwise. The server obtains the old clause from the active rules in the same scope and freezes it with the proposal. Approval refers to this immutable proposal. If the target is no longer active, submit another proposal. An individual decision can publish only `add`.
+- Publish using the displayed `authority`, `previous`, `seen_opinion` (zero if none) and `responding_to` (blocking opinion ID or null) from `oversight`. Provide a public `response` for a previous notice. The server checks the latest opinion under the write lock. A new blocking comment suspends the round. On HTTP 409 read the refreshed discussion before resubmitting. Do not retry silently. Private drafts survive this conflict only in the current browser view.
+- Send `scope_ids` as the ordered IDs from `oversight.current`. For a policy, the submitted operation, target and clause must match the reviewed proposal. A subsequent change in the active list requires fresh publication. Registers must still present the three fields in `oversight.proof`.
+- Submit boolean `limited` with every notice. Provide `boundary` if true or if the text contains a recognised numeric expression. Each approving supervisor then supplies `sample`, an independent explanation of how nearby cases compare. Each explanation needs at least ten letters or digits. The detector covers decimal digits, common Chinese numerals and selected English number words. It may flag nonbinding dates or miss indirect thresholds.
+- Both `checks` and `standards_checked` map every applicant ID to an object such as `{"reference":"INV-A","finding":"Buyer confirmed payment before maturity."}`. References must contain at least three letters or digits. Each finding needs five letters or ideographs after numeric and punctuation removal. Identical pairs and common numbered placeholders are refused. Store source files separately. The public board provides only the count and public review data.
+- The frozen `standards` list governs new batches. Where a recorded version points to a displaced clause or retirement, `policy_history` preserves the source wording without making it effective. Cross-batch verification requires the full export.
+
 - For approval on a refiled thread, supply `disposition` as `addressed` or `unrelated` plus a reason in `comment`. If reviewers disagree, object and republish. Review the whole linked thread. The application treats a case and decision kind conservatively and leaves semantic equivalence to people.
 - Send the fields in `oversight.proof` unchanged at the top level of a release or revision registration request. Preserve the values displayed when the operator loaded the form. Do not refresh them silently or retry a conflict automatically. Server time determines the deadline. The digest commits to the publication interval. The ledger records posting and opinion times, without claiming confirmed delivery.
 
@@ -36,7 +80,7 @@ Before upgrading, back up the database and close open tabs. Finish or withdraw a
 - Use `POST /api/batches/{id}/publish-rule` as analyst with the approved sequence in `authority`, `clause`, `rationale` and a private `checks` map keyed by every candidate ID. Republishing under the same authority requires the previous notice sequence in `previous` and a public `response`. A policy draft must match the independently reviewed clause exactly.
 - Read `GET /api/rules`. Submit `notice`, `opinion` and `comment` to `POST /api/rules`. Any active account may submit `object`. Only independent supervisors may submit `approve` or `reject`. Two active approvals of the current draft are required at registration. After rejection or objection, a new notice starts at zero.
 - Governed registrations contain `rule_id`, `rule_hash` and `mandate`. The latter identifies the second recorded consent. In protected mode both wallets confirm its digest, which commits through the log to the draft and the underlying approval. The EVM checks options and wallet confirmations. The workbench enforces supervision off chain.
-- A new batch records its `standards` at opening. Its allocation requires `standards_checked`, a mapping from every applicant ID to the operator's comparison or reference covering all inherited clauses. Active addenda carry across labels in the scope. Review incompatible clauses before proceeding. Existing cases retain their history. Scoring and the substance of the checks remain human responsibilities.
+- A new batch records its `standards` at opening. Its allocation requires `standards_checked`, a mapping from every applicant ID to both the evidence reference and the finding covering all inherited clauses. Active addenda carry across labels in the scope. Review incompatible clauses before proceeding. Existing cases retain their history. Scoring and the substance of the checks remain human responsibilities.
 - A full bundle supports account-status and cross-batch checks. A scoped packet omits the institutional roster and other case contents. It can show the recorded snapshot and approvals in that case. For independent verification use a separately trusted checkpoint. Earlier evidence retains its original protocol. Back up the database before upgrade and create two supervisor accounts for existing installations.
 
 ## Payment and closure requests in v0.2.3

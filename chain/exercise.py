@@ -5,6 +5,7 @@ import argparse
 import json
 from urllib.parse import urlsplit
 
+from credreview import __version__
 from credreview.audit import replay_batch, verify_case_packet
 from credreview.core import Store, sha, verify_bundle
 from credreview.evidence import save_json
@@ -93,7 +94,7 @@ def exercise(folder, config):
     db.assess("audit3", CASE, {"reviewer": REVIEWERS[0], "finding": "supported",
                              "reason": "Independent contract check.", "reference": "AUDIT-9"})
     policy = db.propose_revision("analyst", CASE, {
-        "kind": "policy", "policy": "SYN-CREDIT-RANK-v2", "base": state()["revision_head"],
+        "kind": "policy", "operation":"add", "policy": "SYN-CREDIT-RANK-v2", "base": state()["revision_head"],
         "clause": "Compare verified seasonal receipts for every shortlisted applicant.",
         "topic": topic, "reason": "Apply the evidence check consistently.", "reference": "POLICY-7"})
     reviewed = db.review_revision("audit3", CASE, {"approve": True, "proposal": policy["seq"],
@@ -110,7 +111,7 @@ def exercise(folder, config):
     assert projected["release"]["candidate"] == BASELINE and projected["effective"]["candidate"] == EXCEPTION
     assert verify_witnesses(ledger["events"], gate) == 3
     assert verify_witnesses(verify_case_packet(packet)["events"], gate) == 3
-    return {"environment": "Disposable local Ganache, synthetic data only", "version": "0.3.1",
+    return {"environment": "Disposable local Ganache, synthetic data only", "version": __version__,
             "pin": gate.pin, "transactions": txs, "application_blocks": checks, "checkpoint": verified,
             "original": projected["release"]["candidate"], "effective": projected["effective"]["candidate"],
             "scores": projected["tallies"]["equal"]["scores"], "case_history": projected["decision_log"],

@@ -1,2 +1,2 @@
 """Auditable exception review for a limited credit allocation."""
-__version__ = "0.3.1"
+__version__ = "0.3.13"

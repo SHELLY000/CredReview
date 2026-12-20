@@ -63,7 +63,7 @@ Back up the database before opening it with the current release. A confirmed leg
 
 ## Windows acceptance
 
-The workflow in `.github/workflows/ci.yml` is configured for Windows and Linux. Its Windows job installs the wheel through the packaged launcher, uses Chromium to import and exercise the sample CSV, exports evidence, then backs up and reads the restored database. This workflow is supplied for execution on a Windows runner. The local acceptance of this release took place in Linux.
+Use the local Windows acceptance script in tests/check_windows.ps1 to check the launcher on a Windows host. The packaged validation record covers Linux.
 
 For migration acceptance with the previous 0.1.0 release, run `tests/create_legacy_fixture.py DATABASE` with the 0.1.0 Python package on the import path. Start the current server against the resulting synthetic database. Run `python tests/check_migration_browser.py BASE_URL DATABASE CHROMIUM_PATH` with the current package installed and Playwright available. The acceptance exercise uses only disposable training data.
 

@@ -62,12 +62,22 @@ async function api(path, payload) {
     }
     if (response.status === 409 && data.error?.startsWith("Approver inactive"))
       throw Error("批准人已停用，无法登记。请刷新并重新送审。");
+    if (data.error?.startsWith("Opinion changed")) throw Object.assign(Error("公示意见已更新"),{opinionChanged:true});
+    if (data.error?.startsWith("One instruction")) throw Error("每条只写一项执行要求。请把计入条件和留档要求分开公示，主体别名可保留，附加动作请另填。旧条款请通过政策修订处理。");
+    if (data.error?.startsWith("Rule conflict #")) throw Error("与现行条款 "+data.error.split(".")[0].split(" ")[2]+" 处理方向冲突，请在已登记案件中提出政策修订。");
+    if (data.error?.startsWith("Compatibility") || data.error?.startsWith("compatibility finding")) throw Error("请逐条说明与保留条款如何并行执行。监督员须独立作答，每条至少 10 个字。");
+    if (data.error?.startsWith("Repeated finding")) throw Error("多户核查内容重复。等值金额仍视为同一事实。金额和百分率均保留正负号与比较关系。请写明各户事实，或分别注明凭证页码、条款等具体位置。");
+    if (data.error?.startsWith("Evidence reference") || data.error?.startsWith("private ")) throw Error("请逐户填写材料编号和具体结论。结论至少含五个文字，不能只填已核查或序号。");
+    if (data.error?.startsWith("Declare whether")) throw Error("请选择条款是否设置门槛。");
+    if (data.error?.startsWith("supervisor boundary") || data.error?.startsWith("Explain the independent")) throw Error("同意前请独立写出相邻条件的抽查结果，不得复制公示说明。");
+    if (data.error?.startsWith("Policy proposal predates") || data.error?.startsWith("Rule target changed")) throw Error("提案未锁定当前条款。请撤回后重新送审。");
+    if (data.error?.startsWith("Select the policy")) throw Error("请选择补充、替代或废止。");
     if (data.error?.startsWith("Public rule review") || data.error?.startsWith("Notice changed"))
       throw Error("规则尚未通过或公示状态已变，请刷新核对。原决定不变。");
-    if (data.error?.startsWith("Record distinct")) throw Error("请逐户填写不同的证据编号及核查结论，不能只填已核查或不适用。");
+    if (data.error?.startsWith("Record distinct")) throw Error("请填入真实核查结论及其材料编号，不能只填已核查或不适用。");
     if (data.error?.startsWith("Choose a rule") || data.error?.startsWith("Select a current")) throw Error("请选择条款关系。替代和废止须指定原条款，补充时请留空。");
     if (data.error?.startsWith("Review the earlier")) throw Error("请判断是否已处理原异议，并在公开意见里说明理由。");
-    if (data.error?.startsWith("threshold comparison") || data.error?.startsWith("Explain both")) throw Error("条款含数字。请用至少 10 个文字或数字说明阈值上下如何适用。");
+    if (data.error?.startsWith("threshold comparison") || data.error?.startsWith("Explain both")) throw Error("已设限或文字中可能含数值。请用至少 10 个字说明临界值上下如何处理。");
     if (data.error?.startsWith("Supervisors disagree")) throw Error("两人对原争议的判断不同。请提出异议，待澄清后再公示。");
     if (data.error?.startsWith("Public text")) throw Error("公示内容不能包含申请编号，请改写成通用条款。");
     if (data.error?.startsWith("Supervisor inactive")) throw Error("监督员已停用，请重新公示。");
@@ -108,7 +118,8 @@ function register(id, callback) {
     } catch (error) {
       showMessage(error.message, true);
     } finally {
-      if (button) button.disabled = false;
+      if (button) button.disabled = Boolean(node.querySelector(".english-builder") && !node.elements.namedItem("clause")?.dataset.digest);
+
     }
   });
 }
@@ -119,7 +130,7 @@ function messageMarkup() {
 
 function frame(contents, login = false) {
   const u = ui.user;
-  root.innerHTML = `<header><div class="bar"><div class="brand">CredReview v0.3.1 <em>授信审批复核</em></div>
+  root.innerHTML = `<header><div class="bar"><div class="brand">CredReview v0.3.13 <em>授信审批复核</em></div>
     ${u ? `<div class="user"><span>${esc(u.name)} · ${ROLE[u.role]}</span><button id="logout">退出登录</button></div>` : ""}
     </div></header><main class="${login ? "login" : ""}">${contents}</main>`;
   const logout = named("logout");
@@ -300,6 +311,129 @@ const revisionLabels = {revision_close_requested:"申请终止离岗人员的提
 const operations = {add:"补充",replace:"替代",retire:"废止"};
 const dispositions = {addressed:"原异议已处理",unrelated:"不属于同一争议"};
 const relation = n => operations[n.operation||"add"] + (n.replaces ? " #"+n.replaces : "");
+const compareForm = (ids,review=false) => ids.map(id =>
+  '<label>'+(review?'同意前请独立说明与 #':'说明与 #')+id+
+  ' 如何同时适用（公开，10–500 字）<textarea name="compare_'+id+'" maxlength="500"></textarea></label>').join("");
+const compareData = data => Object.fromEntries(Object.entries(data).filter(([k])=>k.startsWith("compare_")).map(([k,v])=>[k.slice(8),v]));
+const compareText = record => Object.entries(record.compatibility||{}).map(([id,v])=>'<p>与 #'+esc(id)+' 的关系 · '+esc(v)+'</p>').join("");
+function englishBuilder(){
+  const select=(label,key,items)=>'<label>'+label+'<select data-spec="'+key+'">'+items.map(x=>'<option value="'+esc(x)+'">'+esc(x||'No limit')+'</option>').join('')+'</select></label>';
+  return '<details class="english-builder"><summary>Build an English rule · 生成英文条款</summary>'+
+    select('Subject','subject',['receipts','receivables','loans','contracts','invoices','payments','documents'])+
+    select('Scope','scope',['all','domestic','foreign','matured','unmatured','fixed rate','floating rate','buyer-confirmed','unconfirmed','supplier-confirmed'])+
+    select('Action','action',['include','exclude','retain','verify','file'])+
+    select('CNY comparison','operator',['','<','<=','=','>=','>'])+
+    '<label>CNY amount<input data-spec="amount" inputmode="decimal" placeholder="e.g. 50000.00"></label>'+
+    '<button type="button" data-compose>Use this rule · 写入条款</button><p role="status"></p></details>';
+}
+// Each edit invalidates the previous preview. Delayed responses can only
+// update the editor that requested them and only for the same input revision.
+function bindRuleEditor(form,output){
+  const field=form?.elements.namedItem("clause");
+  if(!field)return;
+  const panel=form.querySelector(".english-builder");
+  const use=panel.querySelector("[data-compose]");
+  const status=panel.querySelector("[role=status]");
+  const keep=form.elements.namedItem("keep-old-clause");
+  const send=form.querySelector('button[type="submit"]');
+  let revision=0,timer,previous="";
+  function invalidate(){
+    clearTimeout(timer);
+    revision++;
+    delete field.dataset.digest;
+    delete field.dataset.fresh;
+    send.disabled=true;
+    if(keep)keep.checked=false;
+    if(output)output.textContent="";
+    return revision;
+  }
+  function accept(id,result){
+    if(!form.isConnected || revision!==id || result.clause!==field.value.trim() || !result.clause_digest)return;
+    field.dataset.digest=result.clause_digest;
+    field.dataset.fresh=result.clause;
+    if(output)output.innerHTML=clauseSummary(result);
+    status.textContent="已核对 · "+result.clause;
+    send.disabled=false;
+  }
+  const manual=async(id,text)=>{
+    if(id!==revision || !form.isConnected)return;
+    try{
+      accept(id,await api("/rules/preview",{clause:text}));
+    }catch(e){
+      if(id!==revision)return;
+      status.textContent=e.message;
+      if(output)output.textContent=e.message;
+    }
+  };
+  function refresh(){
+    const id=invalidate(),text=field.value.trim();
+    if(text)previous=text;
+    status.textContent=text?"正在核对当前条文…":"请生成或手工填写英文条款。";
+    if(output)output.textContent=status.textContent;
+    if(text)timer=setTimeout(()=>manual(id,text),220);
+  }
+  field.addEventListener("input",refresh);
+  for(const input of panel.querySelectorAll("[data-spec]")){
+    input.addEventListener("input",()=>{
+      invalidate();
+      status.textContent="选项已改变，请重新生成条文。";
+      if(output)output.textContent="选项与文本尚未同步。请重新生成，或确认沿用当前文本。";
+    });
+  }
+  use.addEventListener("click",async()=>{
+    const id=invalidate();
+    previous=field.value.trim()||previous;
+    const rule=Object.fromEntries([...panel.querySelectorAll("[data-spec]")].map(x=>[x.dataset.spec,x.value]));
+    use.disabled=true;
+    status.textContent="正在生成…";
+    try{
+      const result=await api("/rules/preview",{rule});
+      if(id!==revision || !form.isConnected)return;
+      field.value=result.clause;
+      accept(id,result);
+    }catch(err){
+      if(id!==revision)return;
+      field.value="";
+      status.textContent="生成失败 · "+err.message;
+      if(output)output.textContent="请修正后重新生成，或直接填写英文条文。";
+    }finally{use.disabled=false;}
+  });
+  keep?.addEventListener("change",()=>{
+    const confirm=keep.checked, id=invalidate();
+    if(!confirm){
+      if(output)output.textContent="已取消沿用，请重新生成或编辑条文。";
+      return;
+    }
+    if(!field.value.trim() && previous)field.value=previous;
+    const text=field.value.trim();
+    if(!text){output.textContent="没有可恢复的条文。";return;}
+    keep.checked=true;
+    output.textContent="正在重新核对，请确认恢复后的文本。";
+    manual(id,text);
+  });
+  refresh();
+}
+function checkedDigest(form,clause){
+  const field=form.elements.namedItem("clause");
+  if(!field?.dataset.digest || clause.trim()!==field.dataset.fresh)
+    throw Error("请等待当前条文核对成功后再提交。");
+  return field.dataset.digest;
+}
+function clauseSummary(r) {
+  if (!r) return "";
+  const label={must:"必须",deny:"禁止",may:"允许",exempt:"免除",unspecified:"请人工确认"};
+  return '<strong>条款解读 · 请核对原文</strong><br>适用对象 · '+esc(r.subject||"请结合原文判断")+
+    '<br>要求 · '+esc(label[r.direction]||"请核对")+'　动作 · '+esc(r.action||"请结合原文判断")+
+    (r.scope?'<br>Scope · '+esc(r.scope)+' '+esc(r.operator||"")+(r.amount?' CNY '+esc(r.amount):''):"")+
+    (r.split_required?'<br><strong>需拆分</strong> · '+esc(r.additional.join(" ／ ")||"请逐项核对并分开提交"):"")+
+    '<br><small>此处只显示语句结构。公示时另行检查与现行规则的冲突。</small>';
+}
+function attachPreview(b){
+  const form=named("publish-rule"), output=named("clause-preview");
+  if(!form || !output)return;
+  if(form.elements.namedItem("clause"))bindRuleEditor(form,output);
+  else output.textContent="已复核的政策原文 · "+(b.pending_revision?.clause||"");
+}
 async function ruleBoard() {
   const board=await api("/rules");
   const labels={waiting:"公示期内，仍可提异议",open:"公示中", approved:"审议通过，待登记", blocked:"有异议或已驳回", closed:"已撤回或被替代",adopted:"已纳入规则",paused:"暂停办理"};
@@ -308,31 +442,55 @@ async function ruleBoard() {
   return intro + (board.length ? board.map(n=>{
     const choices={"":"请选择",object:"提出异议"};
     if(ui.user.role==="supervisor" && !n.signed && n.status==="open")Object.assign(choices,{approve:"同意纳入规则",reject:"驳回"});
+    if(ui.user.role==="supervisor")choices.limit="提出门槛异议并要求补充比较";
     const editable=["open","approved","waiting"].includes(n.status);
-    return card("公示 #"+n.id+" · "+labels[n.status],
+    const statusText = n.status==="adopted" ? (n.in_force?"已纳入规则 · 现行":"历史登记 · 当前不生效") : labels[n.status];
+    return card("公示 #"+n.id+" · "+statusText,
       `<p class="subtle">${esc(n.domain)} · ${esc(DATA[n.data_class])} · 全部 ${n.checked} 项申请已有核查记录 · 同意 ${n.count} / 2</p>
        <p>${relation(n)} · 公示于 ${esc(new Date(n.posted).toLocaleString())} · 最早登记 ${esc(new Date(n.deadline).toLocaleString())}</p>
-       <p><strong>${esc(n.clause)}</strong></p><p>理由 · ${esc(n.rationale)}</p>`+
+       <p><strong>${esc(n.clause)}</strong></p>${n.reading?'<p class="subtle">'+clauseSummary(n.reading)+'</p>':""}<p>理由 · ${esc(n.rationale)}</p>`+
+      (typeof n.limited==="boolean"?"<p>门槛申报 · "+(n.limited?"设限":"未设限")+"</p>":"")+
+      compareText(n)+(n.limit_required?'<p>本轮必须比较门槛两侧的情况。</p>':"")+
+      (n.manual_amount?'<p class="notice">此金额条件需人工核对。请在抽查结果中说明适用范围与边界。</p>':"")+
       (n.boundary?'<p>临界值比较 · '+esc(n.boundary)+'</p>':"")+
-      (n.previous?`<p>回应公示 #${n.previous} · ${esc(n.response)}</p>`:"")+
+      (n.previous?`<p>回应公示 #${n.previous}${n.responding_to?" 的意见 #"+n.responding_to:""} · ${esc(n.response)}</p>`:"")+
       (n.scope_ids.length?'<details><summary>审查与现行规则的关系</summary>'+n.scope_ids.map(id=>'<p>#'+id+' · '+esc(board.find(x=>x.id===id)?.clause)+'</p>').join("")+'</details>':"")+
       (n.status==="open" ? '<p class="subtle">请核实阈值是否只适合某一户，比较相邻金额和分数，并检查新旧条款是否冲突。意见中写明判断依据。</p>':"")+
-      n.opinions.map(o=>`<p>${opinions[o.opinion]}${o.disposition?" · "+dispositions[o.disposition]:""} · ${esc(o.comment)}</p>`).join("")+
+      n.opinions.map(o=>`<p>意见 #${o.seq} · ${opinions[o.opinion]}${o.disposition?" · "+dispositions[o.disposition]:""} · ${esc(o.comment)}${o.sample?" · 抽查结果 "+esc(o.sample):""}${o.request_limit?" · 要求补充门槛比较":""}</p>`+compareText(o)).join("")+
       '<details><summary>公示摘要</summary><code class="hash">'+esc(n.digest)+'</code></details>'+
-      (editable?form("opinion-"+n.id,select("审议或异议","opinion",choices)+(n.refiling && choices.approve ? select("同意重提时须判断原异议，并说明理由","disposition",{"":"请选择",addressed:dispositions.addressed,...(n.same_text?{}:{unrelated:dispositions.unrelated})}):"")+note("公开意见（5–500 字）","comment")+submit("提交意见")):""));
+      (editable?form("opinion-"+n.id,select("审议或异议","opinion",choices)+(choices.approve?compareForm(Object.keys(n.compatibility||{}),true):"")+(n.refiling && choices.approve ? select("同意重提时须判断原异议，并说明理由","disposition",{"":"请选择",addressed:dispositions.addressed,...(n.same_text?{}:{unrelated:dispositions.unrelated})}):"")+(n.boundary && n.limited!==null && choices.approve?'<label>同意前请说明相邻金额或分值的抽查结果（公开，10–500 字）<textarea name="sample" maxlength="500"></textarea></label>':"")+note("公开意见（5–500 字）","comment")+submit("提交意见")):""));
   }).join(""):'<p>当前没有公示。</p>');
 }
 
 function bindBoard(){
   root.querySelectorAll('form[id^="opinion-"]').forEach(f=>register(f.id,async data=>{
     if(!data.opinion)throw Error("请明确选择意见。");
-    await api("/rules",{...data,notice:Number(f.id.split("-")[1])});
+    if(data.opinion==="limit"){data.opinion="object";data.request_limit=true;}
+    await api("/rules",{...data,compatibility:data.opinion==="approve"?compareData(data):{},notice:Number(f.id.split("-")[1])});
     showMessage("已记录公开意见。");
     await render();
   }));
 }
 
-const comparisons = b => b.candidates.map((c,i)=>field("申请 "+esc(c.id)+" · 核查结论及材料编号（不公示）","item"+i,'required minlength="3" maxlength="400"')).join("");
+const comparisons = b => b.candidates.map((c,i)=>
+  '<fieldset data-applicant="'+esc(c.id)+'"><legend>申请 '+esc(c.id)+' · 仅限案件内查阅</legend>'+
+  field("材料编号","evidence"+i,'required minlength="3" maxlength="160"')+
+  field("凭证位置（保留条号层级，如第 1.1 条，结论重复时必填）","locator"+i,'maxlength="160"')+
+  field("核查结论（请写明该户事实。仅改编号、标点或加“金额”二字不能区分各户）","item"+i,'required minlength="5" maxlength="400"')+'</fieldset>').join("");
+function policyChoices(b) {
+  const rules=b.current_rules||[];
+  if (!rules.length) return '<p>当前无补充条款，本次只能新增。</p><input type="hidden" name="operation" value="add">';
+  return '<h3>本次变更的范围</h3>'+rules.map(r=>'<p>#'+r.id+' · '+esc(r.clause)+'</p>').join("")+
+    select("提案操作（复审通过后锁定）","operation",{"":"请选择",add:"补充条款",replace:"替代指定条款",retire:"废止指定条款"})+
+    select("目标条款（补充时留空）","replaces",{"":"无",...Object.fromEntries(rules.map(r=>[r.id,"#"+r.id]))})+
+    '<p class="subtle">废止时填写废止说明。该说明只保留在历史中。更换操作或目标须重新送审。</p>';
+}
+function comparisonText(p) {
+  if (!p.operation) return '<p class="notice">旧提案未指定操作。请先撤回并重新送审。</p>';
+  return '<p><strong>政策变更 · '+relation(p)+'</strong></p>'+
+      (p.old_clause?'<p>原文 · '+esc(p.old_clause)+'</p>':"")+
+      '<p>'+(p.operation==="retire"?"废止说明（仅存档）":"拟生效条文")+' · '+esc(p.clause)+'</p>';
+}
 function publicReview(b,analyst){
   const r=b.oversight;
   if (!r || b.pending_revision?.closure) return "";
@@ -340,26 +498,45 @@ function publicReview(b,analyst){
   const current = r.notice ? b.notices.find(n=>n.seq===r.notice) : null;
   const policy = r.kind==="policy";
   const prior = b.notices?.find(n=>n.seq===r.previous);
-  const ruleChoice = r.current.length ? '<h3>与现行规则的关系</h3>'+r.current.map(x=>'<p>#'+x.id+' · '+esc(x.clause)+'</p>').join("")+
-    select("本次操作","operation",{"":"请选择",add:"补充，不与现行规则冲突",replace:"替代指定条款",...(policy?{retire:"废止指定条款"}:{})})+
-    select("指定条款（补充时留空）","replaces",{"":"无",...Object.fromEntries(r.current.map(x=>[x.id,"#"+x.id]))}) : "";
+  const ruleChoice = (r.current.length?'<h3>当前生效的条款</h3>'+r.current.map(x=>'<p>#'+x.id+' · '+esc(x.clause)+'</p>').join(""):"")+
+    (policy?comparisonText(b.pending_revision):'<p>个案只可补充条款。计入条件和留档要求请分开提交。替代或废止须另提政策修订。</p>');
+  const kept = policy && b.pending_revision.operation==="retire"?[]:r.current.filter(x=>!policy||x.id!==b.pending_revision.replaces).map(x=>x.id);
+  const issue = r.responding_to;
+  const response = prior?'<div id="review-thread"><p>上一轮公示 #'+prior.seq+' · '+esc(prior.clause)+'</p>'+
+    prior.opinions.map(o=>'<p class="'+(o.seq===issue?'notice':'subtle')+'">意见 #'+o.seq+' · '+esc(o.comment)+'</p>').join("")+
+    (issue?'<label><input type="checkbox" name="ack" required>我已核阅意见 #'+issue+'</label>':"")+
+    note(issue?"回应意见 #"+issue+"（公开）":"回应原公示并说明修改（仅改标点仍需处理原异议）","response")+'</div>':"";
   return card((policy?"规则修订":"例外决定")+" · "+(r.ready?"待登记":"待生效"),
     '<p class="notice">'+desc+'</p>'+(current?`<p>公示 #${r.notice} · 同意 ${r.count} / 2 · ${esc(current.clause)}</p>`:"")+
     (current?'<p>'+relation(current)+' · 最早登记 '+esc(new Date(r.deadline).toLocaleString())+'</p>':"")+
     (r.stale?'<p class="notice">现行规则已变，请对照后重新公示，原同意票不能沿用。</p>':"")+
     (analyst && !r.ready ? '<details'+(!current||r.blocked?' open':'')+'><summary>公示通用条款并核对同批申请</summary>'+
     '<p>把新依据写成适用于所有同类申请的规则。所有登录成员可查阅条款和理由，请先脱敏。重新公示将清空本轮同意票，历史仍可查。</p>'+
-    '<p>本轮公示至少 '+r.minutes+' 分钟。请逐户填写具体结论和不同的材料依据。涉及金额或分数门槛时，请说明临界值上下是否同样适用。</p>'+
-    form("publish-rule",ruleChoice+(policy?'<p>'+esc(b.pending_revision.clause)+'</p>':note("通用条款（公开）","clause"))+
-    '<label>临界值上下的对照说明（公开，含数字的条款必填，10–500 字）<textarea name="boundary" maxlength="500"></textarea></label>'+
-    note("制定理由（公开）","rationale")+(prior?'<p>上一轮公示 #'+prior.seq+' · '+esc(prior.clause)+'</p>'+prior.opinions.map(o=>'<p>'+esc(o.comment)+'</p>').join("")+note("回应原意见，说明修改或无关理由（公开）","response"):"")+
+    '<p>本轮公示至少 '+r.minutes+' 分钟。逐户写明核查事实。共用凭证可填写同一材料编号，结论相似时须注明各户对应的具体位置。涉及金额或分数门槛时，请说明临界值上下是否同样适用。</p>'+
+    form("publish-rule",ruleChoice+
+    (kept.length?'<p>逐条说明下列条款如何兼容。若同一条件下处理方向相反，请改走政策修订。</p>'+compareForm(kept):"")+
+    '<p class="subtle">写清金额、单位和边界。例如，低于 5 万元包含 1.5 万元，不能同时要求排除 1.5 万元。多重条件或文字金额请人工核对，在对照说明中写明依据。</p>'+
+    (r.require_limit?'<p class="notice">监督意见要求补充临界值比较，本轮不能省略。</p>':"")+(policy?"":englishBuilder()+note("English rule · 通用条款（每次一项）","clause"))+
+    '<p id="clause-preview" class="subtle" role="status" aria-live="polite"></p>'+
+    (policy?"":'<label><input type="checkbox" name="keep-old-clause">恢复或沿用当前文本并重新核对。提交前请确认文本框中的英文条款。</label>')+
+    select("条款是否设有分数、金额、期限等门槛？","limited",{"":"请选择","yes":"设有门槛","no":"未设门槛"})+
+    '<label>临界值上下的对照说明（设限或出现数值时填写，公开，10–500 字）<textarea name="boundary" maxlength="500"></textarea></label>'+
+    note("制定理由（公开）","rationale")+response+
     comparisons(b)+submit("发布到规则公示栏"))+'</details>':""));
 }
 
 function governanceView(b, choices, analyst, auditor) {
   let html = "";
-  if (b.policy_revision) html += card("本批次适用的新条款", '<p>' + esc(b.policy_revision.clause) +
-    '</p><small>此前版本 ' + esc(b.policy_revision.previous) + ' · 修订记录 #' + b.policy_revision.registration + '</small>');
+  const priorPolicy = b.policy_history || b.policy_revision;
+  if (priorPolicy) {
+    const tracked = b.policy_history || b.public_review>=2;
+    if (tracked) {
+      const active = b.standards.some(r=>r.registered===priorPolicy.registration);
+      html += '<details class="card"><summary>政策沿革 · 登记 #'+priorPolicy.registration+
+        (active?"（生效内容见本批条款）":"（历史记录，不在本批生效）")+'</summary>'+
+        '<p>此前版本 '+esc(priorPolicy.previous)+' · 存档原文 '+esc(priorPolicy.clause)+'</p></details>';
+    } else html += card("原政策版本条文", '<p>'+esc(priorPolicy.clause)+'</p>');
+  }
   if (b.gate_plan) {
     const g = b.gate_plan;
     const raw = (title, value) => '<label>' + title + '<textarea readonly rows="2">' + esc(value) + '</textarea></label>';
@@ -414,11 +591,11 @@ function governanceView(b, choices, analyst, auditor) {
     html += card("登记后纠错", '<p>旧决定和理由始终保留。更正仅更新本工作台的记录，评委评价另行复核。</p>' +
       (pool.reviewers.length ? '<details><summary>更正本案决定</summary>' + form("changeDecision",select("拟更正为","candidate",next) + common) + '</details>' : "") +
       (b.retired_by ? "" : '<details><summary>提出以后适用的新规则</summary>' + form("changePolicy",
-        field("新规则版本编号","policy",'required maxlength="400"') + note("新条款全文（5–500 字，不含申请编号）","clause") + common) + '</details>'));
+        policyChoices(b)+field("新规则版本编号","policy",'required maxlength="400"') + englishBuilder()+note("English rule · 新条文或废止说明","clause")+'<p id="proposal-preview" role="status" class="subtle"></p>' + common) + '</details>'));
   } else {
     const independent = auditor && (pending.kind === "decision" ? pool.reviewers.includes(ui.user.name)
       : ![pending.actor,b.effective.auditor,b.authorisation.actor].includes(ui.user.name));
-    const target = pending.kind === "policy" ? pending.policy + " · " + pending.clause : (pending.candidate ?? "暂缓分配");
+    const target = pending.kind === "policy" ? pending.policy : (pending.candidate ?? "暂缓分配");
     const request = pending.closure;
     let control = pending.approval && b.approver_active === false
       ? '<p class="notice">批准人已停用，无法登记。请撤回原提案后重新送审。</p>'
@@ -449,7 +626,7 @@ function governanceView(b, choices, analyst, auditor) {
         form("request-revision-close",note("终止原因") + source("交接材料编号") + submit("申请独立确认")) +
         '</details>';
     }
-    control = statusLine + control;
+    control = (pending.kind==="policy"?comparisonText(pending):"") + statusLine + control;
     if (pending.actor === ui.user.name) html += card("撤回提案", '<details><summary>撤回且保留记录</summary>' +
       form("withdraw-revision",note("撤回理由") + source() + submit("撤回本次修订")) + '</details>');
     html += card("修订待处理 · #" + pending.seq, '<p><strong>' + esc(target) + '</strong></p><p>' +
@@ -719,8 +896,10 @@ function bindBatches() {
     flag();
   }
   for (const [id, kind] of [["changeDecision","decision"],["changePolicy","policy"]]) {
+    if(kind==="policy")bindRuleEditor(named(id), named("proposal-preview"));
     register(id, async data => {
-      await api(path + "/propose-revision", {...data, kind, candidate:data.candidate || null, base:b.revision_head});
+      if(kind==="policy")data.clause_digest=checkedDigest(named(id),data.clause);
+      await api(path + "/propose-revision", {...data, kind, replaces:Number(data.replaces)||null, candidate:data.candidate || null, base:b.revision_head});
       showMessage("已提交独立复审，当前决定仍有效。");
       await render();
     });
@@ -740,12 +919,43 @@ function bindBatches() {
     observation.querySelector("button").textContent = row ? "提交更正并保留原记录" : "追加观察";
   };
   let lastPayload, requestId;
-  const collectChecks=data=>Object.fromEntries(b.candidates.map((c,i)=>[c.id,data["item"+i]]));
+  const collectChecks=data=>Object.fromEntries(b.candidates.map((c,i)=>[c.id,{reference:data["evidence"+i],finding:data["item"+i],locator:data["locator"+i]}]));
+  attachPreview(b);
   register("publish-rule",async data=>{
-    await api(path+"/publish-rule",{authority:b.oversight.authority,previous:b.oversight.previous,
-      scope_ids:b.oversight.current.map(x=>x.id),operation:data.operation??"add",replaces:Number(data.replaces)||null,
-      clause:b.oversight.kind==="policy"?b.pending_revision.clause:data.clause,
-      boundary:data.boundary,rationale:data.rationale,response:data.response,checks:collectChecks(data)});
+    const r=b.oversight, policy=r.kind==="policy"?b.pending_revision:null;
+    if(!data.limited)throw Error("请选择条款是否设置门槛。");
+    const digest=policy?undefined:checkedDigest(named("publish-rule"),data.clause);
+    try {
+      await api(path+"/publish-rule",{authority:r.authority,previous:r.previous,
+        seen_opinion:r.seen_opinion,responding_to:r.responding_to,
+        scope_ids:r.current.map(x=>x.id),operation:policy?.operation??"add",replaces:policy?.replaces??null,
+        clause:policy?policy.clause:data.clause,clause_digest:digest,
+        limited:data.limited==="yes",
+        compatibility:compareData(data),boundary:data.boundary,rationale:data.rationale,response:data.response,checks:collectChecks(data)});
+    } catch (err) {
+      if (!err.opinionChanged || ui.batch!==b) throw err;
+      await render();
+      const draft=named("publish-rule");
+      if(!draft || ui.batch?.id!==b.id || ui.batch.oversight?.authority!==r.authority)
+        throw Error("公示状态已改变，请重新核对。");
+      draft.closest("details").open=true;
+      for(const [key,value] of Object.entries(data)){
+        const field=draft.elements.namedItem(key);
+        if(field && !["ack","response"].includes(key)) {
+          field.value=value;
+          if(key==="clause")field.dispatchEvent(new Event("input"));
+        }
+      }
+      if(data.response){
+        const old=document.createElement("p");
+        old.className="subtle";
+        old.id="saved-reply";
+        old.textContent="原回应草稿（仅供对照） · "+data.response;
+        draft.querySelector("[name=response]")?.parentElement.before(old);
+      }
+      named("review-thread")?.scrollIntoView({block:"center"});
+      throw Error("意见已更新，未发布。草稿已保留，请核阅新增意见并重新回应。");
+    }
     showMessage("已公示，等待独立监督员审议。");
     await render();
   });

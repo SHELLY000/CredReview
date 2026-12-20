@@ -14,6 +14,7 @@ import re
 import secrets
 import sqlite3
 import time
+import unicodedata
 import uuid
 
 ROLES = {"supervisor", "admin", "analyst", "reviewer", "auditor"}
@@ -61,7 +62,11 @@ def identifier(value, label="ID"):
 def description(value, label="reason", minimum=1, maximum=2000):
     require(isinstance(value, str) and minimum <= len(value.strip()) <= maximum,
             f"{label} must contain {minimum}–{maximum} characters")
-    return value.strip()
+    cleaned = value.strip()
+    # A run of zero-width or format characters is not a substantive reason.
+    require(any(not unicodedata.category(ch).startswith("C") for ch in cleaned),
+            f"{label} must contain visible characters")
+    return cleaned
 
 
 def integer(value, label, minimum, maximum):
@@ -609,13 +614,15 @@ class Store:
             _, retired, active = self.policy_index(db)
             key = (domain, data_class, policy)
             require(key not in retired, "Retired policy. Use " + retired.get(key, ""), 409)
-            from .oversight import rules
+            from .oversight import rules, check_snapshot
+            from .governance import policy_snapshot
             standards = rules(self.events(db,kinds=("batch_opened","rule_published","released","revision_registered")),
                               domain,data_class) if db.execute("SELECT 1 FROM events WHERE kind='rule_published' LIMIT 1").fetchone() else []
+            check_snapshot(standards)
             event = self.append(db, actor, "batch_opened", batch_id, {
-                "public_review":2, "standards":standards,
+                "public_review":11, "standards":standards,
                 **({"gate": self.gate.pin} if self.gate else {}),
-                **({"policy_revision": active[key]} if key in active else {}),
+                **policy_snapshot(active.get(key), standards, 4),
                 "title": label, "policy": policy, "domain": domain, "reviewers": reviewers,
                 "mode": mode, "currency": currency, "candidates": rows, "baseline": baseline,
                 "budget_minor": budget, "data_class": data_class, "weights": weights,
@@ -634,6 +641,8 @@ class Store:
                 if state["phase"] == "authorised":
                     state["approver_active"] = account_active(db, state["authorisation"]["actor"])
                 if state["phase"] == "released":
+                    from .oversight import scope
+                    state["current_rules"] = scope(db, state)
                     from .governance import signals, staffing
                     pending = state.get("pending_revision")
                     if pending:
