@@ -3,7 +3,7 @@ from credreview.core import Store,RuleError
 from credreview.research import DEMO_PASSWORD,configure,training_batch,PANEL
 store=Store(sys.argv[1])
 configure(store,DEMO_PASSWORD)
-data={**training_batch("OLD-APPROVED","待登记旧机构案件"),"data_class":"internal-pseudonymous"}
+data={**training_batch("OLD-APPROVED","Legacy institutional case awaiting registration"),"data_class":"internal-pseudonymous"}
 store.open_batch("analyst",data)
 for user in PANEL[:3]:
  store.ballot(user,"OLD-APPROVED",{"candidate":"LC-018","reason":"Audit fixture supports the original credit ranking"})

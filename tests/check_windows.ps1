@@ -10,7 +10,7 @@ try {
   if ($LASTEXITCODE -ne 0) { throw "Could not read the expected software version." }
   Copy-Item "dist/credreview_workbench-${version}-py3-none-any.whl" (Join-Path $base "dist")
   $db = Join-Path $base "training.sqlite3"
-  python -m credreview --db $db demo
+  python -m credreview --db $db demo --seed
   if ($LASTEXITCODE -ne 0) { throw "Could not initialise the Windows smoke workspace." }
   $server = Start-Process cmd.exe -ArgumentList '/d','/c','Start_Training_Windows.cmd' -WorkingDirectory $base -PassThru
   $healthy = $false

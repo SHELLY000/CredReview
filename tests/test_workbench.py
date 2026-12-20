@@ -652,7 +652,7 @@ class WorkbenchTests(unittest.TestCase):
                     "payload": {"action": "withhold", "candidate": None}}
         validate_transitions([opened, *ballots, tallied, withhold])
 
-    # --- COR2-006 / 漏-001 / 漏网2 -------------------------------------------
+    # --- COR2-006 / -001 / 2 -------------------------------------------
 
     def test_set_active_checks_role_before_self_reference(self):
         # COR2-006: a non-administrator must receive 403, not the 400-level
@@ -664,7 +664,7 @@ class WorkbenchTests(unittest.TestCase):
             self.store.set_active("admin", "admin", False)
 
     def test_reauthorised_case_clears_challenge_projection(self):
-        # 漏-001: the retires challenge must leave the projection while the
+        # -001: the retires challenge must leave the projection while the
         # challenge event stays in the exported evidence.
         self.tally()
         first = self.authorise()
@@ -678,7 +678,7 @@ class WorkbenchTests(unittest.TestCase):
         self.assertTrue(any(event["type"] == "challenge" for event in events))
 
     def test_cli_replay_requires_checkpoint_or_allow_prefix(self):
-        # 漏网2: replay/verify-case mirror the verify guard: without an external
+        # 2: replay/verify-case mirror the verify guard: without an external
         # checkpoint they exit non-zero unless --allow-prefix is given.
         from credreview.__main__ import cli
         self.tally()
@@ -707,7 +707,7 @@ class WorkbenchTests(unittest.TestCase):
             capture_output=True, env=env, cwd=Path(__file__).resolve().parents[1])
         self.assertEqual(completed.returncode, 0,
                          completed.stderr.decode("utf-8", "replace"))
-        self.assertIn("演示口令仅限训练".encode("utf-8"), completed.stdout)
+        self.assertIn("training only", completed.stdout.decode("utf-8"))
 
     def test_cookie_secure_is_deployment_level_not_host_header(self):
         # SEC2-002: a reverse proxy that forwards an arbitrary Host must not be

@@ -68,7 +68,7 @@ GOLDEN_PAIRED_STABLE_FOUR = {
     },
 }
 
-# TRS-002 / 派单 12: golden paired projection for the non-common-mode review
+# TRS-002 /  12: golden paired projection for the non-common-mode review
 # error scenario. Unlike imperfect_four's common-mode pairs (only
 # unresolved->* transitions), the independent per-arm errors produce genuine
 # decided-to-decided disagreements: 589 of them across seeds 0-11.
@@ -109,7 +109,7 @@ class SimulationGoldenTests(unittest.TestCase):
 
     def test_paired_analysis_golden_for_stable_four(self):
         # New rate keys may be present alongside the frozen ones; only the
-        # golden keys are compared (新增键被忽略，旧值不变).
+        # golden keys are compared (，).
         golden = GOLDEN_PAIRED_STABLE_FOUR
         for key, value in golden.items():
             self.assertEqual(self.paired["stable_four"][key], value)
@@ -118,7 +118,7 @@ class SimulationGoldenTests(unittest.TestCase):
         # TRS-002: M02 flips both reviewed arms together, so the paired
         # statistics stay structurally identical to stable_four while the
         # marginal arm totals do change. This is not robustness to review error.
-        # New rate-delta keys are excluded from the equality (新增键被忽略):
+        # New rate-delta keys are excluded from the equality ():
         # common-mode errors preserve count deltas but not ratio deltas.
         stable = self.paired["stable_four"]
         imperfect = self.paired["imperfect_four"]
@@ -133,7 +133,7 @@ class SimulationGoldenTests(unittest.TestCase):
 
 
 class IndependentReviewErrorGoldenTests(unittest.TestCase):
-    """派单 12: independence goldens for the non-common-mode review error arm.
+    """ 12: independence goldens for the non-common-mode review error arm.
 
     TRS-002 draws per-arm review errors from separate substreams, so the paired
     projection must contain real decided-to-decided divergences (A:A->B and
@@ -168,7 +168,7 @@ class IndependentReviewErrorGoldenTests(unittest.TestCase):
 
 
 class PairedAnalysisContractTests(unittest.TestCase):
-    """Handcrafted two-batch fixture (批数 2) pinning the paired projection math."""
+    """Handcrafted two-batch fixture ( 2) pinning the paired projection math."""
 
     @staticmethod
     def two_batch_fixture():

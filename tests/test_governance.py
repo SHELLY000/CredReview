@@ -3,7 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 import tempfile
 import unittest
-from oversight_fixture import proof, clear, supervisors, draft
+from oversight_fixture import assessment, proof, clear, supervisors, draft
 from unittest.mock import Mock
 
 from credreview.audit import replay_batch, verify_case_packet
@@ -14,7 +14,7 @@ from credreview.research import configure, DEMO_PASSWORD, training_batch
 
 EVIDENCE = {"reason": "Confirmed seasonal receipts.", "reference": "CONTRACT-7"}
 CHANGE = {**EVIDENCE, "kind": "decision", "topic": "Unanticipated receipts", "candidate": "LC-012"}
-POLICY = {**EVIDENCE, "kind": "policy", "topic": CHANGE["topic"], "policy": "RANK-v2",
+POLICY = {**EVIDENCE, "operation": "add", "kind": "policy", "topic": CHANGE["topic"], "policy": "RANK-v2",
           "clause": "Review seasonal receipts for each comparable application."}
 
 
@@ -49,7 +49,7 @@ class Revisions(unittest.TestCase):
         self.db.tally_batch("analyst", name)
         auth = self.db.authorise("audit1", name, {**EVIDENCE, "action": "correct", "candidate": "LC-018"})
         return self.db.release("analyst", name, {"authorisation": auth["seq"], "reference": "R0",
-            "standards_checked": {c["id"]: "Checked ref " + c["id"] for c in self.db.batch("analyst", name)["candidates"]}})
+            "standards_checked": {c["id"]: dict(reference="REF-"+c["id"], finding="Verified invoice against the dated receipt",locator="Schedule "+c["id"]) for c in self.db.batch("analyst", name)["candidates"]}})
 
     def propose(self, data=CHANGE, name="A", actor="analyst"):
         base = self.db.batch(actor, name)["revision_head"]
@@ -71,8 +71,12 @@ class Revisions(unittest.TestCase):
         return data, dict(authorisation=a["seq"], reference="REG-2")
 
     def opinion(self, actor, notice, value="approve"):
-        return self.db.rule_opinion(actor, dict(notice=notice, opinion=value,
+        return self.db.rule_opinion(actor, dict(compatibility=assessment(self.db,notice) if value=="approve" else {}, notice=notice, opinion=value,
             comment="Apply the same standard to all applications."))
+
+    def opinion_token(self):
+        state = self.db.batch("analyst","A")["oversight"]
+        return {k:state[k] for k in ("seen_opinion","responding_to")}
 
     def approve_both(self, notice):
         for user in ("oversight1", "oversight2"):
@@ -83,9 +87,9 @@ class Revisions(unittest.TestCase):
         self.approve_both(n)
         stale = proof(self.db)
         self.opinion("reviewer1", n, "object")
-        revised = self.db.publish_rule("analyst", "A", dict(data, previous=n,
+        revised = self.db.publish_rule("analyst", "A", dict(data, previous=n, **self.opinion_token(),
             response="Added separate confirmation before the deadline.",
-            clause="Count receivables only with buyer confirmation."))["seq"]
+            clause="Buyer-confirmed receivables must count."))["seq"]
         self.approve_both(revised)
         fresh = proof(self.db)
         before = self.db.checkpoint("audit1")
@@ -155,7 +159,11 @@ class Revisions(unittest.TestCase):
         self.refile(lambda x:x.replace(" ", "   "), "addressed")
 
     def test_notice_refile_amended(self):
-        self.refile(lambda x:x+" Confirm all dates.", "addressed")
+        with self.assertRaisesRegex(RuleError, "One instruction"):
+            self.refile(lambda x:x+" Confirm all dates.", "addressed")
+
+    def test_notice_refile_dates(self):
+        self.refile(lambda x:x.rstrip(".")+" using confirmed dates.", "addressed")
 
     def test_notice_refile_unrelated(self):
         self.refile(lambda x:"Check guarantee coverage on every application.", "unrelated")
@@ -165,7 +173,7 @@ class Revisions(unittest.TestCase):
         for bad in ["s"*501, "s"*2000, "s"*2001, "Count LC-012 only."]:
             with self.assertRaises(RuleError):
                 self.propose(dict(POLICY,clause=bad))
-        a = self.review(self.propose(dict(POLICY,clause="s"*500)))
+        a = self.review(self.propose(dict(POLICY,clause="Verify "+"s"*493)))
         self.register(a)
         verify_bundle(self.db.export("audit1"))
 
@@ -174,7 +182,7 @@ class Revisions(unittest.TestCase):
         for text in ["Checked","N/A","Same evidence repeated"]:
             with self.assertRaises(RuleError):
                 self.db.publish_rule("analyst","A",dict(data,checks=dict.fromkeys(data["checks"],text)))
-        data["clause"]="Only applicants with score 12 seeking 90000 qualify."
+        data["clause"]="Loans exactly CNY 90000 must count."
         with self.assertRaises(RuleError):
             self.db.publish_rule("analyst","A",data)
         self.db.publish_rule("analyst","A",dict(data,boundary="Amounts on either side would be excluded."))
@@ -203,25 +211,32 @@ class Revisions(unittest.TestCase):
         old = self.db.register_revision("analyst","A",dict(first[1],**proof(self.db)))["payload"]["rule_id"]
         self.open("B")
         self.initial("B")
-        a = self.review(self.propose(name="B"))
-        data = draft(self.db.batch("analyst","B"))
+        clause = "Verify every buyer confirmation against the source invoice."
         for other in (None, 999):
             with self.assertRaises(RuleError):
-                self.db.publish_rule("analyst","B",dict(data,operation="replace",replaces=other))
-        n = self.db.publish_rule("analyst","B",dict(data,operation="replace",replaces=old,
-            clause="Verify every buyer confirmation against the source invoice."))["seq"]
+                self.propose(dict(POLICY,operation="replace",replaces=other), "B")
+        a = self.review(self.propose(dict(POLICY,operation="replace",replaces=old,clause=clause),"B"))
+        data = draft(self.db.batch("analyst","B"))
+        n = self.db.publish_rule("analyst","B",data)["seq"]
         self.approve_both(n)
         self.db.register_revision("analyst","B",dict(authorisation=a["seq"],reference="B1",**proof(self.db,"B")))
-        self.open("C")
+        self.open("C",policy="RANK-v2")
         self.assertEqual([x["id"] for x in self.db.batch("analyst","C")["standards"]],[n])
-        a = self.review(self.propose(dict(POLICY,clause="Retire the seasonal evidence addendum."),"B"),"audit3")
-        data = draft(self.db.batch("analyst","B"))
-        k = self.db.publish_rule("analyst","B",dict(data,operation="retire",replaces=n))["seq"]
+        self.open("RET",policy="RANK-v2")
+        self.initial("RET")
+        a = self.review(self.propose(dict(POLICY,operation="retire",replaces=n,policy="RANK-v3",
+            clause="Retire the seasonal evidence addendum."),"RET"),"audit3")
+        data = draft(self.db.batch("analyst","RET"))
+        k = self.db.publish_rule("analyst","RET",data)["seq"]
         self.approve_both(k)
-        self.db.register_revision("analyst","B",dict(authorisation=a["seq"],reference="B2",**proof(self.db,"B")))
-        self.open("D",policy="RANK-v2")
-        self.assertEqual(self.db.batch("analyst","D")["standards"],[])
+        self.db.register_revision("analyst","RET",dict(authorisation=a["seq"],reference="B2",**proof(self.db,"RET")))
+        self.open("D",policy="RANK-v3")
+        after = self.db.batch("analyst","D")
+        self.assertEqual(after["standards"],[])
+        self.assertNotIn("policy_revision",after)
+        self.assertEqual(after["policy_history"]["rule_id"], k)
         self.assertEqual(self.db.batch("analyst","B")["standards"][0]["id"],old)
+        self.assertEqual(self.db.batch("analyst","C")["standards"][0]["id"],n)
         self.initial("C")
         self.initial("D")
         verify_bundle(self.db.export("audit1"))
@@ -236,6 +251,358 @@ class Revisions(unittest.TestCase):
         self.assertTrue(self.db.batch("analyst","A")["oversight"]["stale"])
         with self.assertRaisesRegex(RuleError,"Notice changed"):
             self.db.register_revision("analyst","A",dict(reg,**old))
+
+    def prepare_comparison(self):
+        self.initial()
+        original = dict(POLICY, clause="Buyer-confirmed receivables must count.")
+        old = self.register(self.review(self.propose(original)))["payload"]["rule_id"]
+        self.open("B", policy="RANK-v2")
+        self.initial("B")
+        a = self.review(self.propose(name="B"))
+        return old, a, draft(self.db.batch("analyst","B"))
+
+    def test_opposite_addition_never_published(self):
+        old, _, request = self.prepare_comparison()
+        before = self.db.checkpoint("audit1")
+        for word in ("must not", "shall not", "MUST NOT"):
+            with self.assertRaisesRegex(RuleError, f"Rule conflict #{old}"):
+                self.db.publish_rule("analyst", "B", dict(request,
+                    clause=f"Buyer-confirmed receivables {word} count."))
+        self.assertEqual(before, self.db.checkpoint("audit1"))
+        self.open("C",policy="RANK-v2")
+        self.assertEqual([old], [r["id"] for r in self.db.batch("analyst","C")["standards"]])
+
+    def test_retained_rules_need_explanations_and_two_reviews(self):
+        old, a, data = self.prepare_comparison()
+        data["clause"] = "Retain the buyer confirmation record."
+        for val in ({}, {"999": "An incorrect notice number was referenced."}):
+            with self.assertRaisesRegex(RuleError, "Compatibility"):
+                self.db.publish_rule("analyst","B",dict(data,compatibility=val))
+        n = self.db.publish_rule("analyst","B",data)["seq"]
+        for user in ("oversight1", "oversight2"):
+            for val in ({}, data["compatibility"]):
+                with self.assertRaisesRegex(RuleError, "Compatibility"):
+                    self.db.rule_opinion(user, dict(notice=n, opinion="approve",
+                        comment="Compatible procedures",compatibility=val))
+            self.opinion(user,n)
+        self.register(a)
+        self.open("C", policy="RANK-v2")
+        self.assertEqual([old,n], [r["id"] for r in self.db.batch("analyst","C")["standards"]])
+        board = self.db.rule_board("admin")[0]
+        self.assertTrue(all(str(old) in o["compatibility"] for o in board["opinions"]))
+        self.initial("C")
+        verify_bundle(self.db.export("audit1"))
+
+    def test_reverse_direction_and_unrelated_context(self):
+        from credreview.oversight import check_addition, check_snapshot
+        prior = [{"id":3,"clause":"Receipts must not count towards cash flow."}]
+        with self.assertRaisesRegex(RuleError, "Rule conflict"):
+            check_addition("Receipts MUST count towards cash flow.",prior)
+        check_addition("Receipts must count towards cash flow.",prior,removed=3)
+        check_addition("Invoices must count towards cash flow.",prior)
+        with self.assertRaisesRegex(RuleError,"Rule conflict"):
+            check_snapshot(prior+[{"id":6,"clause":"Receipts must count towards cash flow."}])
+
+    def test_comparison_required_for_number_words_and_bounds(self):
+        data, _ = self.pending_rule()
+        for term in ("five","twelve","100","ten","seven","5"):
+            with self.assertRaisesRegex(RuleError, "threshold comparison"):
+                self.db.publish_rule("analyst","A",dict(data,clause="Verify "+term+" transactions."))
+        for hint in ("at least","more than","no less than","at most"):
+            with self.assertRaisesRegex(RuleError, "threshold comparison"):
+                self.db.publish_rule("analyst","A",dict(data,clause="Verify "+hint+" 3 contracts."))
+
+    def test_date_can_be_explained_without_changing_eligibility(self):
+        data, reg = self.pending_rule()
+        data.update(clause="Verify the 2026 contract form.",
+                    boundary="This year identifies a form version only.")
+        n = self.db.publish_rule("analyst","A",data)["seq"]
+        for user in ("oversight1","oversight2"):
+            self.db.rule_opinion(user, dict(notice=n,opinion="approve",comment="Verified the form version.",
+                sample="Records before and after the revision use the same evidence."))
+        self.db.register_revision("analyst","A",dict(reg,**proof(self.db)))
+        verify_bundle(self.db.export("audit1"))
+
+    def test_limit_objection_persists_on_republication(self):
+        data, reg = self.pending_rule()
+        n = self.db.publish_rule("analyst","A",data)["seq"]
+        issue = self.db.rule_opinion("oversight1", dict(notice=n, opinion="object",
+            request_limit=True,comment="Compare both sides of the eligibility boundary."))
+        data.update(previous=n, responding_to=issue["seq"], seen_opinion=issue["seq"],
+                    response="Added a comparison of adjacent cases.")
+        with self.assertRaisesRegex(RuleError,"threshold comparison"):
+            self.db.publish_rule("analyst","A",data)
+        data["boundary"]="Both sides require a dated invoice and contract."
+        m = self.db.publish_rule("analyst","A",data)["seq"]
+        with self.assertRaisesRegex(RuleError, "supervisor boundary"):
+            self.opinion("oversight2",m)
+        for who in ("oversight1","oversight2"):
+            self.db.rule_opinion(who, dict(notice=m,opinion="approve",comment="Reviewed the full record.",
+                sample="Compared nearby values and found no additional restriction."))
+        self.db.register_revision("analyst","A",dict(reg,**proof(self.db)))
+        verify_bundle(self.db.export("audit1"))
+
+    def test_same_document_needs_locations_for_numbered_repeats(self):
+        data, reg = self.pending_rule()
+        for prefix in ("Matched invoice total ","Buyer confirmation verified ","Verified the invoice "):
+            for i, key in enumerate(data["checks"]):
+                data["checks"][key] = dict(reference="000", finding=prefix+str(i))
+            with self.assertRaises(RuleError):
+                self.db.publish_rule("analyst","A",data)
+        for row in data["checks"].values():
+            row.update(reference="Shared-Contract", locator="Page 3")
+        with self.assertRaisesRegex(RuleError,"Repeated finding"):
+            self.db.publish_rule("analyst","A",data)
+        for i, row in enumerate(data["checks"].values(),1):
+            row["locator"] = f"Page 3 line {i}"
+        n = self.db.publish_rule("analyst","A",data)["seq"]
+        self.approve_both(n)
+        self.db.register_revision("analyst","A",dict(reg,**proof(self.db)))
+        snapshot = str(self.db.rule_board("oversight1"))
+        self.assertNotIn("Page 3",snapshot)
+        self.assertNotIn("Shared-Contract",snapshot)
+        verify_bundle(self.db.export("audit1"))
+
+
+    def test_rule_amount_matrix(self):
+        from credreview.oversight import check_addition
+        for left, right, stop in [
+            ("<= CNY 50000","<= CNY 50000",True), ("<= CNY 50000",">= CNY 50000",True),
+            ("<= CNY 50000","> CNY 50000",False), ("<= CNY 50000","over CNY 50000",False),
+            ("<= CNY 50000","at most CNY 50000",True), ("= CNY 15000","= CNY 150000",False),
+            ("= CNY 15000","equal to CNY 15000",True), ("below CNY 50000","at least CNY 50,000",False),
+            (">= CNY 10000000","> CNY 2000000",True), ("<= CNY 50000","above CNY 49990",True),
+            ("<= CNY 50000","= CNY 50000.01",False), ("<= CNY 50000","= CNY 50000.00",True)]:
+            a = "Contracts "+left+" must count."
+            b = "Contracts "+right+" must not count."
+            for one,two in ((a,b),(b,a)):
+                with self.subTest(one=one,two=two):
+                    if stop:
+                        with self.assertRaisesRegex(RuleError,"Rule conflict #23"):
+                            check_addition(one,[dict(id=23,clause=two)])
+                    else:
+                        check_addition(one,[dict(id=23,clause=two)])
+
+    def test_currency_english_and_different_objects(self):
+        from credreview.oversight import check_addition
+        rules = [dict(id=9,clause="Contracts over CNY 15,000 must count.")]
+        check_addition("Contracts at most CNY 15000 must not count.", rules)
+        check_addition("Invoices above CNY 15000 must not count.", rules)
+        with self.assertRaises(RuleError):
+            check_addition("Contracts above CNY 15000 must not count.", rules)
+
+    def test_legacy_comparator_stays_available_for_replay(self):
+        from credreview.oversight import check_snapshot
+        old = [dict(id=23,clause="Contracts at most CNY 50000 must count."),
+               dict(id=36,clause="Contracts <= CNY 50000 must not count.")]
+        check_snapshot(old,protocol=4)
+        with self.assertRaises(RuleError):
+            check_snapshot(old)
+        old[1]["clause"] = "Contracts above CNY 50000 must not count."
+        check_snapshot(old)
+        check_snapshot(old,protocol=9)
+
+    def test_pair_publication_and_replay(self):
+        from credreview.oversight import preflight
+
+        def publish(batch, text):
+            data = draft(self.db.batch("analyst", batch))
+            data.update(clause=text,limited=True,boundary="Compare contracts for 50000 and 50001.")
+            n = self.db.publish_rule("analyst", batch, data)["seq"]
+            for actor in ("oversight1","oversight2"):
+                self.db.rule_opinion(actor, dict(notice=n, opinion="approve",
+                    compatibility=assessment(self.db,n),comment="The same contracts are in scope.",
+                    sample="The higher amount exceeds the threshold."))
+        self.initial()
+        text = "Contracts at most CNY 50000 must count."
+        a = self.review(self.propose(dict(POLICY,clause=text)))
+        publish("A",text)
+        self.register(a)
+        self.open("B",policy="RANK-v2")
+        self.initial("B")
+        a = self.review(self.propose(name="B"))
+        before = self.db.checkpoint("audit1")
+        with self.assertRaisesRegex(RuleError, "Rule conflict"):
+            publish("B","Contracts <= CNY 50000 must not count.")
+        self.assertEqual(before,self.db.checkpoint("audit1"))
+        publish("B","Contracts above CNY 50000 must not count.")
+        self.register(a)
+        self.open("C",policy="RANK-v2")
+        self.assertEqual(len(self.db.batch("analyst","C")["standards"]),2)
+        self.initial("C")
+        info = preflight(self.db.export("audit1"))
+        self.assertEqual(info["scopes"][0]["conflicts"],[])
+        self.assertEqual(info["scopes"][0]["active"],2)
+
+    def test_ambiguous_amount_requires_revision(self):
+        data, reg = self.pending_rule()
+        data.update(clause="Contracts near CNY 50000 must count.",boundary="Examine both adjacent intervals.")
+        start=self.db.checkpoint("audit1")
+        with self.assertRaises(RuleError):
+            self.db.publish_rule("analyst","A",data)
+        self.assertEqual(start,self.db.checkpoint("audit1"))
+
+    def test_hierarchical_locator(self):
+        data, reg = self.pending_rule()
+        rows = list(data["checks"].values())
+        for loc,row in zip(("Article 1.1","Article 11","Article 12"),rows):
+            row.update(reference="DOC-SHARED",locator=loc,finding="Matched the invoice to the contract")
+        with self.assertRaisesRegex(RuleError,"Repeated finding"):
+            bad = deepcopy(data)
+            next(iter(bad["checks"].values()))["locator"]="Article 11"
+            self.db.publish_rule("analyst","A",bad)
+        n = self.db.publish_rule("analyst","A",data)["seq"]
+        self.approve_both(n)
+        self.db.register_revision("analyst","A",dict(reg,**proof(self.db)))
+        self.assertNotIn("Article 1.1",str(self.db.rule_board("admin")))
+        verify_bundle(self.db.export("audit1"))
+
+    def test_serial_templates(self):
+        data,_ = self.pending_rule()
+        for template in ("Verified document {}","{} document checked","Verified document ({})"):
+            for seq in ("123","456"):
+                for num,row in zip(seq,data["checks"].values()):
+                    row.clear()
+                    row.update(reference="DOC-SHARED",finding=template.format(num))
+                with self.assertRaisesRegex(RuleError,"substantive"):
+                    self.db.publish_rule("analyst","A",data)
+
+    def test_preserve_factual_digits(self):
+        from credreview.conditions import finding_key
+        for template in ("Amount CNY {}","Receipt date 2026-10-0{}","Verified amount CNY 1.{}"):
+            self.assertNotEqual(finding_key(template.format(1)),finding_key(template.format(2)))
+
+    def test_policy_change_cannot_use_case_correction(self):
+        self.initial()
+        first = self.register(self.review(self.propose(POLICY)))["payload"]["rule_id"]
+        self.open("B",policy="RANK-v2")
+        self.initial("B")
+        self.review(self.propose(name="B"))
+        data = draft(self.db.batch("analyst","B"))
+        for op in ("replace","retire"):
+            with self.assertRaisesRegex(RuleError,"Policy review required"):
+                self.db.publish_rule("analyst","B",dict(data,operation=op,replaces=first))
+        self.open("C",policy="RANK-v2")
+        self.assertEqual([r["id"] for r in self.db.batch("analyst","C")["standards"]],[first])
+
+    def test_policy_replacement_across_labels_preserves_frozen_history(self):
+        self.initial()
+        prior = self.register(self.review(self.propose(POLICY)))["payload"]["rule_id"]
+        self.open("EARLY",policy="RANK-v2")
+        self.open("B",policy="OTHER")
+        self.initial("B")
+        new_text = "Require confirmation of expiry dates on source documents."
+        req = self.propose(dict(POLICY,policy="OTHER-v2",operation="replace",
+                                replaces=prior,clause=new_text),"B")
+        self.assertEqual(req["payload"]["old_clause"], POLICY["clause"])
+        current = self.register(self.review(req))["payload"]["rule_id"]
+        self.open("LATE",policy="RANK-v2")
+        late = self.db.batch("analyst","LATE")
+        self.assertNotIn("policy_revision",late)
+        self.assertEqual(late["policy_history"]["rule_id"],prior)
+        self.assertEqual([x["id"] for x in late["standards"]],[current])
+        self.assertEqual(self.db.batch("analyst","EARLY")["policy_revision"]["clause"], POLICY["clause"])
+        board = {x["id"]:x["in_force"] for x in self.db.rule_board("admin")}
+        self.assertEqual(board, {prior:False,current:True})
+        for b in ("EARLY","LATE"):
+            self.initial(b)
+        verify_bundle(self.db.export("audit1"))
+
+    def test_policy_approval_binds_operation_and_target(self):
+        self.initial()
+        old = self.register(self.review(self.propose()))["payload"]["rule_id"]
+        self.open("B")
+        self.initial("B")
+        other = self.register(self.review(self.propose(name="B")))["payload"]["rule_id"]
+        self.open("C")
+        self.initial("C")
+        a = self.review(self.propose(dict(POLICY,operation="replace",replaces=old),"C"))
+        data = draft(self.db.batch("analyst","C"))
+        for op, target in (("retire",old),("add",None),("replace",other)):
+            with self.assertRaisesRegex(RuleError,"operation differs"):
+                self.db.publish_rule("analyst","C",dict(data,operation=op,replaces=target))
+        self.register(a)
+        verify_bundle(self.db.export("audit1"))
+
+    def test_policy_approved_add_cannot_become_retirement(self):
+        self.initial()
+        old = self.register(self.review(self.propose()))["payload"]["rule_id"]
+        self.open("B")
+        self.initial("B")
+        a = self.review(self.propose(POLICY,"B"))
+        data = draft(self.db.batch("analyst","B"))
+        with self.assertRaisesRegex(RuleError,"operation differs"):
+            self.db.publish_rule("analyst","B",dict(data,operation="retire",replaces=old))
+        self.register(a)
+        self.open("C",policy="RANK-v2")
+        self.assertEqual(len(self.db.batch("analyst","C")["standards"]),2)
+
+    def test_policy_obsolete_target_must_return_to_review(self):
+        self.initial()
+        old = self.register(self.review(self.propose()))["payload"]["rule_id"]
+        for name in ("B","C"):
+            self.open(name,policy=name)
+            self.initial(name)
+        data = dict(POLICY,operation="replace",replaces=old)
+        q = self.propose(data,"B")
+        self.register(self.review(self.propose(dict(data,policy="Other"),"C")))
+        with self.assertRaisesRegex(RuleError,"target changed"):
+            self.review(q)
+
+    def test_republish_race_binds_latest_comment_and_objection(self):
+        data, reg = self.pending_rule()
+        n = self.db.publish_rule("analyst","A",data)["seq"]
+        self.opinion("oversight1",n)
+        stale = dict(data,previous=n,response="Clarified the original deadline.",**self.opinion_token())
+        self.opinion("reviewer1",n,"object")
+        before = self.db.checkpoint("audit1")
+        fresh = dict(stale,**self.opinion_token())
+        for bad in [stale, dict(fresh,responding_to=None),dict(fresh,seen_opinion=0)]:
+            with self.assertRaises(RuleError) as cm:
+                self.db.publish_rule("analyst","A",bad)
+            self.assertEqual(cm.exception.status,409)
+            self.assertEqual(self.db.checkpoint("audit1"), before)
+        next_id = self.db.publish_rule("analyst","A",dict(fresh,response="Verified with the buyer."))["seq"]
+        self.approve_both(next_id)
+        self.db.register_revision("analyst","A",dict(reg, **proof(self.db)))
+        events=self.db.export("audit1")["events"]
+        validate_transitions(events)
+        events[next_id-1]["payload"]["seen_opinion"] = 0
+        with self.assertRaises(RuleError):
+            validate_transitions(events)
+
+    def test_numeric_hints_and_independent_boundary_review(self):
+        data, reg = self.pending_rule()
+        for text in ["Loans exactly CNY 90000 must count.","Minimum score twelve.",
+                     "Count amounts above 90000 only.","Loans above CNY 10000 must count."]:
+            with self.assertRaises(RuleError):
+                self.db.publish_rule("analyst","A",dict(data,clause=text))
+        with self.assertRaises(RuleError):
+            self.db.publish_rule("analyst","A",dict(data,limited=None))
+        with self.assertRaises(RuleError):
+            self.db.publish_rule("analyst","A",dict(data,limited=True))
+        data.update(clause="Loans exactly CNY 90000 must count.", limited=True,
+                    boundary="Amounts on either side would be excluded.")
+        n = self.db.publish_rule("analyst","A",data)["seq"]
+        with self.assertRaises(RuleError):
+            self.opinion("oversight1",n)
+        for name in ("oversight1","oversight2"):
+            self.db.rule_opinion(name,dict(opinion="approve", notice=n,
+                sample="Verified both sides of the eligibility threshold.",comment="Verified the boundary."))
+        self.db.register_revision("analyst","A",dict(reg,**proof(self.db)))
+        self.assertNotIn("DOC-LC",str(self.db.rule_board("admin")))
+        verify_bundle(self.db.export("audit1"))
+
+    def test_evidence_fields_reject_numbered_placeholders(self):
+        data, _ = self.pending_rule()
+        for key in ("reference","finding"):
+            rows = deepcopy(data["checks"])
+            for i,row in enumerate(rows.values()):
+                row[key] = "" if key=="reference" else f"Checked {i}"
+            with self.assertRaises(RuleError):
+                self.db.publish_rule("analyst","A",dict(data,checks=rows))
+        with self.assertRaises(RuleError):
+            self.db.publish_rule("analyst","A",dict(data,checks={k:f"Checked {i}" for i,k in enumerate(data["checks"])}))
 
     def test_oversight_objection_voids_both_consents(self):
         data, registration = self.pending_rule()
@@ -258,7 +625,7 @@ class Revisions(unittest.TestCase):
         self.assertEqual(self.db.batch("analyst","A")["effective"]["candidate"], "LC-018")
         with self.assertRaises(RuleError):
             self.db.publish_rule("analyst", "A", dict(data, previous=n))
-        new = self.db.publish_rule("analyst", "A", dict(data, previous=n,
+        new = self.db.publish_rule("analyst", "A", dict(data, previous=n, **self.opinion_token(),
             response="Specify buyer confirmation and retain the fixed budget.",
             clause="Require dated buyer confirmation of each omitted receivable."))["seq"]
         with self.assertRaises(RuleError):

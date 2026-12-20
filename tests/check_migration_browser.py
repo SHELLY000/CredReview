@@ -1,4 +1,6 @@
 import json,sys
+from pathlib import Path
+ui=json.loads((Path(__file__).resolve().parents[1]/"credreview/static/workbench-labels.json").read_text(encoding="utf8"))
 from playwright.sync_api import sync_playwright,expect
 from credreview import __version__
 from credreview.core import Store,RuleError,verify_bundle
@@ -14,7 +16,7 @@ with sync_playwright() as pw:
     p.locator('#login [name=username]').fill(name)
     p.locator('#login [name=password]').fill("CredReview-demo-2026")
     p.locator('#login button').click()
-    expect(p.get_by_role("button",name="退出登录")).to_be_visible()
+    expect(p.get_by_role("button",name=ui["logout"])).to_be_visible()
     return p
 
  analyst=sign("analyst")
@@ -28,24 +30,24 @@ with sync_playwright() as pw:
  expect(analyst.locator("#createBatch button[type=submit]")).to_be_enabled()
 
  a=sign("audit1")
- a.get_by_role("button",name="审计与书面认定").click()
+ a.get_by_role("button",name=ui["audit"]).click()
  form=a.locator("#migrationProposal")
  expect(form).to_be_visible()
  form.locator("[name=data_class]").select_option("internal-pseudonymous")
- form.locator("[name=reason]").fill("迁移核对确认原案属于机构业务")
+ form.locator("[name=reason]").fill("The original case belongs to the institution.")
  form.locator("[name=reference]").fill("MIGRATION-A")
  form.locator("button[type=submit]").click()
  expect(a.get_by_role("cell",name="MIGRATION-A",exact=True)).to_be_visible()
 
  b=sign("audit2")
- b.get_by_role("button",name="审计与书面认定").click()
+ b.get_by_role("button",name=ui["audit"]).click()
  confirmation=b.locator("#integrityFollow")
  expect(confirmation).to_be_visible()
  values=confirmation.locator("[name=proposal] option").evaluate_all("(options) => options.map(o=>[o.textContent,o.value])")
- proposal=next(value for label,value in values if "旧限制" in label)
+ proposal=next(value for label,value in values if ui["legacy"] in label)
  confirmation.locator("[name=proposal]").select_option(proposal)
  confirmation.locator("[name=action]").select_option("confirm")
- confirmation.locator("[name=reason]").fill("第二名审计员独立核对原案")
+ confirmation.locator("[name=reason]").fill("Independent confirmation by the second auditor.")
  confirmation.locator("[name=reference]").fill("MIGRATION-B")
  confirmation.locator("button[type=submit]").click()
  expect(b.get_by_role("cell",name="MIGRATION-B",exact=True)).to_be_visible()

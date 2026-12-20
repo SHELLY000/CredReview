@@ -1,5 +1,7 @@
 """Optional browser acceptance run against a clean, running demo database."""
 from pathlib import Path
+import json
+ui=json.loads((Path(__file__).resolve().parents[1]/"credreview/static/workbench-labels.json").read_text(encoding="utf8"))
 import argparse
 import re
 import json
@@ -9,10 +11,16 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--base-url", default="http://127.0.0.1:8765")
 parser.add_argument("--out", default="browser-run")
 parser.add_argument("--chromium")
+parser.add_argument("--alternate-order", action="store_true",
+                    help="Lower the score of the over-budget row to test evidence attribution.")
 args = parser.parse_args()
 work = Path(args.out).resolve()
 work.mkdir(parents=True, exist_ok=True)
 example = Path(__file__).resolve().parents[1] / "credreview/examples/applicants.csv"
+if args.alternate_order:
+    source = example.read_text(encoding="utf-8")
+    example = work / "alternate-order.csv"
+    example.write_text(source.replace("LC-021,2100,", "LC-021,800,"), encoding="utf-8")
 password = "CredReview-demo-2026"
 log = []
 
@@ -29,7 +37,7 @@ with sync_playwright() as pw:
         page.locator("#login [name=username]").fill(user)
         page.locator("#login [name=password]").fill(password)
         page.locator("#login button").click()
-        expect(page.get_by_role("button", name="退出登录")).to_be_visible()
+        expect(page.get_by_role("button", name=ui["logout"])).to_be_visible()
         pages[user] = page
         return page
 
@@ -37,18 +45,41 @@ with sync_playwright() as pw:
         expect(page.locator("#message")).to_be_visible()
         expect(page.locator("#message")).not_to_have_class("message error")
 
+    # Keep the business facts with the applicant, even after a ranking change.
+    evidence = {
+        "LC-012": {"reference":"REF-002","finding":"Buyer confirmation identifies omitted income and the payment date."},
+        "LC-018": {"reference":"REF-003","finding":"Original score already included all verified contract receipts."},
+        "LC-021": {"reference":"REF-001","finding":"The application exceeds the budget after checking the contract."},
+    }
+
+    earlier = dict(evidence, **{"LC-012": {"reference":"PRE-012","finding":"No confirmation yet. Retain the original score."}})
+
     def submit(page, form, **data):
         node = page.locator(form)
+        node.wait_for(state="attached")
         if form in ("#release", "#publish-rule"):
             expect(node).to_be_visible()
-            for i, field in enumerate(node.locator("[name^=item]").all()):
-                field.fill(["核查原有材料已含回款 REF-001","已向买方确认回款 REF-002","没有其他可确认款项 REF-003"][i])
+            if form=="#publish-rule":
+                node.locator("[name=limited]").select_option("no")
+                if node.locator("[name=ack]").count():
+                    node.locator("[name=ack]").check()
+            documents = earlier if form=="#release" and case!="LIVE-TEST-1" else evidence
+            for row in node.locator("fieldset[data-applicant]").all():
+                identity = row.get_attribute("data-applicant")
+                expect(row.locator("legend")).to_contain_text(identity)
+                row.locator("[name^=evidence]").fill(documents[identity]["reference"])
+                row.locator("[name^=item]").fill(documents[identity]["finding"])
         for name, value in data.items():
             field = node.locator(f"[name={name}]")
             if field.evaluate("el => el.tagName") == "SELECT":
                 field.select_option(value)
             else:
                 field.fill(value)
+        for field in node.locator("[name^=compare_]").all():
+            if form == "#publish-rule":
+                field.fill("The seasonal check preserves buyer confirmation and due dates.")
+            elif data.get("opinion")=="approve":
+                field.fill("The added requirement preserves all previous obligations.")
         node.locator("button[type=submit]").click()
         message(page)
 
@@ -80,23 +111,64 @@ with sync_playwright() as pw:
         return p
 
     def hearing(case, response=None):
+        global old_editor
         page = open_case("analyst", case)
         expect(page.locator("#publish-rule")).to_be_visible()
         expect(page.locator("#register-revision, #release")).to_have_count(0)
-        fields = {"rationale":"统一核验符合期限的材料，保障相同申请同等对待。"}
+        fields = {"rationale":"Use the same deadline for all applications."}
         if page.locator("#publish-rule [name=clause]").count():
-            fields["clause"] = "所有申请均核查签约日在截止日前的应收款。"
+            fields["clause"] = "Verify the contract date for each applicant."
         if page.locator("#publish-rule [name=operation]").count():
             fields["operation"] = "add"
+        if case=="LIVE-TEST-2" and "clause" in fields:
+            fields["clause"] = "Verify delivery records for seasonal contracts."
         if response:
-            fields.update(response=response, clause="所有申请均核查签约日在截止日前且买方确认的应收款。")
+            fields.update(response=response, clause="Verify buyer confirmation before the contract deadline.")
+        if "clause" in fields:
+            builder=page.locator("#publish-rule .english-builder")
+            builder.locator("summary").click()
+            builder.locator("[data-spec=scope]").select_option("domestic")
+            builder.locator("[data-compose]").click()
+            expect(page.locator("#publish-rule [name=clause]")).to_have_value("Receipts (domestic) must count.")
+            if case=="LIVE-TEST-1" and not response:
+                # A failed build must not silently submit the previous clause.
+                form=page.locator("#publish-rule")
+                field=form.locator("[name=clause]")
+                send=form.locator('button[type="submit"]')
+                builder.locator("[data-spec=operator]").select_option(">")
+                builder.locator("[data-spec=amount]").fill("10.123")
+                expect(send).to_be_disabled()
+                for attempt in range(2):
+                    builder.locator("[data-compose]").click()
+                    expect(field).to_have_value("")
+                    expect(send).to_be_disabled()
+                    if attempt==0:
+                        form.locator("[name=keep-old-clause]").check()
+                        expect(field).to_have_value("Receipts (domestic) must count.")
+                        expect(send).to_be_enabled()
+                # Submit a manual edit after failure using a fresh preview.
+            elif case=="LIVE-TEST-2":
+                fields.pop("clause")
+            builder.locator("summary").click()
         submit(page, "#publish-rule", **fields)
         for user in ("oversight1", "oversight2"):
             p = pages.get(user) or session(user)
             p.reload()
-            p.locator("[data-page=rules]").click()
+            expect(p.locator("[data-page=rules]")).to_have_class("selected")
             form = p.locator("form[id^=opinion-]").first
-            submit(p, "#" + form.get_attribute("id"), opinion="approve", comment="已核实所有申请适用相同标准。")
+            submit(p, "#" + form.get_attribute("id"), opinion="approve", comment="I verified the same standard for all applicants.")
+            if case=="LIVE-TEST-1" and not response and user=="oversight1":
+                old_editor = analyst.context.new_page()
+                old_editor.goto(args.base_url.rstrip("/") + "/")
+                old_editor.locator(f'[data-batch="{case}"]').click()
+                old_editor.locator('summary').filter(has_text=ui["notice_heading"]).click()
+                draft=old_editor.locator("#publish-rule")
+                for name, value in dict(clause="Verify the contract deadline for each applicant.", rationale="Preserve a common deadline.", response="Standardized the deadline across applications.").items():
+                    draft.locator(f"[name={name}]").fill(value)
+                draft.locator("[name=limited]").select_option("no")
+                for i, field in enumerate(draft.locator("[name^=item]").all()):
+                    field.fill("Checked dates against the source documents.")
+                    draft.locator(f"[name=evidence{i}]").fill(f"DOC-{i}")
 
     def vote(actor, case, target, reason):
         p = open_case(actor, case)
@@ -106,121 +178,132 @@ with sync_playwright() as pw:
         submit(p, "#ballot", reason=reason, reference="DOC-2026-01")
 
     case = "LIVE-TEST-1"
-    create(case, "小微信贷 · 季节性现金流")
-    vote("reviewer1", case, "LC-018", "按初始资料建议基准申请")
-    vote("reviewer1", case, "LC-012", "新证据显示季节性回款，修改建议")
-    vote("reviewer2", case, "LC-012", "对照合同后支持例外")
-    vote("reviewer3", case, "LC-018", "申请比较仍支持基准")
+    create(case, "Small business credit - seasonal cash flow")
+    vote("reviewer1", case, "LC-018", "Support the baseline given current documents")
+    vote("reviewer1", case, "LC-012", "Revise the recommendation after observing seasonal income")
+    vote("reviewer2", case, "LC-012", "Contract evidence supports an exception")
+    vote("reviewer3", case, "LC-018", "Comparison still favours the baseline")
     submit(open_case("analyst", case), "#tally")
     auditor = open_case("audit1", case)
-    expect(auditor.get_by_text("新证据显示季节性回款，修改建议")).to_be_visible()
-    expect(auditor.get_by_text("按初始资料建议基准申请")).to_be_visible()
+    expect(auditor.get_by_text("Revise the recommendation after observing seasonal income")).to_be_visible()
+    expect(auditor.get_by_text("Support the baseline given current documents")).to_be_visible()
     auditor.screenshot(path=str(work / "workbench.png"), full_page=True)
     submit(auditor, "#authorise", action="correct", candidate="LC-018",
-           reason="旧资料无法支持此次改动，先恢复基准", reference="INDEPENDENT-001")
+           reason="Revert to baseline until better evidence is provided", reference="INDEPENDENT-001")
     p = open_case("analyst", case)
-    p.locator("#challenge").locator("xpath=..").locator("summary").click()
-    submit(p, "#challenge", reason="独立审计收到可验证补充材料", reference="NEW_EVIDENCE_001")
+    p.locator("#challenge").locator("xpath=..").locator(":scope > summary").click()
+    submit(p, "#challenge", reason="The independent audit received additional evidence", reference="NEW_EVIDENCE_001")
     submit(open_case("audit2", case), "#authorise", action="uphold", candidate="LC-012",
-           reason="追加的现金流合同证实该例外有依据", reference="INDEPENDENT-002")
+           reason="The new contract supports an exception", reference="INDEPENDENT-002")
     hearing(case)
     expect(open_case("analyst",case).locator("#release")).to_be_visible()
     stale = analyst.context.new_page()
     stale.goto(args.base_url.rstrip("/") + "/")
     stale.locator(f"[data-batch={case}]").click()
     expect(stale.locator("#release")).to_be_visible()
-    old_notice = re.search(r"公示 #(\d+) · 同意 2 / 2", stale.inner_text("body"))
+    old_notice = re.search(ui["notice_result"], stale.inner_text("body"))
     assert old_notice
     member = pages["reviewer3"]
     member.locator("[data-page=rules]").click()
     notice = member.locator("form[id^=opinion-]").first
-    submit(member, "#" + notice.get_attribute("id"), opinion="object", comment="应明确如何核实买方是否确认。")
-    hearing(case, "新增买方确认条件，所有申请按相同要求重新核查。")
+    submit(member, "#" + notice.get_attribute("id"), opinion="object", comment="Explain how to verify buyer confirmation.")
+    with old_editor.expect_response(lambda r: r.url.endswith("/publish-rule")) as attempt:
+        old_editor.click("#publish-rule button[type=submit]")
+    assert attempt.value.status == 409
+    expect(old_editor.locator("#message")).to_contain_text(ui["draft_kept"])
+    expect(old_editor.locator("#review-thread")).to_contain_text("how to verify buyer")
+    expect(old_editor.locator("#saved-reply")).to_contain_text("Standardized the deadline")
+    expect(old_editor.locator("#publish-rule [name=clause]")).to_have_value("Verify the contract deadline for each applicant.")
+    expect(old_editor.locator("#publish-rule [name=evidence0]")).to_have_value("DOC-0")
+    expect(old_editor.locator("#publish-rule [name=ack]")).not_to_be_checked()
+    expect(old_editor.locator("#publish-rule [name=response]")).to_have_value("")
+    old_editor.close()
+    hearing(case, "Added confirmation and reviewed the entire shortlist again.")
     stale.fill("#release [name=reference]", "OLD-FORM")
     with stale.expect_response(lambda r: r.url.endswith("/release")) as result:
         stale.click("#release button")
     assert result.value.status == 409
-    expect(stale.locator("#message")).to_contain_text("刷新核对")
+    expect(stale.locator("#message")).to_contain_text(ui["refresh"])
     stale.close()
     current = open_case("analyst", case)
-    new_notice = re.search(r"公示 #(\d+) · 同意 2 / 2", current.inner_text("body"))
+    new_notice = re.search(ui["notice_result"], current.inner_text("body"))
     assert new_notice and int(new_notice[1]) > int(old_notice[1])
     submit(current, "#release", reference="CREDIT-REG-001")
     submit(open_case("audit1", case), "#assess", reviewer="reviewer1", finding="supported",
-           reason="独立复核确认变更所依据的回款合同", reference="FINDING-001")
+           reason="Independent review confirms the receipts contract", reference="FINDING-001")
     submit(open_case("audit3", case), "#assess", reviewer="reviewer1", finding="minor_error",
-           reason="第三位审计员请求核对评价材料", reference="FINDING-PENDING-01")
+           reason="A third auditor requested a review of grading evidence", reference="FINDING-PENDING-01")
     audit1 = open_case("audit1", case)
     expect(audit1.locator("#proposalEvidence")).to_contain_text("FINDING-PENDING-01")
-    expect(audit1.locator("#proposalEvidence")).to_contain_text("第三位审计员请求核对评价材料")
+    expect(audit1.locator("#proposalEvidence")).to_contain_text("A third auditor requested a review of grading evidence")
     expect(audit1.locator("#proposalEvidence")).to_contain_text("FINDING-001")
     expect(audit1.locator("#assessResolve [name=action]")).to_have_value("")
     submit(audit1, "#assessResolve", reviewer="reviewer1", action="dismiss",
-           reason="原评价事实依据完整，保留原评价", reference="FINDING-DISMISSED-01")
+           reason="Original finding retained after review", reference="FINDING-DISMISSED-01")
     expect(audit1.locator("#assessResolve")).to_have_count(0)
     expect(audit1.get_by_role("cell", name="FINDING-001", exact=True)).to_be_visible()
     submit(open_case("audit3", case), "#assess", reviewer="reviewer1", finding="minor_error",
-           reason="新增签字档案支持调整评价", reference="FINDING-PENDING-02")
+           reason="Additional signed records support the amended finding", reference="FINDING-PENDING-02")
     audit1 = open_case("audit1", case)
     submit(audit1, "#assessResolve", reviewer="reviewer1", action="confirm",
-           reason="独立确认调整后的评价", reference="FINDING-CONFIRMED-02")
+           reason="Independent confirmation of the revised finding", reference="FINDING-CONFIRMED-02")
     expect(audit1.get_by_role("cell", name="FINDING-CONFIRMED-02", exact=True)).to_be_visible()
     expect(auditor).not_to_have_title("")
     log.append({"case":case, "final":"LC-012", "tested":"exception retained after independent reconsideration"})
 
     # Both assessors must recuse from a subsequent decision review.
     p = open_case("analyst", case)
-    p.locator("#changeDecision").locator("xpath=..").locator("summary").click()
+    p.locator("#changeDecision").locator("xpath=..").locator(":scope > summary").click()
     submit(p, "#changeDecision", candidate="LC-018", topic="Independent inquiry",
            reason="A later disclosure requires a new check.", reference="LATER")
     for account in ("audit1", "audit3"):
         check = open_case(account, case)
-        expect(check.locator("h1")).to_have_text("小微信贷 · 季节性现金流")
+        expect(check.locator("h1")).to_have_text("Small business credit - seasonal cash flow")
         expect(check.locator("#review-revision")).to_have_count(0)
     expect(open_case("audit4", case).locator("#review-revision")).to_have_count(1)
-    p.locator("#withdraw-revision").locator("xpath=..").locator("summary").click()
+    p.locator("#withdraw-revision").locator("xpath=..").locator(":scope > summary").click()
     submit(p, "#withdraw-revision", reason="The source withdrew its claim.", reference="W1")
 
     for count in (0, 1):
         case = "LIMIT-" + str(count)
-        create(case, "有效票检查" + str(count))
+        create(case, "Valid votes check" + str(count))
         for n in (1, 2, 3):
             who = "reviewer" + str(n)
             if n == 3 and count:
-                vote(who, case, "LC-018", "按合规评分排序推荐")
+                vote(who, case, "LC-018", "Recommend the eligible top-ranked applicant")
             else:
                 q = open_case(who, case)
                 q.locator("#ballot [name=candidate]").select_option("LC-021")
-                q.locator("#ballot [name=reason]").fill("尝试提交超限申请")
+                q.locator("#ballot [name=reason]").fill("Attempt to select an over-budget applicant")
                 q.locator("#ballot button[type=submit]").click()
                 expect(q.locator("#message")).to_contain_text("outside hard")
         submit(open_case("analyst", case), "#tally")
         submit(open_case("audit1", case), "#authorise", action="uphold", candidate="LC-018",
-               reason="核对预算与申请人评分排序", reference="RANK")
+               reason="Check the budget and the rank", reference="RANK")
         submit(open_case("analyst", case), "#release", reference="REG")
         q = open_case("audit2", case)
-        expect(q.locator("h1")).to_have_text("有效票检查" + str(count))
+        expect(q.locator("h1")).to_have_text("Valid votes check" + str(count))
         if count:
             expect(q.locator("#assess [name=reviewer] option")).to_have_text(["reviewer3"])
         else:
-            expect(q.get_by_text("本批无有效票，无需评价", exact=False)).to_be_visible()
+            expect(q.get_by_text(ui["no_votes"], exact=False)).to_be_visible()
             expect(q.locator("#assess, #assessResolve")).to_have_count(0)
         log.append({"case":case, "valid_votes":count, "assessment_options":count})
 
     case = "LIVE-TEST-2"
-    create(case, "小微信贷 · 无充分证据的偏离")
-    vote("reviewer1", case, "LC-012", "主张优先考虑低分申请")
-    vote("reviewer2", case, "LC-012", "同意另一委员的优先建议")
-    vote("reviewer3", case, "LC-018", "材料不足以偏离规则")
+    create(case, "Small business credit - unsupported departure")
+    vote("reviewer1", case, "LC-012", "Recommend the lower ranked application")
+    vote("reviewer2", case, "LC-012", "I agree with the proposed exception")
+    vote("reviewer3", case, "LC-018", "The baseline should stand")
     submit(open_case("analyst", case), "#tally")
     submit(open_case("audit1", case), "#authorise", action="correct", candidate="LC-018",
-           reason="独立核对未发现支持偏离的材料", reference="INDEPENDENT-003")
+           reason="Independent review found no support for departure", reference="INDEPENDENT-003")
     submit(open_case("analyst", case), "#release", reference="CREDIT-REG-002")
     log.append({"case":case, "final":"LC-018", "tested":"unsupported priority corrected before registration"})
 
     # Append a materially new reason after the first registration.
     p = open_case("analyst", case)
-    p.locator("#changeDecision").locator("xpath=..").locator("summary").click()
+    p.locator("#changeDecision").locator("xpath=..").locator(":scope > summary").click()
     attachment = p.locator("#changeDecision input[type=file]")
     attachment.set_input_files({"name":"source.txt", "mimeType":"text/plain", "buffer":b"receipt-7"})
     submit(p, "#changeDecision", candidate="LC-012", topic="Seasonal receipts",
@@ -230,7 +313,7 @@ with sync_playwright() as pw:
     submit(open_case("audit2", case), "#review-revision", approve="true",
            reason="The buyer confirmed the contract.", reference="SECOND-7")
     check = open_case("audit2", case)
-    expect(check.locator("h1")).to_have_text("小微信贷 · 无充分证据的偏离")
+    expect(check.locator("h1")).to_have_text("Small business credit - unsupported departure")
     expect(check.locator("#assess")).to_have_count(0)
     old = open_case("audit3", case)
     expect(old.locator("#outcome").locator("xpath=..")).to_contain_text("LC-018")
@@ -242,7 +325,7 @@ with sync_playwright() as pw:
     with old.expect_response(lambda r: r.url.endswith("/outcome")) as response:
         old.locator("#outcome button").click()
     assert response.value.status == 409
-    expect(old.locator("#message")).to_contain_text("本次未写入")
+    expect(old.locator("#message")).to_contain_text(ui["not_saved"])
     fresh = open_case("audit3", case)
     expect(fresh.locator("#outcome").locator("xpath=..")).to_contain_text("LC-012")
     submit(fresh, "#outcome", status="performing", observed_on="2025-10-11", reference="CURRENT-012")
@@ -254,9 +337,9 @@ with sync_playwright() as pw:
     submit(check, "#assess", reason="Confirmed with the buyer.", reference="RELATED")
     expect(check.get_by_role("cell", name="RELATED", exact=True)).to_be_visible()
     expect(analyst.locator(".overview")).to_contain_text("LC-012")
-    analyst.locator("#changePolicy").locator("xpath=..").locator("summary").click()
-    submit(analyst, "#changePolicy", topic="Seasonal receipts", policy="DEMO-RULE-v2",
-           clause="Request and compare seasonal receipts across applicants.",
+    analyst.locator("#changePolicy").locator("xpath=..").locator(":scope > summary").click()
+    submit(analyst, "#changePolicy", operation="add", topic="Seasonal receipts", policy="DEMO-RULE-v2",
+           clause="Compare seasonal receipts across applicants.",
            reason="Ensure consistent treatment.", reference="POL-7")
     submit(open_case("audit3", case), "#review-revision", approve="true",
            reason="Approved after policy review.", reference="POL-REVIEW")
@@ -265,16 +348,31 @@ with sync_playwright() as pw:
     expect(analyst.locator(".notice").filter(has_text="DEMO-RULE-v2")).to_be_visible()
     log.append({"case":case, "original":"LC-018","amended":"LC-012","policy":"DEMO-RULE-v2"})
 
+    # The seeded training batches are never tallied. A full-ledger export
+    # requires every batch to be sealed or cancelled, so close them first.
+    for seed_case in ("TRAIN-001", "TRAIN-002"):
+        p = open_case("analyst", seed_case)
+        p.locator("#cancel").locator("xpath=..").locator(":scope > summary").click()
+        submit(p, "#cancel", reason="Training case closed before browser acceptance export.")
+
     auditor = open_case("audit1", case)
     with auditor.expect_download() as download:
         auditor.locator("#downloadCase").click()
     download.value.save_as(work / "case-evidence.json")
-    auditor.get_by_role("button", name="审计与书面认定").click()
+    auditor.get_by_role("button", name=ui["audit"]).click()
     with auditor.expect_download() as download:
         auditor.locator("#downloadBundle").click()
     download.value.save_as(work / "browser-evidence.json")
     import hashlib
     bundle = json.loads((work / "browser-evidence.json").read_text(encoding="utf-8"))
+    publications = [e["payload"] for e in bundle["events"] if e["type"]=="rule_published"]
+    assert len(publications)==4
+    assert all(row["checks"] == evidence for row in publications)
+    order = [x["id"] for x in next(e for e in bundle["events"]
+                                   if e["type"]=="batch_opened" and e.get("batch")=="LIVE-TEST-1")["payload"]["candidates"]]
+    assert order == (["LC-018","LC-012","LC-021"] if args.alternate_order else ["LC-021","LC-018","LC-012"])
+    assert all(e["payload"]["standards_checked"] == earlier for e in bundle["events"]
+               if "standards_checked" in e["payload"])
     outcomes = [e["payload"] for e in bundle["events"] if e["type"] == "outcome"]
     assert len(outcomes) == 1 and outcomes[0]["candidate"] == "LC-012" and outcomes[0]["decision"]
     assert outcomes[0]["reference"] == "CURRENT-012"
