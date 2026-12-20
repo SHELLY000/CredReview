@@ -15,6 +15,11 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install ".[test]"
       - run: python -m unittest discover -s tests -v
+      - name: Check protocol migration and controlled English pairs
+        run: |
+          python tests/check_upgrade.py
+          python tests/check_controlled_pairs.py
+          python tests/check_boundaries.py
       - run: credreview evaluate --out reproduction-output
       - name: Compare the fresh summary with the published reproduction
         run: python tests/compare_summary.py reproduction-output/summary.json reproduction/summary.json
@@ -29,4 +34,3 @@ jobs:
           python -m pip install playwright
           python -m playwright install chromium
           ./tests/check_windows.ps1
-
