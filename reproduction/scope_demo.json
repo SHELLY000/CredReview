@@ -1,0 +1,38 @@
+{
+  "domestic-exclude": {
+    "clause": "Receipts (domestic) must not count.",
+    "blocked": true
+  },
+  "domestic-include": {
+    "clause": "Receipts (domestic) must count.",
+    "blocked": false
+  },
+  "domestic-retain": {
+    "clause": "Receipts (domestic) must be retained.",
+    "blocked": false
+  },
+  "foreign-exclude": {
+    "clause": "Receipts (foreign) must not count.",
+    "blocked": false
+  },
+  "foreign-include": {
+    "clause": "Receipts (foreign) must count.",
+    "blocked": false
+  },
+  "foreign-retain": {
+    "clause": "Receipts (foreign) must be retained.",
+    "blocked": false
+  },
+  "all-exclude": {
+    "clause": "Receipts must not count.",
+    "blocked": true
+  },
+  "all-include": {
+    "clause": "Receipts must count.",
+    "blocked": false
+  },
+  "all-retain": {
+    "clause": "Receipts must be retained.",
+    "blocked": false
+  }
+}

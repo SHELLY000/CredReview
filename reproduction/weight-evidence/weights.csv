@@ -1,0 +1,33 @@
+﻿path,voter,grade,n,expected,actual
+blocked-ledger,reviewer1,no grade,0,1,1
+blocked-ledger,reviewer2,no grade,0,1,1
+blocked-ledger,reviewer3,no grade,0,1,1
+blocked-ledger,reviewer4,indeterminate,0,1,1
+deny-blocked-ledger,reviewer1,no grade,0,1,1
+deny-blocked-ledger,reviewer2,no grade,0,1,1
+deny-blocked-ledger,reviewer3,no grade,0,1,1
+deny-blocked-ledger,reviewer4,indeterminate,0,1,1
+deny-indeterminate-ledger,reviewer1,indeterminate,0,1,1
+deny-indeterminate-ledger,reviewer2,indeterminate,0,1,1
+deny-indeterminate-ledger,reviewer3,indeterminate,0,1,1
+deny-indeterminate-ledger,reviewer4,indeterminate,0,1,1
+deny-material_error-ledger,reviewer1,material_error,1,35/36,35/36
+deny-material_error-ledger,reviewer2,material_error,1,35/36,35/36
+deny-material_error-ledger,reviewer3,material_error,1,35/36,35/36
+deny-material_error-ledger,reviewer4,supported,1,37/36,37/36
+deny-supported-ledger,reviewer1,supported,1,37/36,37/36
+deny-supported-ledger,reviewer2,supported,1,37/36,37/36
+deny-supported-ledger,reviewer3,supported,1,37/36,37/36
+deny-supported-ledger,reviewer4,material_error,1,35/36,35/36
+indeterminate-ledger,reviewer1,indeterminate,0,1,1
+indeterminate-ledger,reviewer2,indeterminate,0,1,1
+indeterminate-ledger,reviewer3,indeterminate,0,1,1
+indeterminate-ledger,reviewer4,indeterminate,0,1,1
+material_error-ledger,reviewer1,material_error,1,35/36,35/36
+material_error-ledger,reviewer2,material_error,1,35/36,35/36
+material_error-ledger,reviewer3,material_error,1,35/36,35/36
+material_error-ledger,reviewer4,indeterminate,0,1,1
+supported-ledger,reviewer1,supported,1,37/36,37/36
+supported-ledger,reviewer2,supported,1,37/36,37/36
+supported-ledger,reviewer3,supported,1,37/36,37/36
+supported-ledger,reviewer4,indeterminate,0,1,1

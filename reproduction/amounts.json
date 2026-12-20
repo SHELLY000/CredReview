@@ -1,0 +1,58 @@
+[
+  {
+    "include": "\u2264 CNY 50000",
+    "exclude": "\u2264 CNY 50000",
+    "conflict": true,
+    "clause": "Contracts \u2264 CNY 50000 must not count.",
+    "rule": "Contracts \u2264 CNY 50000 must count."
+  },
+  {
+    "include": "\u2264 CNY 50000",
+    "exclude": "\u2265 CNY 50000",
+    "conflict": true,
+    "clause": "Contracts \u2265 CNY 50000 must not count.",
+    "rule": "Contracts \u2264 CNY 50000 must count."
+  },
+  {
+    "include": "\u2264 CNY 50000",
+    "exclude": "> CNY 50000",
+    "conflict": false,
+    "clause": "Contracts > CNY 50000 must not count.",
+    "rule": "Contracts \u2264 CNY 50000 must count."
+  },
+  {
+    "include": "\u2264 CNY 50000",
+    "exclude": "above CNY 50000",
+    "conflict": false,
+    "clause": "Contracts above CNY 50000 must not count.",
+    "rule": "Contracts \u2264 CNY 50000 must count."
+  },
+  {
+    "include": "\u2264 CNY 50000",
+    "exclude": "at most CNY 50000",
+    "conflict": true,
+    "clause": "Contracts at most CNY 50000 must not count.",
+    "rule": "Contracts \u2264 CNY 50000 must count."
+  },
+  {
+    "include": "= CNY 15000",
+    "exclude": "= CNY 150000",
+    "conflict": false,
+    "clause": "Contracts = CNY 150000 must not count.",
+    "rule": "Contracts = CNY 15000 must count."
+  },
+  {
+    "include": "< CNY 50000",
+    "exclude": "= CNY 15000",
+    "conflict": true,
+    "clause": "Contracts = CNY 15000 must not count.",
+    "rule": "Contracts < CNY 50000 must count."
+  },
+  {
+    "include": "\u2264 CNY 50000",
+    "exclude": "\u2264 CNY 50000",
+    "conflict": true,
+    "clause": "Contracts \u2264 CNY 50000, must not count.",
+    "rule": "Contracts \u2264 CNY 50000 must count."
+  }
+]

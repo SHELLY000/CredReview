@@ -1,0 +1,101 @@
+First,Second,ConflictExpected,AddAB,OpenAB,AddBA,OpenBA,Match
+Contracts must count.,Contracts must not count.,True,True,True,True,True,True
+Contracts must count.,Contracts (buyer-confirmed) must not count.,True,True,True,True,True,True
+Contracts must count.,Contracts (domestic) must not count.,True,True,True,True,True,True
+Contracts must count.,Contracts (fixed rate) must not count.,True,True,True,True,True,True
+Contracts must count.,Contracts (floating rate) must not count.,True,True,True,True,True,True
+Contracts must count.,Contracts (foreign) must not count.,True,True,True,True,True,True
+Contracts must count.,Contracts (matured) must not count.,True,True,True,True,True,True
+Contracts must count.,Contracts (supplier-confirmed) must not count.,True,True,True,True,True,True
+Contracts must count.,Contracts (unconfirmed) must not count.,True,True,True,True,True,True
+Contracts must count.,Contracts (unmatured) must not count.,True,True,True,True,True,True
+Contracts (buyer-confirmed) must count.,Contracts must not count.,True,True,True,True,True,True
+Contracts (buyer-confirmed) must count.,Contracts (buyer-confirmed) must not count.,True,True,True,True,True,True
+Contracts (buyer-confirmed) must count.,Contracts (domestic) must not count.,True,True,True,True,True,True
+Contracts (buyer-confirmed) must count.,Contracts (fixed rate) must not count.,True,True,True,True,True,True
+Contracts (buyer-confirmed) must count.,Contracts (floating rate) must not count.,True,True,True,True,True,True
+Contracts (buyer-confirmed) must count.,Contracts (foreign) must not count.,True,True,True,True,True,True
+Contracts (buyer-confirmed) must count.,Contracts (matured) must not count.,True,True,True,True,True,True
+Contracts (buyer-confirmed) must count.,Contracts (supplier-confirmed) must not count.,True,True,True,True,True,True
+Contracts (buyer-confirmed) must count.,Contracts (unconfirmed) must not count.,False,False,False,False,False,True
+Contracts (buyer-confirmed) must count.,Contracts (unmatured) must not count.,True,True,True,True,True,True
+Contracts (domestic) must count.,Contracts must not count.,True,True,True,True,True,True
+Contracts (domestic) must count.,Contracts (buyer-confirmed) must not count.,True,True,True,True,True,True
+Contracts (domestic) must count.,Contracts (domestic) must not count.,True,True,True,True,True,True
+Contracts (domestic) must count.,Contracts (fixed rate) must not count.,True,True,True,True,True,True
+Contracts (domestic) must count.,Contracts (floating rate) must not count.,True,True,True,True,True,True
+Contracts (domestic) must count.,Contracts (foreign) must not count.,False,False,False,False,False,True
+Contracts (domestic) must count.,Contracts (matured) must not count.,True,True,True,True,True,True
+Contracts (domestic) must count.,Contracts (supplier-confirmed) must not count.,True,True,True,True,True,True
+Contracts (domestic) must count.,Contracts (unconfirmed) must not count.,True,True,True,True,True,True
+Contracts (domestic) must count.,Contracts (unmatured) must not count.,True,True,True,True,True,True
+Contracts (fixed rate) must count.,Contracts must not count.,True,True,True,True,True,True
+Contracts (fixed rate) must count.,Contracts (buyer-confirmed) must not count.,True,True,True,True,True,True
+Contracts (fixed rate) must count.,Contracts (domestic) must not count.,True,True,True,True,True,True
+Contracts (fixed rate) must count.,Contracts (fixed rate) must not count.,True,True,True,True,True,True
+Contracts (fixed rate) must count.,Contracts (floating rate) must not count.,False,False,False,False,False,True
+Contracts (fixed rate) must count.,Contracts (foreign) must not count.,True,True,True,True,True,True
+Contracts (fixed rate) must count.,Contracts (matured) must not count.,True,True,True,True,True,True
+Contracts (fixed rate) must count.,Contracts (supplier-confirmed) must not count.,True,True,True,True,True,True
+Contracts (fixed rate) must count.,Contracts (unconfirmed) must not count.,True,True,True,True,True,True
+Contracts (fixed rate) must count.,Contracts (unmatured) must not count.,True,True,True,True,True,True
+Contracts (floating rate) must count.,Contracts must not count.,True,True,True,True,True,True
+Contracts (floating rate) must count.,Contracts (buyer-confirmed) must not count.,True,True,True,True,True,True
+Contracts (floating rate) must count.,Contracts (domestic) must not count.,True,True,True,True,True,True
+Contracts (floating rate) must count.,Contracts (fixed rate) must not count.,False,False,False,False,False,True
+Contracts (floating rate) must count.,Contracts (floating rate) must not count.,True,True,True,True,True,True
+Contracts (floating rate) must count.,Contracts (foreign) must not count.,True,True,True,True,True,True
+Contracts (floating rate) must count.,Contracts (matured) must not count.,True,True,True,True,True,True
+Contracts (floating rate) must count.,Contracts (supplier-confirmed) must not count.,True,True,True,True,True,True
+Contracts (floating rate) must count.,Contracts (unconfirmed) must not count.,True,True,True,True,True,True
+Contracts (floating rate) must count.,Contracts (unmatured) must not count.,True,True,True,True,True,True
+Contracts (foreign) must count.,Contracts must not count.,True,True,True,True,True,True
+Contracts (foreign) must count.,Contracts (buyer-confirmed) must not count.,True,True,True,True,True,True
+Contracts (foreign) must count.,Contracts (domestic) must not count.,False,False,False,False,False,True
+Contracts (foreign) must count.,Contracts (fixed rate) must not count.,True,True,True,True,True,True
+Contracts (foreign) must count.,Contracts (floating rate) must not count.,True,True,True,True,True,True
+Contracts (foreign) must count.,Contracts (foreign) must not count.,True,True,True,True,True,True
+Contracts (foreign) must count.,Contracts (matured) must not count.,True,True,True,True,True,True
+Contracts (foreign) must count.,Contracts (supplier-confirmed) must not count.,True,True,True,True,True,True
+Contracts (foreign) must count.,Contracts (unconfirmed) must not count.,True,True,True,True,True,True
+Contracts (foreign) must count.,Contracts (unmatured) must not count.,True,True,True,True,True,True
+Contracts (matured) must count.,Contracts must not count.,True,True,True,True,True,True
+Contracts (matured) must count.,Contracts (buyer-confirmed) must not count.,True,True,True,True,True,True
+Contracts (matured) must count.,Contracts (domestic) must not count.,True,True,True,True,True,True
+Contracts (matured) must count.,Contracts (fixed rate) must not count.,True,True,True,True,True,True
+Contracts (matured) must count.,Contracts (floating rate) must not count.,True,True,True,True,True,True
+Contracts (matured) must count.,Contracts (foreign) must not count.,True,True,True,True,True,True
+Contracts (matured) must count.,Contracts (matured) must not count.,True,True,True,True,True,True
+Contracts (matured) must count.,Contracts (supplier-confirmed) must not count.,True,True,True,True,True,True
+Contracts (matured) must count.,Contracts (unconfirmed) must not count.,True,True,True,True,True,True
+Contracts (matured) must count.,Contracts (unmatured) must not count.,False,False,False,False,False,True
+Contracts (supplier-confirmed) must count.,Contracts must not count.,True,True,True,True,True,True
+Contracts (supplier-confirmed) must count.,Contracts (buyer-confirmed) must not count.,True,True,True,True,True,True
+Contracts (supplier-confirmed) must count.,Contracts (domestic) must not count.,True,True,True,True,True,True
+Contracts (supplier-confirmed) must count.,Contracts (fixed rate) must not count.,True,True,True,True,True,True
+Contracts (supplier-confirmed) must count.,Contracts (floating rate) must not count.,True,True,True,True,True,True
+Contracts (supplier-confirmed) must count.,Contracts (foreign) must not count.,True,True,True,True,True,True
+Contracts (supplier-confirmed) must count.,Contracts (matured) must not count.,True,True,True,True,True,True
+Contracts (supplier-confirmed) must count.,Contracts (supplier-confirmed) must not count.,True,True,True,True,True,True
+Contracts (supplier-confirmed) must count.,Contracts (unconfirmed) must not count.,True,True,True,True,True,True
+Contracts (supplier-confirmed) must count.,Contracts (unmatured) must not count.,True,True,True,True,True,True
+Contracts (unconfirmed) must count.,Contracts must not count.,True,True,True,True,True,True
+Contracts (unconfirmed) must count.,Contracts (buyer-confirmed) must not count.,False,False,False,False,False,True
+Contracts (unconfirmed) must count.,Contracts (domestic) must not count.,True,True,True,True,True,True
+Contracts (unconfirmed) must count.,Contracts (fixed rate) must not count.,True,True,True,True,True,True
+Contracts (unconfirmed) must count.,Contracts (floating rate) must not count.,True,True,True,True,True,True
+Contracts (unconfirmed) must count.,Contracts (foreign) must not count.,True,True,True,True,True,True
+Contracts (unconfirmed) must count.,Contracts (matured) must not count.,True,True,True,True,True,True
+Contracts (unconfirmed) must count.,Contracts (supplier-confirmed) must not count.,True,True,True,True,True,True
+Contracts (unconfirmed) must count.,Contracts (unconfirmed) must not count.,True,True,True,True,True,True
+Contracts (unconfirmed) must count.,Contracts (unmatured) must not count.,True,True,True,True,True,True
+Contracts (unmatured) must count.,Contracts must not count.,True,True,True,True,True,True
+Contracts (unmatured) must count.,Contracts (buyer-confirmed) must not count.,True,True,True,True,True,True
+Contracts (unmatured) must count.,Contracts (domestic) must not count.,True,True,True,True,True,True
+Contracts (unmatured) must count.,Contracts (fixed rate) must not count.,True,True,True,True,True,True
+Contracts (unmatured) must count.,Contracts (floating rate) must not count.,True,True,True,True,True,True
+Contracts (unmatured) must count.,Contracts (foreign) must not count.,True,True,True,True,True,True
+Contracts (unmatured) must count.,Contracts (matured) must not count.,False,False,False,False,False,True
+Contracts (unmatured) must count.,Contracts (supplier-confirmed) must not count.,True,True,True,True,True,True
+Contracts (unmatured) must count.,Contracts (unconfirmed) must not count.,True,True,True,True,True,True
+Contracts (unmatured) must count.,Contracts (unmatured) must not count.,True,True,True,True,True,True

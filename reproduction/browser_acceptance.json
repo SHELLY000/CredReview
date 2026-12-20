@@ -30,38 +30,73 @@
   ],
   "assessment_revision": "dismissal preserved the original and separate confirmation updated it",
   "uncaught_errors": [],
-  "registration_retry": {
-    "old": 24,
-    "current": 28,
+  "version": "0.3.13",
+  "applicant_order_runs": [
+    {
+      "order": [
+        "LC-021",
+        "LC-018",
+        "LC-012"
+      ],
+      "references": {
+        "LC-012": "REF-002",
+        "LC-018": "REF-003",
+        "LC-021": "REF-001"
+      },
+      "events": 77,
+      "head": "173da02b0e78356de9f5b29a6a8ed6fd146ed63bf1030481ffcb4570b10c7e79"
+    },
+    {
+      "order": [
+        "LC-018",
+        "LC-012",
+        "LC-021"
+      ],
+      "references": {
+        "LC-012": "REF-002",
+        "LC-018": "REF-003",
+        "LC-021": "REF-001"
+      },
+      "events": 77,
+      "head": "0b287cb12010d45bccfeb329d3163cfd84fe7029d484bd5b989575ea10746767"
+    }
+  ],
+  "publication_retry": {
+    "seen": 27,
+    "latest": 29,
     "responses": [
+      200,
       409,
       200
     ]
   },
-  "oversight": {
-    "publications": 4,
-    "opinions": 9,
-    "objection_after_two_approvals": true,
-    "republished_and_reapproved": true,
-    "ledger_events": 73
+  "registration_retry": {
+    "notices": [
+      26,
+      30
+    ],
+    "responses": [
+      409,
+      200
+    ],
+    "release": 33
   },
+  "manual_edit": "Failed build, explicit restore, failed rebuild, manual entry and publication",
   "offline_demo": {
     "languages": [
       "en",
       "zh"
     ],
-    "matched_cases_per_language": 8,
-    "mispaired_ledger_detected_in_both_languages": true,
-    "notice_comparison": {
-      "languages": [
-        "en",
-        "zh"
-      ],
-      "viewport_width": 390,
-      "results": [
-        409,
-        200
-      ]
-    }
+    "cases": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "stances": [
+      "rank",
+      "deny"
+    ],
+    "mobile_width": 390
   }
 }

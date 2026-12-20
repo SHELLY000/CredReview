@@ -1,0 +1,948 @@
+{
+  "format": "credreview-evidence-v1",
+  "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+  "events": [
+    {
+      "actor": "admin",
+      "batch": null,
+      "commitment": "3e6c4a5e0f3a1a1c8145903cd1bf0d74c21704dc55c7a37e2430d735fd4078d1",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "8be38bf094f0c6aebf61f3f0a5326b39",
+      "payload": {
+        "role": "admin",
+        "username": "admin"
+      },
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scope": "c1320c8467e9182905235d768b9ae4099d4225330d2c71157a86589ef448eac1",
+      "seq": 1,
+      "timestamp": "2026-12-20T06:05:09.430+00:00",
+      "type": "user_created",
+      "v": 2,
+      "hash": "fbae138ddf3368157f2c546aeae5410b0bee26e1102a884c2adc47719876004f"
+    },
+    {
+      "actor": "admin",
+      "batch": null,
+      "commitment": "31289bae0ff0c73d389a2c21db3d20f3886076e1cd01d746d57c8c1cdb3247ea",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "48e90fadafd42970e8eccce57ffbd887",
+      "payload": {
+        "role": "analyst",
+        "username": "analyst"
+      },
+      "prev": "fbae138ddf3368157f2c546aeae5410b0bee26e1102a884c2adc47719876004f",
+      "scope": "e34db8eb04be14758f7d5e6bd5a67ce7ef08900431b84f855a65d8e33156ad38",
+      "seq": 2,
+      "timestamp": "2026-12-20T06:05:09.467+00:00",
+      "type": "user_created",
+      "v": 2,
+      "hash": "73d20a10bd07046fd28b78e104dab42c3b74ac4f33964520405e7b8bc35eb114"
+    },
+    {
+      "actor": "admin",
+      "batch": null,
+      "commitment": "d1142e76a49bb852efc48a6e7599e33997b8864b901ed5349639a18b5b02fb0c",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "787cc156a33f24b099148138a50fa08e",
+      "payload": {
+        "role": "auditor",
+        "username": "audit1"
+      },
+      "prev": "73d20a10bd07046fd28b78e104dab42c3b74ac4f33964520405e7b8bc35eb114",
+      "scope": "36729338e5da4ed67e79fbeed57a23eff26fa540b9ee8cda953b0d490216fe76",
+      "seq": 3,
+      "timestamp": "2026-12-20T06:05:09.503+00:00",
+      "type": "user_created",
+      "v": 2,
+      "hash": "c049c8890952b9036e503c672dbf88a12588e789798df3dfb665ba9cadee706e"
+    },
+    {
+      "actor": "admin",
+      "batch": null,
+      "commitment": "558cd3ac39fbbb05fe1bd8c6d28374e701227bec7fcfc0983dd15d6422e4d479",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "734a340620d6cad6bdbfbc415e627bbf",
+      "payload": {
+        "role": "auditor",
+        "username": "audit2"
+      },
+      "prev": "c049c8890952b9036e503c672dbf88a12588e789798df3dfb665ba9cadee706e",
+      "scope": "32eab6ecc90c379bb5002e574c4c1a213b50538cc2ab79b6cfcd09f565751bd5",
+      "seq": 4,
+      "timestamp": "2026-12-20T06:05:09.537+00:00",
+      "type": "user_created",
+      "v": 2,
+      "hash": "e444eb0b016957222d7a19ea0725d2db14ea7b8454c799cf828ac8394d965c23"
+    },
+    {
+      "actor": "admin",
+      "batch": null,
+      "commitment": "14b2f81be1a62bd22ef57d9e9ec20816d3f6fbf6936ebaa924b7f04b8e331d59",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "b1b018056481de542b81940674d4de3e",
+      "payload": {
+        "role": "reviewer",
+        "username": "reviewer1"
+      },
+      "prev": "e444eb0b016957222d7a19ea0725d2db14ea7b8454c799cf828ac8394d965c23",
+      "scope": "f859c9a58404ced60dc12b32dfcb21004435963903a34bfe57574d6e4a5ae731",
+      "seq": 5,
+      "timestamp": "2026-12-20T06:05:09.569+00:00",
+      "type": "user_created",
+      "v": 2,
+      "hash": "84ad6fce4c2dc9626fd6230514fe85e4924109cd565335370a6e3e3732a7009e"
+    },
+    {
+      "actor": "admin",
+      "batch": null,
+      "commitment": "60061d7cca5c772bb9e155043a1f2e2ded27f5539055f503734f6192a7d5a516",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "18eeb7fa52c5baf19bc105e56f1939c2",
+      "payload": {
+        "role": "reviewer",
+        "username": "reviewer2"
+      },
+      "prev": "84ad6fce4c2dc9626fd6230514fe85e4924109cd565335370a6e3e3732a7009e",
+      "scope": "93f7fd92f09b765f6dafd45d627127b7f007d905e228607ac197ea9568bb208b",
+      "seq": 6,
+      "timestamp": "2026-12-20T06:05:09.601+00:00",
+      "type": "user_created",
+      "v": 2,
+      "hash": "0bca89333e764052c76c6630ccff2d806823eb6f0cd1e6161644c1fa52f2ce72"
+    },
+    {
+      "actor": "admin",
+      "batch": null,
+      "commitment": "a4ecbff6d4d8b1fdaab7543e06c857964893509bdf3a016a80d0fcc84d217a84",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "1f95bb8bcc584b306672d1b268a9a8cf",
+      "payload": {
+        "role": "reviewer",
+        "username": "reviewer3"
+      },
+      "prev": "0bca89333e764052c76c6630ccff2d806823eb6f0cd1e6161644c1fa52f2ce72",
+      "scope": "66dbd90a5db98fe9bdd7983f73b0e30734d1fcd8a507214d5f3c21681db2f5ab",
+      "seq": 7,
+      "timestamp": "2026-12-20T06:05:09.640+00:00",
+      "type": "user_created",
+      "v": 2,
+      "hash": "8255ad820fe8e00823ffc33a4f443a0df53adf6cd6c1c491a5859ae1e87a12dc"
+    },
+    {
+      "actor": "admin",
+      "batch": null,
+      "commitment": "b9868ae4ab866f9160c73ccf051b29bab03508a8b8460d8dd9a0118a0aceaa2f",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "8b652f447257b3456330eb146fe37f4b",
+      "payload": {
+        "role": "reviewer",
+        "username": "reviewer4"
+      },
+      "prev": "8255ad820fe8e00823ffc33a4f443a0df53adf6cd6c1c491a5859ae1e87a12dc",
+      "scope": "aceb06253b3b4c1d1fc189593e23de4d16a8d7d63d2c908abe88503cba013de9",
+      "seq": 8,
+      "timestamp": "2026-12-20T06:05:09.677+00:00",
+      "type": "user_created",
+      "v": 2,
+      "hash": "049cfb0354868edd543812100ed7ee0d71f74b28b276151f3f327d47eb27d1a8"
+    },
+    {
+      "actor": "admin",
+      "batch": null,
+      "commitment": "7ae7e3d7c2132c322a49d53bfa20c0e276a737799b3569a8df3bf1f445e9dbe5",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "236df919b79c26865105476d62669406",
+      "payload": {
+        "role": "reviewer",
+        "username": "reviewer5"
+      },
+      "prev": "049cfb0354868edd543812100ed7ee0d71f74b28b276151f3f327d47eb27d1a8",
+      "scope": "ce9982904a03416e49ff7291f14c9ead1396548734dc7bebb1e808699da12e4c",
+      "seq": 9,
+      "timestamp": "2026-12-20T06:05:09.712+00:00",
+      "type": "user_created",
+      "v": 2,
+      "hash": "ddb1ffd7878c7b0289c68220d131bd27dbcb639a95d378114ae0028475024c3f"
+    },
+    {
+      "actor": "admin",
+      "batch": null,
+      "commitment": "f71cd2c68b4be9e48603302e3aa78951db1a40537e1089d5644ddcc5d77aa85b",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "2e7fc10c2dd87955eff9af6f5f275b61",
+      "payload": {
+        "role": "auditor",
+        "username": "audit3"
+      },
+      "prev": "ddb1ffd7878c7b0289c68220d131bd27dbcb639a95d378114ae0028475024c3f",
+      "scope": "953adc25c87a410f081ec51c7afd116571e3ca1be3e2aeb6252a57d336ff84c3",
+      "seq": 10,
+      "timestamp": "2026-12-20T06:05:09.750+00:00",
+      "type": "user_created",
+      "v": 2,
+      "hash": "cf515f06bd35ee005c7686b236f130665d3412e81b4f27df8f796d4f5e90530e"
+    },
+    {
+      "actor": "admin",
+      "batch": null,
+      "commitment": "1b3f91f89cf1a2c7e058ab4036d721aab4720014b515e518ac61b434ff3e703f",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "2194c46109b42bf383d5ed1ca85ad808",
+      "payload": {
+        "role": "auditor",
+        "username": "audit4"
+      },
+      "prev": "cf515f06bd35ee005c7686b236f130665d3412e81b4f27df8f796d4f5e90530e",
+      "scope": "cbcf46b4c0a8aac5855fc36399361317b1fc4c72f22403ca7d30ba211ca83109",
+      "seq": 11,
+      "timestamp": "2026-12-20T06:05:09.786+00:00",
+      "type": "user_created",
+      "v": 2,
+      "hash": "897492ccb8c0d937db934abc6ed12447823ddc03c92fe2be9ef27d99a56a950b"
+    },
+    {
+      "actor": "admin",
+      "batch": null,
+      "commitment": "e6b01520060f732e7b460e85d834ffce8719861eb6e6d20454fafb19a74ca08b",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "3652dd3e760370e2d64d6b672e8cadd0",
+      "payload": {
+        "role": "supervisor",
+        "username": "oversight1"
+      },
+      "prev": "897492ccb8c0d937db934abc6ed12447823ddc03c92fe2be9ef27d99a56a950b",
+      "scope": "486cef22a61bf641578414d1d1d98212c507733115dc6c6b26eddce5fdc62a63",
+      "seq": 12,
+      "timestamp": "2026-12-20T06:05:09.821+00:00",
+      "type": "user_created",
+      "v": 2,
+      "hash": "6183f73d9cbc2e73b6662053ed0644ce91350496012b8e764487f09408750871"
+    },
+    {
+      "actor": "admin",
+      "batch": null,
+      "commitment": "1b547a989b9fc2978d5d9e86a33f5a38d066fe213fd0f3c7640ef03afb593ef7",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "5176520c4cdbbec8eae534856c4d4f3a",
+      "payload": {
+        "role": "supervisor",
+        "username": "oversight2"
+      },
+      "prev": "6183f73d9cbc2e73b6662053ed0644ce91350496012b8e764487f09408750871",
+      "scope": "910677d6f5dec7b691879e1cc1e72b2abeb3062a121bf1228ac25e9ea5b6781c",
+      "seq": 13,
+      "timestamp": "2026-12-20T06:05:09.859+00:00",
+      "type": "user_created",
+      "v": 2,
+      "hash": "52e173669ba6896a1d21f637862d2824a9f876085f263a5dc2c8ec7981914bb2"
+    },
+    {
+      "actor": "analyst",
+      "batch": "A",
+      "commitment": "f8e908de7aa773b84c57715433a91585bc3046baa64c8c25aff6903285ac1948",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "f4f0927682429153f25bd6d8bb6d1856",
+      "payload": {
+        "baseline": [
+          "LC-018"
+        ],
+        "budget_minor": 12000000,
+        "candidates": [
+          {
+            "amount_minor": 15000000,
+            "eligible": true,
+            "id": "LC-021",
+            "score": 2100,
+            "source": "DEMO-CASHFLOW-021"
+          },
+          {
+            "amount_minor": 10000000,
+            "eligible": true,
+            "id": "LC-018",
+            "score": 1800,
+            "source": "DEMO-CASHFLOW-018"
+          },
+          {
+            "amount_minor": 9000000,
+            "eligible": true,
+            "id": "LC-012",
+            "score": 1200,
+            "source": "DEMO-CASHFLOW-012"
+          }
+        ],
+        "currency": "CNY",
+        "data_class": "synthetic",
+        "domain": "working-capital",
+        "method": "slot-1-v2",
+        "mode": "equal",
+        "policy": "TRAINING-CREDIT-RANK-v1",
+        "public_review": 10,
+        "registration_checks": true,
+        "reviewers": [
+          "reviewer1",
+          "reviewer2",
+          "reviewer3"
+        ],
+        "scope_token": "42f67d5764adc0c9f65e93b88767d628cdab9e5afbab994449fd30c297dc9df3",
+        "separate_duties": true,
+        "standards": [],
+        "submission_checks": 1,
+        "tally_rule": "all-responses-valid-votes-v1",
+        "title": "Seasonal",
+        "weight_formula": "merit-v3",
+        "weights": {
+          "reviewer1": {
+            "effective": "1",
+            "mean": null,
+            "n": 0,
+            "restricted": false,
+            "weight": "1"
+          },
+          "reviewer2": {
+            "effective": "1",
+            "mean": null,
+            "n": 0,
+            "restricted": false,
+            "weight": "1"
+          },
+          "reviewer3": {
+            "effective": "1",
+            "mean": null,
+            "n": 0,
+            "restricted": false,
+            "weight": "1"
+          }
+        }
+      },
+      "prev": "52e173669ba6896a1d21f637862d2824a9f876085f263a5dc2c8ec7981914bb2",
+      "scope": "27b9bf3541bea844d75cba7933a60aa89a566acfcaa2819365dd8da8e0dc2617",
+      "seq": 14,
+      "timestamp": "2026-12-20T06:05:09.865+00:00",
+      "type": "batch_opened",
+      "v": 2,
+      "hash": "f4ea071e5078e5bfa2a4105fc50fdf9dbdb165115230f9a1f2aa6cbdad52ee8d"
+    },
+    {
+      "actor": "reviewer1",
+      "batch": "A",
+      "commitment": "630425cc9bb46e1fd589b7d27989bac94f58635e7723def461cfe483e1098cd1",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "54d6f115377dac93983f2abb7fa457f7",
+      "payload": {
+        "candidate": "LC-012",
+        "exception": true,
+        "reason": "Confirmed seasonal receipts.",
+        "reference": "CONTRACT-7",
+        "supersedes": null
+      },
+      "prev": "f4ea071e5078e5bfa2a4105fc50fdf9dbdb165115230f9a1f2aa6cbdad52ee8d",
+      "scope": "b2d3fdc1dcf9741f1009b0f55efcfcdfee4dd413e369571a02f130c2f7d7c393",
+      "seq": 15,
+      "timestamp": "2026-12-20T06:05:09.865+00:00",
+      "type": "ballot",
+      "v": 2,
+      "hash": "7f21634b925e9b88333fec0c3c572bb2d1cfa8f4f9df4ef2be99ca869e3ea400"
+    },
+    {
+      "actor": "reviewer2",
+      "batch": "A",
+      "commitment": "a46e256f7476c3571fce20b23e174fc062c753958edeb8d8aea5e0612473aa8c",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "b4efc636f146e2625480783e4d673a7e",
+      "payload": {
+        "candidate": "LC-012",
+        "exception": true,
+        "reason": "Confirmed seasonal receipts.",
+        "reference": "CONTRACT-7",
+        "supersedes": null
+      },
+      "prev": "7f21634b925e9b88333fec0c3c572bb2d1cfa8f4f9df4ef2be99ca869e3ea400",
+      "scope": "f3f1054792c9b5d782b86483be27a001c6aa9325c83298c6b9bb08183302bb48",
+      "seq": 16,
+      "timestamp": "2026-12-20T06:05:09.866+00:00",
+      "type": "ballot",
+      "v": 2,
+      "hash": "7ca79880eabdfb9215bb7603a35e9c1f0defb4b6cbae8b2370af8f6ff8765f80"
+    },
+    {
+      "actor": "reviewer3",
+      "batch": "A",
+      "commitment": "df5704a758e15b373b18cdb40d3caf42926893ac3de4b1fa5c23ff688e6983c2",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "ab1b925064712e4871aa5c38adce8f47",
+      "payload": {
+        "candidate": "LC-018",
+        "exception": false,
+        "reason": "Confirmed seasonal receipts.",
+        "reference": "CONTRACT-7",
+        "supersedes": null
+      },
+      "prev": "7ca79880eabdfb9215bb7603a35e9c1f0defb4b6cbae8b2370af8f6ff8765f80",
+      "scope": "1b6a6a5962695e061c5a8058d3b98458229aa1757b1564d1716d1182f9392549",
+      "seq": 17,
+      "timestamp": "2026-12-20T06:05:09.866+00:00",
+      "type": "ballot",
+      "v": 2,
+      "hash": "888db7cc2e23bc6abd882f2a763c340c2329545f1a389521c148382bf6452d42"
+    },
+    {
+      "actor": "analyst",
+      "batch": "A",
+      "commitment": "5ee2b42ce55eb704bdfd125c8eaa6c14d5bc269b619181b143f6dc268744aa11",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "66ff2b9d0e6877d59e1e19a4ca47d450",
+      "payload": {
+        "adaptive": {
+          "candidate": "LC-012",
+          "leaders": [
+            "LC-012"
+          ],
+          "scores": {
+            "LC-012": "2",
+            "LC-018": "1"
+          }
+        },
+        "equal": {
+          "candidate": "LC-012",
+          "leaders": [
+            "LC-012"
+          ],
+          "scores": {
+            "LC-012": "2",
+            "LC-018": "1"
+          }
+        },
+        "mode": "equal",
+        "proposed": "LC-012"
+      },
+      "prev": "888db7cc2e23bc6abd882f2a763c340c2329545f1a389521c148382bf6452d42",
+      "scope": "6908ae3bda6fc3a6d94b70d0398f80694e2617cd93a8f3ec665f4975306c8c3d",
+      "seq": 18,
+      "timestamp": "2026-12-20T06:05:09.867+00:00",
+      "type": "tallied",
+      "v": 2,
+      "hash": "2bc4a57d0e7cb253e3fda4ed2476d3e0715eea2813b348c3e76655855cdb2e91"
+    },
+    {
+      "actor": "audit1",
+      "batch": "A",
+      "commitment": "68d6f6ddd4ab571ffa58dde08062af536ad404d74eb93e2b96e36628010ec9da",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "bc88ab331401bab188c5df75bf1e565b",
+      "payload": {
+        "action": "correct",
+        "candidate": "LC-018",
+        "reason": "Confirmed seasonal receipts.",
+        "reference": "CONTRACT-7"
+      },
+      "prev": "2bc4a57d0e7cb253e3fda4ed2476d3e0715eea2813b348c3e76655855cdb2e91",
+      "scope": "239aac84c41035e1a3450058836a014b48163679dc40e782ead494ed08f11d65",
+      "seq": 19,
+      "timestamp": "2026-12-20T06:05:09.867+00:00",
+      "type": "authorised",
+      "v": 2,
+      "hash": "25f624f8c36c6a407843b034ed7b9a238a58f2e46b8a5f528d2859660c757ed9"
+    },
+    {
+      "actor": "analyst",
+      "batch": "A",
+      "commitment": "902e00865b31d9405eccec73de9b092482fbac843667802d57a1113cf690fbf4",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "d02fa1076522a3d82c3b914565fb7337",
+      "payload": {
+        "active_required": true,
+        "authorisation": 19,
+        "candidate": "LC-018",
+        "reference": "R0"
+      },
+      "prev": "25f624f8c36c6a407843b034ed7b9a238a58f2e46b8a5f528d2859660c757ed9",
+      "scope": "324e7645a59ff4280d63cd527b73bb1b6045c13f4edfea31ec7bdfb1acb35de2",
+      "seq": 20,
+      "timestamp": "2026-12-20T06:05:09.869+00:00",
+      "type": "released",
+      "v": 2,
+      "hash": "a9ab53872851f0b36d37986363c0b134d5c55b93a543a2c1d7173164616ad18d"
+    },
+    {
+      "actor": "analyst",
+      "batch": "A",
+      "commitment": "d97d7d607cf1b5d160dcb57a3d8a4bfdf069c97775720884b5fc8115b32aaf21",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "639d57f156440e3f562499046431d33f",
+      "payload": {
+        "base": 20,
+        "clause": "Documents must not be filed.",
+        "kind": "policy",
+        "old_clause": null,
+        "operation": "add",
+        "policy": "RANK-v2",
+        "reason": "Confirmed seasonal receipts.",
+        "reference": "CONTRACT-7",
+        "replaces": null,
+        "topic": "Unanticipated receipts"
+      },
+      "prev": "a9ab53872851f0b36d37986363c0b134d5c55b93a543a2c1d7173164616ad18d",
+      "scope": "dc7734ad37c0cab20e8b13365c8884d1cfce91b9e463a3e0b57430664806efa5",
+      "seq": 21,
+      "timestamp": "2026-12-20T06:05:09.874+00:00",
+      "type": "revision_proposed",
+      "v": 2,
+      "hash": "6b845c764dc3fcc243ab559dc952dc1d6e44df3f52aaff4001fe7b26b821d6e3"
+    },
+    {
+      "actor": "audit2",
+      "batch": "A",
+      "commitment": "044b8616a0b1802bddb013ed24de01b5460cea2d4d7153f1696c0b8f5dea7675",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "5273ebdc9fd0ddf90cbbf96de1b6cdc2",
+      "payload": {
+        "approve": true,
+        "candidate": null,
+        "kind": "policy",
+        "proposal": 21,
+        "reason": "Confirmed seasonal receipts.",
+        "reference": "CONTRACT-7"
+      },
+      "prev": "6b845c764dc3fcc243ab559dc952dc1d6e44df3f52aaff4001fe7b26b821d6e3",
+      "scope": "5e6583800fdf7908b8cab227219745073cf490e14c6c01633ae71cca6eeea345",
+      "seq": 22,
+      "timestamp": "2026-12-20T06:05:09.898+00:00",
+      "type": "revision_reviewed",
+      "v": 2,
+      "hash": "371bbf2a43212e2c7d6a4eaec61e25e6e253b968c8e218b7b552c8379040de7a"
+    },
+    {
+      "actor": "analyst",
+      "batch": "A",
+      "commitment": "fd21ebc557b240894db2f9ab202db31e9b28a995927438f6cc1f7aa87d1043f7",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "68cf7c2c69643c8278a051e17e374e6a",
+      "payload": {
+        "authority": 22,
+        "candidate": null,
+        "checks": {
+          "LC-012": {
+            "finding": "Source compared with buyer invoice",
+            "locator": "Invoice row LC-012",
+            "reference": "DOC-LC-012"
+          },
+          "LC-018": {
+            "finding": "Source compared with buyer invoice",
+            "locator": "Invoice row LC-018",
+            "reference": "DOC-LC-018"
+          },
+          "LC-021": {
+            "finding": "Source compared with buyer invoice",
+            "locator": "Invoice row LC-021",
+            "reference": "DOC-LC-021"
+          }
+        },
+        "clause": "Documents must not be filed.",
+        "compatibility": {},
+        "kind": "policy",
+        "limit_required": false,
+        "limited": false,
+        "minutes": 0,
+        "operation": "add",
+        "previous": null,
+        "rationale": "Use the same evidence standard across the shortlist.",
+        "reading": {
+          "action": "file",
+          "additional": [],
+          "amount": "",
+          "direction": "deny",
+          "kind": "evidence",
+          "operator": "",
+          "scope": "all",
+          "split_required": false,
+          "subject": "documents"
+        },
+        "replaces": null,
+        "responding_to": null,
+        "review_protocol": 10,
+        "scope_ids": [],
+        "seen_opinion": 0
+      },
+      "prev": "371bbf2a43212e2c7d6a4eaec61e25e6e253b968c8e218b7b552c8379040de7a",
+      "scope": "bb83bba8eedd032cb3b53cd43f2fd7f105fe865c621c2eb2c29eaf123fc850bb",
+      "seq": 23,
+      "timestamp": "2026-12-20T06:05:09.904+00:00",
+      "type": "rule_published",
+      "v": 2,
+      "hash": "9377c74e0d1c9e1def35cff1a85062a0f19d48a15d7ff180a9be78529a781902"
+    },
+    {
+      "actor": "oversight1",
+      "batch": "A",
+      "commitment": "99fe3cec7afdba61763a7124d869551ad0295ef08ae22a6cc293e9a8535bcaac",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "974d37a6d77b26ef18dbee77d9cd3a72",
+      "payload": {
+        "authority": 22,
+        "candidate": null,
+        "comment": "Compared the two instructions and reviewed scope.",
+        "compatibility": {},
+        "draft_hash": "9377c74e0d1c9e1def35cff1a85062a0f19d48a15d7ff180a9be78529a781902",
+        "kind": "policy",
+        "notice": 23,
+        "opinion": "approve"
+      },
+      "prev": "9377c74e0d1c9e1def35cff1a85062a0f19d48a15d7ff180a9be78529a781902",
+      "scope": "b72fd218a65e4dba4cfeec29366bbe7ca18696e9983e0c8b497127ae0e9fd78a",
+      "seq": 24,
+      "timestamp": "2026-12-20T06:05:09.924+00:00",
+      "type": "rule_opinion",
+      "v": 2,
+      "hash": "8828f48e2d39d72919bb5c2e94268b29863f42e256472cef2fc68352b930be8d"
+    },
+    {
+      "actor": "oversight2",
+      "batch": "A",
+      "commitment": "e81c33f6cd0b519ca56c43c9414d2ff5909f9bf3a8e2c29938639732f4bda4cf",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "192ff2e009d5bb9cf5ee48bbc93d55fe",
+      "payload": {
+        "authority": 22,
+        "candidate": null,
+        "comment": "Compared the two instructions and reviewed scope.",
+        "compatibility": {},
+        "draft_hash": "9377c74e0d1c9e1def35cff1a85062a0f19d48a15d7ff180a9be78529a781902",
+        "kind": "policy",
+        "notice": 23,
+        "opinion": "approve"
+      },
+      "prev": "8828f48e2d39d72919bb5c2e94268b29863f42e256472cef2fc68352b930be8d",
+      "scope": "bead6ad13d8e4923c9cfa91eb40a97c3bf3e08cab7e1739268cf4eb2524b620c",
+      "seq": 25,
+      "timestamp": "2026-12-20T06:05:09.927+00:00",
+      "type": "rule_opinion",
+      "v": 2,
+      "hash": "b0d204dda9b0a7682e47f23905cb7ce53d70c3cfd50010acff91c303e3fd73b5"
+    },
+    {
+      "actor": "analyst",
+      "batch": "A",
+      "commitment": "afbc9e4e3dd1de17a7d98d0292d3b323c482dde277fb1561c89c84b179718f40",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "1bdb8b13d9db11fd7be916d904b19baa",
+      "payload": {
+        "active_required": true,
+        "authorisation": 22,
+        "candidate": null,
+        "kind": "policy",
+        "mandate": 25,
+        "proposal": 21,
+        "reference": "R1",
+        "rule_hash": "9377c74e0d1c9e1def35cff1a85062a0f19d48a15d7ff180a9be78529a781902",
+        "rule_id": 23
+      },
+      "prev": "b0d204dda9b0a7682e47f23905cb7ce53d70c3cfd50010acff91c303e3fd73b5",
+      "scope": "876421d2549a0277a6e135d81c48b45ee2033727c01458071b3a422885570859",
+      "seq": 26,
+      "timestamp": "2026-12-20T06:05:09.930+00:00",
+      "type": "revision_registered",
+      "v": 2,
+      "hash": "6d982398fcb80da398e3e18816c3fa3e9d7afd021d1df58f07aa7c5920f7356d"
+    },
+    {
+      "actor": "analyst",
+      "batch": "B",
+      "commitment": "995a2682d59b05510eac1eae3a7110f49e81613d7a5238131a235dde242648f9",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "cfb9f93538f2456fbf913cd0b3c11f1e",
+      "payload": {
+        "baseline": [
+          "LC-018"
+        ],
+        "budget_minor": 12000000,
+        "candidates": [
+          {
+            "amount_minor": 15000000,
+            "eligible": true,
+            "id": "LC-021",
+            "score": 2100,
+            "source": "DEMO-CASHFLOW-021"
+          },
+          {
+            "amount_minor": 10000000,
+            "eligible": true,
+            "id": "LC-018",
+            "score": 1800,
+            "source": "DEMO-CASHFLOW-018"
+          },
+          {
+            "amount_minor": 9000000,
+            "eligible": true,
+            "id": "LC-012",
+            "score": 1200,
+            "source": "DEMO-CASHFLOW-012"
+          }
+        ],
+        "currency": "CNY",
+        "data_class": "synthetic",
+        "domain": "working-capital",
+        "method": "slot-1-v2",
+        "mode": "equal",
+        "policy": "RANK-v2",
+        "policy_revision": {
+          "clause": "Documents must not be filed.",
+          "previous": "TRAINING-CREDIT-RANK-v1",
+          "registration": 26,
+          "source": "6d982398fcb80da398e3e18816c3fa3e9d7afd021d1df58f07aa7c5920f7356d"
+        },
+        "public_review": 10,
+        "registration_checks": true,
+        "reviewers": [
+          "reviewer1",
+          "reviewer2",
+          "reviewer3"
+        ],
+        "scope_token": "05a8e9390fede6e8ea8b5685bad5707a921203207c65b887ca5f0ac6d77d3c9d",
+        "separate_duties": true,
+        "standards": [
+          {
+            "clause": "Documents must not be filed.",
+            "id": 23,
+            "registered": 26
+          }
+        ],
+        "submission_checks": 1,
+        "tally_rule": "all-responses-valid-votes-v1",
+        "title": "Seasonal",
+        "weight_formula": "merit-v3",
+        "weights": {
+          "reviewer1": {
+            "effective": "1",
+            "mean": null,
+            "n": 0,
+            "restricted": false,
+            "weight": "1"
+          },
+          "reviewer2": {
+            "effective": "1",
+            "mean": null,
+            "n": 0,
+            "restricted": false,
+            "weight": "1"
+          },
+          "reviewer3": {
+            "effective": "1",
+            "mean": null,
+            "n": 0,
+            "restricted": false,
+            "weight": "1"
+          }
+        }
+      },
+      "prev": "6d982398fcb80da398e3e18816c3fa3e9d7afd021d1df58f07aa7c5920f7356d",
+      "scope": "48956bec2bd04c4984127a579002555f240c7aa456de862f1ed50d09a63029c6",
+      "seq": 27,
+      "timestamp": "2026-12-20T06:05:09.932+00:00",
+      "type": "batch_opened",
+      "v": 2,
+      "hash": "5e0f43f299e2fe888a08138f9de10385cff3d55d1c062a25a11a0421dfc9506d"
+    },
+    {
+      "actor": "reviewer1",
+      "batch": "B",
+      "commitment": "78cd12dc120b838aa9aa1394dca2469b4c74b8fea01d6cd14bceb0910718bdda",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "283309d89d30f9f75b67eba5fb707902",
+      "payload": {
+        "candidate": "LC-012",
+        "exception": true,
+        "reason": "Confirmed seasonal receipts.",
+        "reference": "CONTRACT-7",
+        "supersedes": null
+      },
+      "prev": "5e0f43f299e2fe888a08138f9de10385cff3d55d1c062a25a11a0421dfc9506d",
+      "scope": "e632d80df397cf1b434417ac61cec96eab482bfe225c6bd3152624181e38aa50",
+      "seq": 28,
+      "timestamp": "2026-12-20T06:05:09.933+00:00",
+      "type": "ballot",
+      "v": 2,
+      "hash": "5fdaea58a30ba51656e3946d2757949a526c9f41ecb7e7016bf6038025d83d65"
+    },
+    {
+      "actor": "reviewer2",
+      "batch": "B",
+      "commitment": "e0d018ad14f40578a05f37021a09a41210a1d2993102b6edf22168f4673dfaa4",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "79f4410d3f358d36161794fc9d102634",
+      "payload": {
+        "candidate": "LC-012",
+        "exception": true,
+        "reason": "Confirmed seasonal receipts.",
+        "reference": "CONTRACT-7",
+        "supersedes": null
+      },
+      "prev": "5fdaea58a30ba51656e3946d2757949a526c9f41ecb7e7016bf6038025d83d65",
+      "scope": "b86835bbb4636fdc3e44879cb225924eccb042b25db82ea208c038543424c7fc",
+      "seq": 29,
+      "timestamp": "2026-12-20T06:05:09.933+00:00",
+      "type": "ballot",
+      "v": 2,
+      "hash": "bd4add5704edf070898813755d6585eb3cdf3ac6abe82e4b3dce7e28346e0e7f"
+    },
+    {
+      "actor": "reviewer3",
+      "batch": "B",
+      "commitment": "e2a0d0b8a06aff05c63374813930ff66def4cf51d2a6e753230f878de39cc704",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "82103f5eb1b151ca95bd2c98a2fbae01",
+      "payload": {
+        "candidate": "LC-018",
+        "exception": false,
+        "reason": "Confirmed seasonal receipts.",
+        "reference": "CONTRACT-7",
+        "supersedes": null
+      },
+      "prev": "bd4add5704edf070898813755d6585eb3cdf3ac6abe82e4b3dce7e28346e0e7f",
+      "scope": "3306c473d6a378fa70c9ea24afb41cd4302a50e816237119694f084ee2b6c4d2",
+      "seq": 30,
+      "timestamp": "2026-12-20T06:05:09.933+00:00",
+      "type": "ballot",
+      "v": 2,
+      "hash": "cf85870375b7e32401f8bdfd953ee5f48d93783fd438490a8f08f6090c795320"
+    },
+    {
+      "actor": "analyst",
+      "batch": "B",
+      "commitment": "591f095bce424d33ae574ff30b8a2cd96427b28e5cae20a89fd1058fef4b09d0",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "b81c86e22dc17d84971d252c6d32a8d6",
+      "payload": {
+        "adaptive": {
+          "candidate": "LC-012",
+          "leaders": [
+            "LC-012"
+          ],
+          "scores": {
+            "LC-012": "2",
+            "LC-018": "1"
+          }
+        },
+        "equal": {
+          "candidate": "LC-012",
+          "leaders": [
+            "LC-012"
+          ],
+          "scores": {
+            "LC-012": "2",
+            "LC-018": "1"
+          }
+        },
+        "mode": "equal",
+        "proposed": "LC-012"
+      },
+      "prev": "cf85870375b7e32401f8bdfd953ee5f48d93783fd438490a8f08f6090c795320",
+      "scope": "c2fc66264bc245851ec7dc42bb982714bc7e3b9a6bcd993fe4568a8f46cc45af",
+      "seq": 31,
+      "timestamp": "2026-12-20T06:05:09.934+00:00",
+      "type": "tallied",
+      "v": 2,
+      "hash": "68dfdfd62ec55d7b154a39842065181d3133035a652b7322ae85a6f78401df78"
+    },
+    {
+      "actor": "audit1",
+      "batch": "B",
+      "commitment": "ac0c08b221249f4af10a7053b02f8021243d682a9aefaef3d1964d0283e6405f",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "d177179d3a8492a6d8c98a519b768afd",
+      "payload": {
+        "action": "correct",
+        "candidate": "LC-018",
+        "reason": "Confirmed seasonal receipts.",
+        "reference": "CONTRACT-7"
+      },
+      "prev": "68dfdfd62ec55d7b154a39842065181d3133035a652b7322ae85a6f78401df78",
+      "scope": "757237422ec10ecdf89ea10a3c9211642fb346d81ff1c606bf662beeedc9502c",
+      "seq": 32,
+      "timestamp": "2026-12-20T06:05:09.934+00:00",
+      "type": "authorised",
+      "v": 2,
+      "hash": "f1a0fca7d199d89c5914d0afe0009d802b1915c1891bf86e57436079f47f514f"
+    },
+    {
+      "actor": "analyst",
+      "batch": "B",
+      "commitment": "98bb9250186c3c395aa6c2d6631c137ad7c233c93e50644c6a2a0a9348aa7f64",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "f2e67fb1d0066eec8d019dbe8adb251a",
+      "payload": {
+        "active_required": true,
+        "authorisation": 32,
+        "candidate": "LC-018",
+        "reference": "R0",
+        "standards_checked": {
+          "LC-012": {
+            "finding": "Verified invoice against the dated receipt",
+            "locator": "Schedule LC-012",
+            "reference": "REF-LC-012"
+          },
+          "LC-018": {
+            "finding": "Verified invoice against the dated receipt",
+            "locator": "Schedule LC-018",
+            "reference": "REF-LC-018"
+          },
+          "LC-021": {
+            "finding": "Verified invoice against the dated receipt",
+            "locator": "Schedule LC-021",
+            "reference": "REF-LC-021"
+          }
+        }
+      },
+      "prev": "f1a0fca7d199d89c5914d0afe0009d802b1915c1891bf86e57436079f47f514f",
+      "scope": "aa66f31e5815ea74ba9cacf0aa8e8353b6b493b8f43334575564490686228b40",
+      "seq": 33,
+      "timestamp": "2026-12-20T06:05:09.936+00:00",
+      "type": "released",
+      "v": 2,
+      "hash": "21000bbb76e98513757340778ba99dc22060b127631b4aac550f1fab44f1674f"
+    },
+    {
+      "actor": "analyst",
+      "batch": "B",
+      "commitment": "89fc14cf900fc82e7141c8d91f617318ef0ab53419962ffba5e4d1cbed2479ee",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "73e08e866143e433597961b34a289eea",
+      "payload": {
+        "base": 33,
+        "candidate": "LC-012",
+        "kind": "decision",
+        "reason": "Confirmed seasonal receipts.",
+        "reference": "CONTRACT-7",
+        "topic": "Unanticipated receipts"
+      },
+      "prev": "21000bbb76e98513757340778ba99dc22060b127631b4aac550f1fab44f1674f",
+      "scope": "3b292203c405974370708e98cea832146ecba6b17ad24afc0f931cfcc76e38d9",
+      "seq": 34,
+      "timestamp": "2026-12-20T06:05:09.939+00:00",
+      "type": "revision_proposed",
+      "v": 2,
+      "hash": "b18fd1d4923eae01f786b02d1693544a34d9f60bd2658d8fb6d7598b5ad181bf"
+    },
+    {
+      "actor": "audit2",
+      "batch": "B",
+      "commitment": "48e98984c53ca63178aaed3af0559f9d8c088aeeda0b1c621ba4d16b50d3439c",
+      "deployment": "da4cc4c5ccb5446ab12583669d22ec4a",
+      "nonce": "596469df3a6b5a708aba571897423e60",
+      "payload": {
+        "approve": true,
+        "candidate": "LC-012",
+        "kind": "decision",
+        "proposal": 34,
+        "reason": "Confirmed seasonal receipts.",
+        "reference": "CONTRACT-7"
+      },
+      "prev": "b18fd1d4923eae01f786b02d1693544a34d9f60bd2658d8fb6d7598b5ad181bf",
+      "scope": "fba4312bda94e8c72a64908841a0d1111034613bd86598c64abeea64c0f065b2",
+      "seq": 35,
+      "timestamp": "2026-12-20T06:05:09.939+00:00",
+      "type": "revision_reviewed",
+      "v": 2,
+      "hash": "3039416bfb6846d332ac82718a5bff3a4311fab698580dbe3defdbbcde64627b"
+    }
+  ]
+}

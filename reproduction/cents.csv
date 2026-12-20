@@ -1,0 +1,842 @@
+First,Second,ConflictExpected,AddAB,OpenAB,AddBA,OpenBA,Match
+Contracts below CNY 0.01 must count.,Contracts below CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.01 must count.,Contracts below CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.01 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.01 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.01 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.01 must count.,Contracts at most CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.01 must count.,Contracts at most CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.01 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.01 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.01 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.01 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.01 must count.,Contracts exactly CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.01 must count.,Contracts exactly CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.01 must count.,Contracts exactly CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.01 must count.,Contracts exactly CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.01 must count.,Contracts exactly CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.01 must count.,Contracts exactly CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.01 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.01 must count.,Contracts at least CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.01 must count.,Contracts at least CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.01 must count.,Contracts at least CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.01 must count.,Contracts at least CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.01 must count.,Contracts at least CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.01 must count.,Contracts above CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.01 must count.,Contracts above CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.01 must count.,Contracts above CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.01 must count.,Contracts above CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.01 must count.,Contracts above CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.01 must count.,Contracts above CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.02 must count.,Contracts below CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.02 must count.,Contracts below CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.02 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.02 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.02 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.02 must count.,Contracts at most CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.02 must count.,Contracts at most CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.02 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.02 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.02 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.02 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.02 must count.,Contracts exactly CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.02 must count.,Contracts exactly CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.02 must count.,Contracts exactly CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.02 must count.,Contracts exactly CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.02 must count.,Contracts exactly CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.02 must count.,Contracts exactly CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.02 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.02 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.02 must count.,Contracts at least CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.02 must count.,Contracts at least CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.02 must count.,Contracts at least CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.02 must count.,Contracts at least CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.02 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.02 must count.,Contracts above CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.02 must count.,Contracts above CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.02 must count.,Contracts above CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.02 must count.,Contracts above CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.02 must count.,Contracts above CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.03 must count.,Contracts below CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts below CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts at most CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts at most CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts exactly CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts exactly CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts exactly CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts exactly CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.03 must count.,Contracts exactly CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.03 must count.,Contracts exactly CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.03 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts at least CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.03 must count.,Contracts at least CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.03 must count.,Contracts at least CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.03 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.03 must count.,Contracts above CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.03 must count.,Contracts above CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.03 must count.,Contracts above CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.03 must count.,Contracts above CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.04 must count.,Contracts below CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts below CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts at most CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts at most CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts exactly CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts exactly CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts exactly CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts exactly CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts exactly CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.04 must count.,Contracts exactly CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.04 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts at least CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.04 must count.,Contracts at least CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.04 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.04 must count.,Contracts above CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.04 must count.,Contracts above CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.04 must count.,Contracts above CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.05 must count.,Contracts below CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts below CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts at most CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts at most CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts exactly CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts exactly CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts exactly CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts exactly CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts exactly CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts exactly CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.05 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts at least CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts at least CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.05 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts above CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts below CNY 0.05 must count.,Contracts above CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts below CNY 0.05 must count.,Contracts above CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.00 must count.,Contracts below CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.00 must count.,Contracts below CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.00 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.00 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.00 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.00 must count.,Contracts at most CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.00 must count.,Contracts at most CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.00 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.00 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.00 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.00 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.00 must count.,Contracts exactly CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.00 must count.,Contracts exactly CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.00 must count.,Contracts exactly CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.00 must count.,Contracts exactly CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.00 must count.,Contracts exactly CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.00 must count.,Contracts exactly CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.00 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.00 must count.,Contracts at least CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.00 must count.,Contracts at least CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.00 must count.,Contracts at least CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.00 must count.,Contracts at least CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.00 must count.,Contracts at least CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.00 must count.,Contracts above CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.00 must count.,Contracts above CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.00 must count.,Contracts above CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.00 must count.,Contracts above CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.00 must count.,Contracts above CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.00 must count.,Contracts above CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.01 must count.,Contracts below CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.01 must count.,Contracts below CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.01 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.01 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.01 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.01 must count.,Contracts at most CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.01 must count.,Contracts at most CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.01 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.01 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.01 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.01 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.01 must count.,Contracts exactly CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.01 must count.,Contracts exactly CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.01 must count.,Contracts exactly CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.01 must count.,Contracts exactly CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.01 must count.,Contracts exactly CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.01 must count.,Contracts exactly CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.01 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.01 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.01 must count.,Contracts at least CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.01 must count.,Contracts at least CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.01 must count.,Contracts at least CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.01 must count.,Contracts at least CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.01 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.01 must count.,Contracts above CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.01 must count.,Contracts above CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.01 must count.,Contracts above CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.01 must count.,Contracts above CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.01 must count.,Contracts above CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.02 must count.,Contracts below CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts below CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts at most CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts at most CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts exactly CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts exactly CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts exactly CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts exactly CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.02 must count.,Contracts exactly CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.02 must count.,Contracts exactly CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.02 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts at least CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.02 must count.,Contracts at least CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.02 must count.,Contracts at least CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.02 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.02 must count.,Contracts above CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.02 must count.,Contracts above CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.02 must count.,Contracts above CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.02 must count.,Contracts above CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.03 must count.,Contracts below CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts below CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts at most CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts at most CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts exactly CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts exactly CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts exactly CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts exactly CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts exactly CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.03 must count.,Contracts exactly CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.03 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts at least CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.03 must count.,Contracts at least CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.03 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.03 must count.,Contracts above CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.03 must count.,Contracts above CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.03 must count.,Contracts above CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.04 must count.,Contracts below CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts below CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts at most CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts at most CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts exactly CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts exactly CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts exactly CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts exactly CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts exactly CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts exactly CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.04 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts at least CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts at least CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.04 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts above CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.04 must count.,Contracts above CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.04 must count.,Contracts above CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at most CNY 0.05 must count.,Contracts below CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts below CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts at most CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts at most CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts exactly CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts exactly CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts exactly CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts exactly CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts exactly CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts exactly CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts at least CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts at least CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts above CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts above CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at most CNY 0.05 must count.,Contracts above CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.00 must count.,Contracts below CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.00 must count.,Contracts below CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.00 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.00 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.00 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.00 must count.,Contracts at most CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.00 must count.,Contracts at most CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.00 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.00 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.00 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.00 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.00 must count.,Contracts exactly CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.00 must count.,Contracts exactly CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.00 must count.,Contracts exactly CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.00 must count.,Contracts exactly CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.00 must count.,Contracts exactly CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.00 must count.,Contracts exactly CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.00 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.00 must count.,Contracts at least CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.00 must count.,Contracts at least CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.00 must count.,Contracts at least CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.00 must count.,Contracts at least CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.00 must count.,Contracts at least CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.00 must count.,Contracts above CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.00 must count.,Contracts above CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.00 must count.,Contracts above CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.00 must count.,Contracts above CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.00 must count.,Contracts above CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.00 must count.,Contracts above CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.01 must count.,Contracts below CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.01 must count.,Contracts below CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.01 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.01 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.01 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.01 must count.,Contracts at most CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.01 must count.,Contracts at most CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.01 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.01 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.01 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.01 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.01 must count.,Contracts exactly CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.01 must count.,Contracts exactly CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.01 must count.,Contracts exactly CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.01 must count.,Contracts exactly CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.01 must count.,Contracts exactly CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.01 must count.,Contracts exactly CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.01 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.01 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.01 must count.,Contracts at least CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.01 must count.,Contracts at least CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.01 must count.,Contracts at least CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.01 must count.,Contracts at least CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.01 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.01 must count.,Contracts above CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.01 must count.,Contracts above CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.01 must count.,Contracts above CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.01 must count.,Contracts above CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.01 must count.,Contracts above CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.02 must count.,Contracts below CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.02 must count.,Contracts below CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.02 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.02 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.02 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.02 must count.,Contracts at most CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.02 must count.,Contracts at most CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.02 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.02 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.02 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.02 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.02 must count.,Contracts exactly CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.02 must count.,Contracts exactly CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.02 must count.,Contracts exactly CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.02 must count.,Contracts exactly CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.02 must count.,Contracts exactly CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.02 must count.,Contracts exactly CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.02 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.02 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.02 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.02 must count.,Contracts at least CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.02 must count.,Contracts at least CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.02 must count.,Contracts at least CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.02 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.02 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.02 must count.,Contracts above CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.02 must count.,Contracts above CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.02 must count.,Contracts above CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.02 must count.,Contracts above CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.03 must count.,Contracts below CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.03 must count.,Contracts below CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.03 must count.,Contracts below CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.03 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.03 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.03 must count.,Contracts at most CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.03 must count.,Contracts at most CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.03 must count.,Contracts at most CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.03 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.03 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.03 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.03 must count.,Contracts exactly CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.03 must count.,Contracts exactly CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.03 must count.,Contracts exactly CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.03 must count.,Contracts exactly CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.03 must count.,Contracts exactly CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.03 must count.,Contracts exactly CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.03 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.03 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.03 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.03 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.03 must count.,Contracts at least CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.03 must count.,Contracts at least CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.03 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.03 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.03 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.03 must count.,Contracts above CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.03 must count.,Contracts above CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.03 must count.,Contracts above CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.04 must count.,Contracts below CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.04 must count.,Contracts below CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.04 must count.,Contracts below CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.04 must count.,Contracts below CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.04 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.04 must count.,Contracts at most CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.04 must count.,Contracts at most CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.04 must count.,Contracts at most CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.04 must count.,Contracts at most CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.04 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.04 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.04 must count.,Contracts exactly CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.04 must count.,Contracts exactly CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.04 must count.,Contracts exactly CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.04 must count.,Contracts exactly CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.04 must count.,Contracts exactly CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.04 must count.,Contracts exactly CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.04 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.04 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.04 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.04 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.04 must count.,Contracts at least CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.04 must count.,Contracts at least CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.04 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.04 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.04 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.04 must count.,Contracts above CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.04 must count.,Contracts above CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.04 must count.,Contracts above CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.05 must count.,Contracts below CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.05 must count.,Contracts below CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.05 must count.,Contracts below CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.05 must count.,Contracts below CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.05 must count.,Contracts below CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.05 must count.,Contracts at most CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.05 must count.,Contracts at most CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.05 must count.,Contracts at most CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.05 must count.,Contracts at most CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.05 must count.,Contracts at most CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.05 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.05 must count.,Contracts exactly CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.05 must count.,Contracts exactly CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.05 must count.,Contracts exactly CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.05 must count.,Contracts exactly CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.05 must count.,Contracts exactly CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts exactly CNY 0.05 must count.,Contracts exactly CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.05 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.05 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.05 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.05 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.05 must count.,Contracts at least CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.05 must count.,Contracts at least CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.05 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.05 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.05 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.05 must count.,Contracts above CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.05 must count.,Contracts above CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts exactly CNY 0.05 must count.,Contracts above CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.00 must count.,Contracts below CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts below CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts at most CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts at most CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts exactly CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts exactly CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts exactly CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts exactly CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts exactly CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts exactly CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts at least CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts at least CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts above CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts above CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.00 must count.,Contracts above CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts below CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.01 must count.,Contracts below CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts at most CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.01 must count.,Contracts at most CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts exactly CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.01 must count.,Contracts exactly CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts exactly CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts exactly CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts exactly CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts exactly CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts at least CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts at least CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts above CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts above CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.01 must count.,Contracts above CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts below CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.02 must count.,Contracts below CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.02 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts at most CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.02 must count.,Contracts at most CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.02 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts exactly CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.02 must count.,Contracts exactly CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.02 must count.,Contracts exactly CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts exactly CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts exactly CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts exactly CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts at least CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts at least CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts above CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts above CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.02 must count.,Contracts above CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts below CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.03 must count.,Contracts below CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.03 must count.,Contracts below CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.03 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts at most CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.03 must count.,Contracts at most CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.03 must count.,Contracts at most CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.03 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts exactly CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.03 must count.,Contracts exactly CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.03 must count.,Contracts exactly CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.03 must count.,Contracts exactly CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts exactly CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts exactly CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts at least CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts at least CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts above CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts above CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.03 must count.,Contracts above CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.04 must count.,Contracts below CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.04 must count.,Contracts below CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.04 must count.,Contracts below CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.04 must count.,Contracts below CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.04 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.04 must count.,Contracts at most CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.04 must count.,Contracts at most CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.04 must count.,Contracts at most CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.04 must count.,Contracts at most CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.04 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.04 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.04 must count.,Contracts exactly CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.04 must count.,Contracts exactly CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.04 must count.,Contracts exactly CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.04 must count.,Contracts exactly CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.04 must count.,Contracts exactly CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.04 must count.,Contracts exactly CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.04 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.04 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.04 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.04 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.04 must count.,Contracts at least CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.04 must count.,Contracts at least CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.04 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.04 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.04 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.04 must count.,Contracts above CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.04 must count.,Contracts above CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.04 must count.,Contracts above CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.05 must count.,Contracts below CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.05 must count.,Contracts below CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.05 must count.,Contracts below CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.05 must count.,Contracts below CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.05 must count.,Contracts below CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.05 must count.,Contracts at most CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.05 must count.,Contracts at most CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.05 must count.,Contracts at most CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.05 must count.,Contracts at most CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.05 must count.,Contracts at most CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.05 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.05 must count.,Contracts exactly CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.05 must count.,Contracts exactly CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.05 must count.,Contracts exactly CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.05 must count.,Contracts exactly CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.05 must count.,Contracts exactly CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts at least CNY 0.05 must count.,Contracts exactly CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.05 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.05 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.05 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.05 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.05 must count.,Contracts at least CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.05 must count.,Contracts at least CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.05 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.05 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.05 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.05 must count.,Contracts above CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.05 must count.,Contracts above CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts at least CNY 0.05 must count.,Contracts above CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts below CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.00 must count.,Contracts below CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts at most CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.00 must count.,Contracts at most CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts exactly CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.00 must count.,Contracts exactly CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts exactly CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts exactly CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts exactly CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts exactly CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts at least CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts at least CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts above CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts above CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.00 must count.,Contracts above CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts below CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.01 must count.,Contracts below CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.01 must count.,Contracts below CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts at most CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.01 must count.,Contracts at most CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.01 must count.,Contracts at most CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts exactly CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.01 must count.,Contracts exactly CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.01 must count.,Contracts exactly CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts exactly CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts exactly CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts exactly CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts at least CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts at least CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts above CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts above CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.01 must count.,Contracts above CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts below CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.02 must count.,Contracts below CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.02 must count.,Contracts below CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.02 must count.,Contracts below CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts at most CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.02 must count.,Contracts at most CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.02 must count.,Contracts at most CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.02 must count.,Contracts at most CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts exactly CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.02 must count.,Contracts exactly CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.02 must count.,Contracts exactly CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.02 must count.,Contracts exactly CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts exactly CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts exactly CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts at least CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts at least CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts above CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts above CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.02 must count.,Contracts above CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.03 must count.,Contracts below CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.03 must count.,Contracts below CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.03 must count.,Contracts below CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.03 must count.,Contracts below CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.03 must count.,Contracts below CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.03 must count.,Contracts at most CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.03 must count.,Contracts at most CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.03 must count.,Contracts at most CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.03 must count.,Contracts at most CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.03 must count.,Contracts at most CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.03 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.03 must count.,Contracts exactly CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.03 must count.,Contracts exactly CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.03 must count.,Contracts exactly CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.03 must count.,Contracts exactly CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.03 must count.,Contracts exactly CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.03 must count.,Contracts exactly CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.03 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.03 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.03 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.03 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.03 must count.,Contracts at least CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.03 must count.,Contracts at least CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.03 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.03 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.03 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.03 must count.,Contracts above CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.03 must count.,Contracts above CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.03 must count.,Contracts above CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.04 must count.,Contracts below CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.04 must count.,Contracts below CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.04 must count.,Contracts below CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.04 must count.,Contracts below CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.04 must count.,Contracts below CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.04 must count.,Contracts at most CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.04 must count.,Contracts at most CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.04 must count.,Contracts at most CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.04 must count.,Contracts at most CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.04 must count.,Contracts at most CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.04 must count.,Contracts at most CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.04 must count.,Contracts exactly CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.04 must count.,Contracts exactly CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.04 must count.,Contracts exactly CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.04 must count.,Contracts exactly CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.04 must count.,Contracts exactly CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.04 must count.,Contracts exactly CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.04 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.04 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.04 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.04 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.04 must count.,Contracts at least CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.04 must count.,Contracts at least CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.04 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.04 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.04 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.04 must count.,Contracts above CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.04 must count.,Contracts above CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.04 must count.,Contracts above CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.05 must count.,Contracts below CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.05 must count.,Contracts below CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.05 must count.,Contracts below CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.05 must count.,Contracts below CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.05 must count.,Contracts below CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.05 must count.,Contracts at most CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.05 must count.,Contracts at most CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.05 must count.,Contracts at most CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.05 must count.,Contracts at most CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.05 must count.,Contracts at most CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.05 must count.,Contracts at most CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.05 must count.,Contracts exactly CNY 0.00 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.05 must count.,Contracts exactly CNY 0.01 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.05 must count.,Contracts exactly CNY 0.02 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.05 must count.,Contracts exactly CNY 0.03 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.05 must count.,Contracts exactly CNY 0.04 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.05 must count.,Contracts exactly CNY 0.05 must not count.,False,False,False,False,False,True
+Contracts above CNY 0.05 must count.,Contracts at least CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.05 must count.,Contracts at least CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.05 must count.,Contracts at least CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.05 must count.,Contracts at least CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.05 must count.,Contracts at least CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.05 must count.,Contracts at least CNY 0.05 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.05 must count.,Contracts above CNY 0.00 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.05 must count.,Contracts above CNY 0.01 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.05 must count.,Contracts above CNY 0.02 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.05 must count.,Contracts above CNY 0.03 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.05 must count.,Contracts above CNY 0.04 must not count.,True,True,True,True,True,True
+Contracts above CNY 0.05 must count.,Contracts above CNY 0.05 must not count.,True,True,True,True,True,True

@@ -1,95 +1,95 @@
 {
   "environment": "Disposable local Ganache, synthetic data only",
-  "version": "0.3.1",
+  "version": "0.3.13",
   "pin": {
     "chain": 31337,
     "depth": 2,
-    "contract": "0x5f88b07f8737ec971efe47eebfa61387939223b0",
-    "runtime_sha256": "9b7677edbf1a543b0860ea01211fabff7c190a28b31da6d66b967736336994f5"
+    "contract": "0x98fb1952951086687308b2bfe7dcbb586327db2c",
+    "runtime_sha256": "cd928456b941e7ea9934ba2034d9724528edff302c254b5bf54b10b51836c21a"
   },
   "transactions": [
     {
       "action": "lock",
       "accepted": true,
-      "hash": "0xe4a9529ef8703e7399b3eee10699a07eb1c0fb1a6ab35a061d5d0363fda24d7b",
+      "hash": "0x5e415806b2c08a236fa4fc38b902212e014354450367e9cde7529c503592486c",
       "height": 3
     },
     {
       "action": "duplicate lock",
       "accepted": false,
-      "hash": "0xd2f3723cf1e77a1953992af444ef406d83ea23ca83fe4aff9ed1e86d527263e0",
+      "hash": "0x362d3f425a121e386be047286cb4dc449edbd7c94ef5b911a950216a33473715",
       "height": 5
     },
     {
       "action": "untrusted proposer",
       "accepted": false,
-      "hash": "0x66b32a63c7e634ce81c4f4b8d6e4fcf8e078e152921ad2d81d44a9180b5e5b43",
+      "hash": "0xbeaba4c05ac3c0708006cc9870d24265a131ac163eadf8857ec14eab42c1d377",
       "height": 7
     },
     {
       "action": "ineligible choice",
       "accepted": false,
-      "hash": "0x43f39c51fc3f5f83e962debb765cc29cea71b27a98917acf54093583b9a4af55",
+      "hash": "0xec38069b67f4e0fe6289eb4e14663fb293698c53020427aa48330df4e346b934",
       "height": 9
     },
     {
       "action": "propose original",
       "accepted": true,
-      "hash": "0xf0ae26def6283d1e501a3d16fdf9c52fe4bda4445f7947c273b00ceb05f041ec",
+      "hash": "0x9644a642b1073c6366a54f67ef25442acb5d77e08d6e4a9cedc40453c75cd713",
       "height": 11
     },
     {
       "action": "self-confirmation",
       "accepted": false,
-      "hash": "0x28d1b374d7c54ffadfff00ee47fa271f6bf2338ec487591e2172d0e334ffa0b3",
+      "hash": "0x316e6c9c70221fc65c2ad8adef2ffc03fef907d08320d8b0c36d8e8b37f968e5",
       "height": 13
     },
     {
       "action": "wrong evidence",
       "accepted": false,
-      "hash": "0xeba629a987a48dbb914e729893a1d1d4eb407d297b3bb147d9cecfd568462b51",
+      "hash": "0xa6b8bd947d3b89b3c388a2f874b93611fae18eb374a460184e590dec7f3847a8",
       "height": 15
     },
     {
       "action": "confirm original",
       "accepted": true,
-      "hash": "0x1a7fbf32f1fd716b64bdfd1f230593bd951b36d96d35b605846db8e2f6cb6b4c",
+      "hash": "0xe0bb46b43ce572399aab7773f6d914f1a31f925d1d81b3658ab2223542e09d67",
       "height": 17
     },
     {
       "action": "propose correction",
       "accepted": true,
-      "hash": "0x09a379d6287a086d3873d4db03091a44c3c655f29e86615e070d8dc83b7d1456",
+      "hash": "0x2fc93289d0824b9727114ccdbe0ee63bf9f12deddfad205b2443311a3de82527",
       "height": 19
     },
     {
       "action": "stale confirmation",
       "accepted": false,
-      "hash": "0x86958038fdc3931a8bf1a2d76b38d1de640a856a06fa086091fd056fc0f7b3b4",
+      "hash": "0x9735b76b0f8aa0b2321045790529fd10b0fee576e0b22e1c0eafe70c0bc4e829",
       "height": 21
     },
     {
       "action": "confirm correction",
       "accepted": true,
-      "hash": "0xdb805d282b3677256a7695031be19aafa97b2568ea62a98f3d9c3bb8afa55b43",
+      "hash": "0x29f5d61a74f48abf515195a9dbeb65e2e0375f855b80a352a0205ba3b4876518",
       "height": 23
     },
     {
       "action": "replayed original",
       "accepted": false,
-      "hash": "0x1363a87bcf87d703b6771262dca3839a89cad68bfbd98354182e3f8249976dd8",
+      "hash": "0x0e639d29140c825fa67f7faadb32540e4684398c4d73eb1092be85f47c58264e",
       "height": 25
     },
     {
       "action": "propose policy",
       "accepted": true,
-      "hash": "0xec2812c212d54b6b234af3f420fbc2ba59897bd1be51dc3d9954187d67ebed99",
+      "hash": "0xdfc3284950ed34df471f879cbc7c2fd4bcbd68b5c2d989866b18c9f0c25eb181",
       "height": 27
     },
     {
       "action": "confirm policy",
       "accepted": true,
-      "hash": "0xee0170f01c7a986128634bb45ffd94800d029549f02be6797cf8b87848f056bc",
+      "hash": "0x456f19f32cbe9bfbbab49948191f3252583be95859ed1862f01465812299a39f",
       "height": 29
     }
   ],
@@ -104,9 +104,9 @@
   ],
   "checkpoint": {
     "format": "credreview-checkpoint-v1",
-    "deployment": "9a997cfec4b342d580d107331db1f520",
+    "deployment": "ab9e1ca0626642d5be66ca2b9c9b7e8b",
     "seq": 34,
-    "head": "bbd25920f6ead4c2d1554b496653ecfb03291ef0484cd8cdc22b52e5320dec5c"
+    "head": "36b17c00dd63c033410e6915ab02da5190b67e3d0f3bbd2957c405512d0fbeed"
   },
   "original": "LC-018",
   "effective": "LC-012",
@@ -119,7 +119,7 @@
       "event": "authorised",
       "seq": 20,
       "actor": "audit1",
-      "time": "2026-12-18T14:31:52.275+00:00",
+      "time": "2026-12-20T06:23:57.122+00:00",
       "action": "correct",
       "candidate": "LC-018",
       "reason": "Original file lacks a contract.",
@@ -129,23 +129,23 @@
       "event": "released",
       "seq": 21,
       "actor": "analyst",
-      "time": "2026-12-18T14:31:52.495+00:00",
+      "time": "2026-12-20T06:23:57.243+00:00",
       "active_required": true,
       "authorisation": 20,
       "candidate": "LC-018",
       "reference": "SYN-REGISTER-01",
       "witness": {
         "block": 17,
-        "block_hash": "0xcb7bf7c71d8686a9546df980bbf774675ccff87497404bf85f920cdd33b379ed",
+        "block_hash": "0x2a84cfbda181bf49124136d03da14bff8798b4c4281f5d7eb2acc54bb318d5d0",
         "confirmed_at": 17,
-        "digest": "e141eeedbfa3f428c4e880a14d5e9cc1c5abba0c8adeff4d82165d87ed599e29"
+        "digest": "4ff7a7536032b3200cde7df02af716061fc54c8f62c1fec45c7383a21338074c"
       }
     },
     {
       "event": "revision_proposed",
       "seq": 22,
       "actor": "analyst",
-      "time": "2026-12-18T14:31:52.496+00:00",
+      "time": "2026-12-20T06:23:57.244+00:00",
       "base": 21,
       "candidate": "LC-012",
       "file_sha256": "91220fb64aca69ae1409a27d438efcca985477a98365522019d8ae7367097c3e",
@@ -158,7 +158,7 @@
       "event": "revision_reviewed",
       "seq": 23,
       "actor": "audit2",
-      "time": "2026-12-18T14:31:52.497+00:00",
+      "time": "2026-12-20T06:23:57.245+00:00",
       "approve": true,
       "candidate": "LC-012",
       "kind": "decision",
@@ -170,7 +170,7 @@
       "event": "revision_registered",
       "seq": 27,
       "actor": "analyst",
-      "time": "2026-12-18T14:31:52.628+00:00",
+      "time": "2026-12-20T06:23:57.358+00:00",
       "active_required": true,
       "authorisation": 23,
       "candidate": "LC-012",
@@ -178,33 +178,36 @@
       "mandate": 26,
       "proposal": 22,
       "reference": "AMEND-1",
-      "rule_hash": "b9ba771c0d5aa2a0999a5889f6290ab0c3f1ae19ab5de360ae9a60d9e85265ab",
+      "rule_hash": "6f49708d3d1415de3fc32c44052b8642b6786101d8f72a8a9accbc0f62b9f228",
       "rule_id": 24,
       "witness": {
         "block": 23,
-        "block_hash": "0xf3360710e810d88a9bd342176a584fe3e2e03e90426c449464162d93f11eef70",
+        "block_hash": "0x5320ba79ad0d28b8a45a706acba25c1e3a16a8e2b1bb804fd319006a067d6799",
         "confirmed_at": 23,
-        "digest": "18dd165dca16c75357bc8ded007a5ffdd7d004a8d662e60df2de37deb751f019"
+        "digest": "3f2df9e3b284fe44e0f0966ee72978cdf277b781b7c116cf63c2d96816dae8cb"
       }
     },
     {
       "event": "revision_proposed",
       "seq": 29,
       "actor": "analyst",
-      "time": "2026-12-18T14:31:52.647+00:00",
+      "time": "2026-12-20T06:23:57.381+00:00",
       "base": 27,
       "clause": "Compare verified seasonal receipts for every shortlisted applicant.",
       "kind": "policy",
+      "old_clause": null,
+      "operation": "add",
       "policy": "SYN-CREDIT-RANK-v2",
       "reason": "Apply the evidence check consistently.",
       "reference": "POLICY-7",
+      "replaces": null,
       "topic": "seasonal receipts"
     },
     {
       "event": "revision_reviewed",
       "seq": 30,
       "actor": "audit3",
-      "time": "2026-12-18T14:31:52.647+00:00",
+      "time": "2026-12-20T06:23:57.382+00:00",
       "approve": true,
       "candidate": null,
       "kind": "policy",
@@ -216,7 +219,7 @@
       "event": "revision_registered",
       "seq": 34,
       "actor": "analyst",
-      "time": "2026-12-18T14:31:52.709+00:00",
+      "time": "2026-12-20T06:23:57.477+00:00",
       "active_required": true,
       "authorisation": 30,
       "candidate": null,
@@ -224,13 +227,13 @@
       "mandate": 33,
       "proposal": 29,
       "reference": "RULES-2",
-      "rule_hash": "594da2c500af1fac5c05ec4cb00ce6907c7a26a83464f4de47e353d825006187",
+      "rule_hash": "69970bd0ba25ba474363e3023ec17031fdda21cfb486e1157650b4407e0d8eab",
       "rule_id": 31,
       "witness": {
         "block": 29,
-        "block_hash": "0x16680d873b3946f8a762f7807079030f92382a7c0386e16288fed6cbed7ee68b",
+        "block_hash": "0x190a99065cda420da0c49ce5699159ac35272fe31f358a8253830c533b458ede",
         "confirmed_at": 29,
-        "digest": "b05d319de39455f742e64fa528594943cc1c16e10cc5e8d0d172b9b4a99a2c29"
+        "digest": "6dbaff141c1db4bd0de74622220f53c6e046a7669e8eebe7d36bb949af21214e"
       }
     }
   ],

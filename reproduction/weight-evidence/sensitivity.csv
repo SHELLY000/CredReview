@@ -1,0 +1,9 @@
+﻿reviewer1,mode,weight,equal,adaptive LC-012,adaptive LC-018,recommended,events
+indeterminate,equal,1,tie,2,2,tie,28
+indeterminate,adaptive,1,tie,2,2,tie,28
+supported,equal,37/36,tie,73/36,2,tie,28
+supported,adaptive,37/36,tie,73/36,2,LC-012,28
+minor_error,equal,91/90,tie,181/90,2,tie,28
+minor_error,adaptive,91/90,tie,181/90,2,LC-012,28
+material_error,equal,35/36,tie,71/36,2,tie,28
+material_error,adaptive,35/36,tie,71/36,2,LC-018,28

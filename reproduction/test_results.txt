@@ -1,5 +1,10 @@
-CredReview v0.3.1 | Linux | Python 3.12 | installed wheel | cp1252
+CredReview v0.3.13 | 2026-12-20 | Linux, Python 3.12.16
+Source and installed wheel passed the same suite. The wheel used cp1252 streams.
+Source: Ran 164 tests in 32.385s
 
+OK
+
+Installed wheel
 test_refresh_all_eight_cases (test_demo_refresh.DemoRefresh.test_refresh_all_eight_cases) ... ok
 test_refresh_blocks_inconsistent_weights (test_demo_refresh.DemoRefresh.test_refresh_blocks_inconsistent_weights) ... ok
 test_refresh_blocks_wrong_ledger_with_matching_checkpoint (test_demo_refresh.DemoRefresh.test_refresh_blocks_wrong_ledger_with_matching_checkpoint) ... ok
@@ -7,18 +12,26 @@ test_refresh_blocks_wrong_stance_even_with_equal_grades (test_demo_refresh.DemoR
 test_refresh_blocks_wrong_transcript (test_demo_refresh.DemoRefresh.test_refresh_blocks_wrong_transcript) ... ok
 test_refresh_rejects_a_valid_but_incomplete_checkpoint (test_demo_refresh.DemoRefresh.test_refresh_rejects_a_valid_but_incomplete_checkpoint) ... ok
 test_matched_vote_intentions_and_follow_on_weights (test_experiment_3to1.MatchedGovernanceTests.test_matched_vote_intentions_and_follow_on_weights) ... ok
+test_ambiguous_amount_requires_revision (test_governance.Revisions.test_ambiguous_amount_requires_revision) ... ok
 test_approval_immediately_blocks_grading_before_registration (test_governance.Revisions.test_approval_immediately_blocks_grading_before_registration) ... ok
 test_assessment_proposal_includes_registration_context (test_governance.Revisions.test_assessment_proposal_includes_registration_context) ... ok
 test_assessment_then_review_and_replay (test_governance.Revisions.test_assessment_then_review_and_replay) ... ok
 test_closure_denial_preserves_policy_and_blocks_pending_registration (test_governance.Revisions.test_closure_denial_preserves_policy_and_blocks_pending_registration) ... ok
 test_closure_dismissal_requires_fresh_evidence_and_current_decision (test_governance.Revisions.test_closure_dismissal_requires_fresh_evidence_and_current_decision) ... ok
+test_comparison_required_for_number_words_and_bounds (test_governance.Revisions.test_comparison_required_for_number_words_and_bounds) ... ok
+test_currency_english_and_different_objects (test_governance.Revisions.test_currency_english_and_different_objects) ... ok
+test_date_can_be_explained_without_changing_eligibility (test_governance.Revisions.test_date_can_be_explained_without_changing_eligibility) ... ok
 test_dismissal_and_withdrawal_keep_audit_trail (test_governance.Revisions.test_dismissal_and_withdrawal_keep_audit_trail) ... ok
+test_evidence_fields_reject_numbered_placeholders (test_governance.Revisions.test_evidence_fields_reject_numbered_placeholders) ... ok
 test_explicit_support_matching_and_replay (test_governance.Revisions.test_explicit_support_matching_and_replay) ... ok
 test_full_replay_detects_insufficient_coverage (test_governance.Revisions.test_full_replay_detects_insufficient_coverage) ... ok
 test_gate_cannot_be_silently_removed (test_governance.Revisions.test_gate_cannot_be_silently_removed) ... ok
+test_hierarchical_locator (test_governance.Revisions.test_hierarchical_locator) ... ok
 test_independence_and_stale_authority (test_governance.Revisions.test_independence_and_stale_authority) ... ok
 test_initial_approval_needs_active_signer_at_registration (test_governance.Revisions.test_initial_approval_needs_active_signer_at_registration) ... ok
+test_legacy_comparator_stays_available_for_replay (test_governance.Revisions.test_legacy_comparator_stays_available_for_replay) ... ok
 test_legacy_conflicts_have_no_automatic_winner (test_governance.Revisions.test_legacy_conflicts_have_no_automatic_winner) ... ok
+test_limit_objection_persists_on_republication (test_governance.Revisions.test_limit_objection_persists_on_republication) ... ok
 test_multiple_corrections_keep_two_assessors (test_governance.Revisions.test_multiple_corrections_keep_two_assessors) ... ok
 test_new_evidence_does_not_bypass_hard_limits (test_governance.Revisions.test_new_evidence_does_not_bypass_hard_limits) ... ok
 test_new_reason_preserves_original_and_grade (test_governance.Revisions.test_new_reason_preserves_original_and_grade) ... ok
@@ -27,6 +40,7 @@ test_notice_concurrent_rule_change (test_governance.Revisions.test_notice_concur
 test_notice_policy_limit (test_governance.Revisions.test_notice_policy_limit) ... ok
 test_notice_private_support_and_threshold (test_governance.Revisions.test_notice_private_support_and_threshold) ... ok
 test_notice_refile_amended (test_governance.Revisions.test_notice_refile_amended) ... ok
+test_notice_refile_dates (test_governance.Revisions.test_notice_refile_dates) ... ok
 test_notice_refile_exact (test_governance.Revisions.test_notice_refile_exact) ... ok
 test_notice_refile_unrelated (test_governance.Revisions.test_notice_refile_unrelated) ... ok
 test_notice_refile_whitespace (test_governance.Revisions.test_notice_refile_whitespace) ... ok
@@ -34,31 +48,50 @@ test_notice_replace_retire_and_snapshot (test_governance.Revisions.test_notice_r
 test_notice_stale_correction (test_governance.Revisions.test_notice_stale_correction) ... ok
 test_notice_stale_first_registration (test_governance.Revisions.test_notice_stale_first_registration) ... ok
 test_notice_wait_and_objection (test_governance.Revisions.test_notice_wait_and_objection) ... ok
+test_numeric_hints_and_independent_boundary_review (test_governance.Revisions.test_numeric_hints_and_independent_boundary_review) ... ok
 test_observation_requires_both_fields_and_replay_checks_version (test_governance.Revisions.test_observation_requires_both_fields_and_replay_checks_version) ... ok
 test_observation_stale_even_when_same_candidate_returns (test_governance.Revisions.test_observation_stale_even_when_same_candidate_returns) ... ok
 test_old_or_unlinked_support_never_triggers_new_topic (test_governance.Revisions.test_old_or_unlinked_support_never_triggers_new_topic) ... ok
+test_opposite_addition_never_published (test_governance.Revisions.test_opposite_addition_never_published) ... ok
 test_oversight_carries_across_labels_without_retroactive_changes (test_governance.Revisions.test_oversight_carries_across_labels_without_retroactive_changes) ... ok
 test_oversight_inactive_supervisor (test_governance.Revisions.test_oversight_inactive_supervisor) ... ok
 test_oversight_objection_voids_both_consents (test_governance.Revisions.test_oversight_objection_voids_both_consents) ... ok
 test_oversight_reject_and_private_checks (test_governance.Revisions.test_oversight_reject_and_private_checks) ... ok
+test_pair_publication_and_replay (test_governance.Revisions.test_pair_publication_and_replay) ... ok
 test_payment_concurrent_retry_is_one_event (test_governance.Revisions.test_payment_concurrent_retry_is_one_event) ... ok
 test_payment_conflict_and_correction_chain (test_governance.Revisions.test_payment_conflict_and_correction_chain) ... ok
 test_payment_corroboration_distinguishes_sources (test_governance.Revisions.test_payment_corroboration_distinguishes_sources) ... ok
 test_payment_replay_checks_links_and_identifiers (test_governance.Revisions.test_payment_replay_checks_links_and_identifiers) ... ok
 test_pending_and_dismissed_proposer_stays_recused (test_governance.Revisions.test_pending_and_dismissed_proposer_stays_recused) ... ok
 test_pending_support_cannot_move_to_new_decision (test_governance.Revisions.test_pending_support_cannot_move_to_new_decision) ... ok
+test_policy_approval_binds_operation_and_target (test_governance.Revisions.test_policy_approval_binds_operation_and_target) ... ok
+test_policy_approved_add_cannot_become_retirement (test_governance.Revisions.test_policy_approved_add_cannot_become_retirement) ... ok
+test_policy_change_cannot_use_case_correction (test_governance.Revisions.test_policy_change_cannot_use_case_correction) ... ok
 test_policy_inactive_signer_and_replay (test_governance.Revisions.test_policy_inactive_signer_and_replay) ... ok
+test_policy_obsolete_target_must_return_to_review (test_governance.Revisions.test_policy_obsolete_target_must_return_to_review) ... ok
 test_policy_only_changes_future_batches_in_scope (test_governance.Revisions.test_policy_only_changes_future_batches_in_scope) ... ok
+test_policy_replacement_across_labels_preserves_frozen_history (test_governance.Revisions.test_policy_replacement_across_labels_preserves_frozen_history) ... ok
 test_policy_signals_count_distinct_supported_cases (test_governance.Revisions.test_policy_signals_count_distinct_supported_cases) ... ok
 test_policy_update_preserves_observation_target (test_governance.Revisions.test_policy_update_preserves_observation_target) ... ok
+test_preserve_factual_digits (test_governance.Revisions.test_preserve_factual_digits) ... ok
 test_recorded_gate_proofs (test_governance.Revisions.test_recorded_gate_proofs) ... ok
 test_registration_reference_unique_in_case (test_governance.Revisions.test_registration_reference_unique_in_case) ... ok
 test_rejected_attempt_is_private_and_not_a_vote (test_governance.Revisions.test_rejected_attempt_is_private_and_not_a_vote) ... ok
 test_replay_rejects_self_review_and_substituted_candidate (test_governance.Revisions.test_replay_rejects_self_review_and_substituted_candidate) ... ok
+test_republish_race_binds_latest_comment_and_objection (test_governance.Revisions.test_republish_race_binds_latest_comment_and_objection) ... ok
+test_retained_rules_need_explanations_and_two_reviews (test_governance.Revisions.test_retained_rules_need_explanations_and_two_reviews) ... ok
 test_retirement_points_to_live_version (test_governance.Revisions.test_retirement_points_to_live_version) ... ok
+test_reverse_direction_and_unrelated_context (test_governance.Revisions.test_reverse_direction_and_unrelated_context) ... ok
+test_rule_amount_matrix (test_governance.Revisions.test_rule_amount_matrix) ... ok
+test_same_document_needs_locations_for_numbered_repeats (test_governance.Revisions.test_same_document_needs_locations_for_numbered_repeats) ... ok
+test_serial_templates (test_governance.Revisions.test_serial_templates) ... ok
 test_shortage_then_reassignment_and_weight_repair (test_governance.Revisions.test_shortage_then_reassignment_and_weight_repair) ... ok
 test_stranded_closure_needs_distinct_actors_and_new_authority (test_governance.Revisions.test_stranded_closure_needs_distinct_actors_and_new_authority) ... ok
 test_withholding_refuses_an_open_observation_form (test_governance.Revisions.test_withholding_refuses_an_open_observation_form) ... ok
+test_changed_preview_does_not_append_notice (test_protocol11.ProtocolTransition.test_changed_preview_does_not_append_notice) ... ok
+test_mixed_protocol_exports (test_protocol11.ProtocolTransition.test_mixed_protocol_exports) ... ok
+test_older_notices_are_replayed_before_preflight (test_protocol11.ProtocolTransition.test_older_notices_are_replayed_before_preflight) ... ok
+test_previous_browser_ledger (test_protocol11.ProtocolTransition.test_previous_browser_ledger) ... ok
 test_full_noise_flips_every_finding (test_research.EvaluationNoiseTests.test_full_noise_flips_every_finding) ... ok
 test_zero_noise_matches_legacy_finding_and_draws_nothing (test_research.EvaluationNoiseTests.test_zero_noise_matches_legacy_finding_and_draws_nothing) ... ok
 test_paired_transition_counts_golden (test_research.IndependentReviewErrorGoldenTests.test_paired_transition_counts_golden) ... ok
@@ -69,6 +102,31 @@ test_paired_analysis_golden_for_stable_four (test_research.SimulationGoldenTests
 test_simulate_key_counts_for_seeds_0_and_1 (test_research.SimulationGoldenTests.test_simulate_key_counts_for_seeds_0_and_1) ... ok
 test_simulate_shape (test_research.SimulationGoldenTests.test_simulate_shape) ... ok
 test_random_tie_arm_resolves_proposal_ties_deterministically (test_research.TieBreakDeterminismTests.test_random_tie_arm_resolves_proposal_ties_deterministically) ... ok
+test_amount_grid (test_rules_en.Rules.test_amount_grid) ... ok
+test_api_rule_and_reading (test_rules_en.Rules.test_api_rule_and_reading) ... ok
+test_cent_precision (test_rules_en.Rules.test_cent_precision) ... ok
+test_compound (test_rules_en.Rules.test_compound) ... ok
+test_different_actions (test_rules_en.Rules.test_different_actions) ... ok
+test_enumerations (test_rules_en.Rules.test_enumerations) ... ok
+test_facts (test_rules_en.Rules.test_facts) ... ok
+test_foreign_script_rejected (test_rules_en.Rules.test_foreign_script_rejected) ... ok
+test_historical_snapshot (test_rules_en.Rules.test_historical_snapshot) ... ok
+test_permissions (test_rules_en.Rules.test_permissions) ... ok
+test_replacement (test_rules_en.Rules.test_replacement) ... ok
+test_schema (test_rules_en.Rules.test_schema) ... ok
+test_scope_intersection (test_rules_en.Rules.test_scope_intersection) ... ok
+test_boolean_view_still_reports_conflict (test_v0310_regression.F49ThreeState.test_boolean_view_still_reports_conflict) ... ok
+test_check_addition_blocks_unknown (test_v0310_regression.F49ThreeState.test_check_addition_blocks_unknown) ... ok
+test_custody_axis_does_not_block_allowed_or_other_actions (test_v0310_regression.F49ThreeState.test_custody_axis_does_not_block_allowed_or_other_actions) ... ok
+test_custody_verbs_restating_forbidden_filing_are_unknown (test_v0310_regression.F49ThreeState.test_custody_verbs_restating_forbidden_filing_are_unknown) ... ok
+test_identical_clauses_are_compatible (test_v0310_regression.F49ThreeState.test_identical_clauses_are_compatible) ... ok
+test_imperative_is_unknown_not_compatible (test_v0310_regression.F49ThreeState.test_imperative_is_unknown_not_compatible) ... ok
+test_imperative_restating_forbidden_action_is_unknown (test_v0310_regression.F49ThreeState.test_imperative_restating_forbidden_action_is_unknown) ... ok
+test_opposed_full_sentences_conflict (test_v0310_regression.F49ThreeState.test_opposed_full_sentences_conflict) ... ok
+test_unrelated_evidence_check_stays_compatible (test_v0310_regression.F49ThreeState.test_unrelated_evidence_check_stays_compatible) ... ok
+test_plain_noun_list_still_accepted (test_v0310_regression.F50Split.test_plain_noun_list_still_accepted) ... ok
+test_second_duty_rejected (test_v0310_regression.F50Split.test_second_duty_rejected) ... ok
+test_digest_binds_clause (test_v0310_regression.F51Digest.test_digest_binds_clause) ... ok
 test_all_recused (test_valid_votes.ValidVoteTests.test_all_recused) ... ok
 test_all_rejected_uses_baseline_without_inventing_votes (test_valid_votes.ValidVoteTests.test_all_rejected_uses_baseline_without_inventing_votes) ... ok
 test_missing_response_and_duplicate_rejection (test_valid_votes.ValidVoteTests.test_missing_response_and_duplicate_rejection) ... ok
@@ -114,6 +172,6 @@ test_transition_rejects_self_confirmed_revision (test_workbench.WorkbenchTests.t
 test_weight_snapshot_survives_json_reserialisation (test_workbench.WorkbenchTests.test_weight_snapshot_survives_json_reserialisation) ... ok
 
 ----------------------------------------------------------------------
-Ran 111 tests in 39.533s
+Ran 164 tests in 31.515s
 
 OK
