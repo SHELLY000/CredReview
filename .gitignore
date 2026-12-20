@@ -1,0 +1,36 @@
+# CredReview v0.3.13 — suggested .gitignore for the GitHub repository
+# Local dependencies and caches
+.deps/
+.deps_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/*.whl
+!dist/credreview_workbench-0.3.13-py3-none-any.whl
+# Local rollbacks and temporary artefacts
+.v*_backup/
+*.bak
+*.bak-*
+browser-demo.sqlite3*
+.check-*
+# Browser / chain verification outputs (evidence archives stay in reproduction/)
+browser-run/
+gate-output/
+# Node
+chain/node_modules/
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+.venv/
+*.sqlite3*
+*.db
+*.db-shm
+*.db-wal
+reproduction-output/
+three-to-one-output/
+additional/
+grids/
