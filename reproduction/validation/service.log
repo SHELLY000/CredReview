@@ -1,0 +1,4 @@
+seeded False HTTP health and UI resources OK
+Browser preparation 1 (expected rejection for the empty training database)
+seeded True HTTP health and UI resources OK
+Browser preparation 0 Both seeded training cases are open for voting.

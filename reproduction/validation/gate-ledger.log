@@ -1,0 +1,7 @@
+{
+  "format": "credreview-checkpoint-v1",
+  "deployment": "ab9e1ca0626642d5be66ca2b9c9b7e8b",
+  "seq": 34,
+  "head": "36b17c00dd63c033410e6915ab02da5190b67e3d0f3bbd2957c405512d0fbeed",
+  "verification": "internal_chain_only"
+}

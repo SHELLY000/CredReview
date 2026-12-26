@@ -1,0 +1,25 @@
++ case $1 in
++ credreview evaluate --out fresh
++ python tests/compare_summary.py fresh/summary.json reproduction/summary.json
+Summary matches (only root environment and generated_at excluded).
++ python tests/check_study.py fresh
+Checked 11520 matched cases and 910 summary rows for seeds range(0, 12)
+Checked 11520 matched cases and 910 summary rows for seeds range(12, 24)
+Checked 103680 unique strategy rows, 324 seed-arm groups, 27 pooled groups and 349 latent errors.
+Export schema and seed partition verified.
++ node tests/check_report.cjs fresh/tie_study.html
+260 selections, report rendering logic, language, cost, reset and CSV naming passed in a Node DOM stub.
++ node tests/check_report.cjs fresh/tie_study.html --fallback
+260 selections, report rendering logic, language, cost, reset and CSV naming passed in a Node DOM stub.
++ credreview replay-panel src/credreview/examples/panel.csv --first-round 2 --out panel-output
++ credreview delay-study --out lag-output
++ python tests/check_delay.py lag-output fresh
+Verified 8640 input rounds, 46080 case-lag rows, 92160 policy choices, 7680 one-round matches and 312 summary cells.
++ python scripts/render_delay.py lag-output
++ node tests/check_delay.cjs lag-output/delay.html
+Checked 312 bilingual selections and 52 CSV downloads with a minimal DOM.
++ credreview experiment-3to1 --out three
++ python tests/compare_summary.py three/summary.json reproduction/experiment_3to1.json
+Summary matches (only root environment and generated_at excluded).
++ echo ALL_PASS
+ALL_PASS

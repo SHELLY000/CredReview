@@ -1,0 +1,5 @@
+0.6.0 39 [{'domain': 'working-capital', 'data_class': 'synthetic', 'active': 2, 'conflicts': [], 'unresolved': [], 'manual_amount': [], 'split_required': [], 'revision_required': []}]
+0.6.1 39 {'domain': 'working-capital', 'data_class': 'synthetic', 'active': 2, 'conflicts': [], 'unresolved': [[23, 36]], 'manual_amount': [], 'split_required': [36], 'revision_required': [36]}
+Opening stopped: One instruction per rule. Split the second evidence duty.
+Four invalid repair requests rejected with no appends
+Repaired under review. Original events preserved. Batch C registered. 52

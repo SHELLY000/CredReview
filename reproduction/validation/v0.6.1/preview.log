@@ -1,0 +1,7 @@
+Both seeded training cases are open for voting.
+{'ok': True, 'version': '0.6.1'}
+File documents and verify invoices. 409 {"error":"Use one English rule. Select a subject, scope and action or describe one evidence check in English."}
+File documents & verify invoices. 409 {"error":"One instruction per rule. Split the second evidence duty."}
+File documents / verify invoices. 409 {"error":"One instruction per rule. Split the second evidence duty."}
+File documents: verify invoices. 409 {"error":"One instruction per rule. Split the second evidence duty."}
+File documents, invoices. 200 {"kind":"procedure","subject":"documents, invoices","scope":"manual","direction":"must","action":"file","operator":"","amount":"","additional":[],"split_required":false,"clause":"File documents, invoices.","clause_digest":"17e8d400d4a71b7c"}

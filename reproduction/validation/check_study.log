@@ -1,0 +1,4 @@
+Checked 11520 matched cases and 910 summary rows for seeds range(0, 12)
+Checked 11520 matched cases and 910 summary rows for seeds range(12, 24)
+Checked 103680 unique strategy rows, 324 seed-arm groups, 27 pooled groups and 349 latent errors.
+Export schema and seed partition verified.

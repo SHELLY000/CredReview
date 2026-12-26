@@ -1,0 +1,14 @@
+{
+  "format": "credreview-checkpoint-v1",
+  "deployment": "19274e3b479647c8a925d57811ca91e7",
+  "seq": 77,
+  "head": "173da02b0e78356de9f5b29a6a8ed6fd146ed63bf1030481ffcb4570b10c7e79",
+  "verification": "internal_chain_only"
+}
+{
+  "format": "credreview-checkpoint-v1",
+  "deployment": "9f8c0169daa94719a8cb61294f27acbd",
+  "seq": 77,
+  "head": "0b287cb12010d45bccfeb329d3163cfd84fe7029d484bd5b989575ea10746767",
+  "verification": "internal_chain_only"
+}

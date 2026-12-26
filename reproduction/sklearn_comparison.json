@@ -1,0 +1,32 @@
+{
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "original": {
+    "equal": {
+      "rows": 11520,
+      "ties": 2916,
+      "default_disagreements": 2916,
+      "aligned_disagreements": 0
+    },
+    "full": {
+      "rows": 11520,
+      "ties": 48,
+      "default_disagreements": 48,
+      "aligned_disagreements": 0
+    }
+  },
+  "replication": {
+    "equal": {
+      "rows": 11520,
+      "ties": 2852,
+      "default_disagreements": 2852,
+      "aligned_disagreements": 0
+    },
+    "full": {
+      "rows": 11520,
+      "ties": 38,
+      "default_disagreements": 38,
+      "aligned_disagreements": 0
+    }
+  }
+}

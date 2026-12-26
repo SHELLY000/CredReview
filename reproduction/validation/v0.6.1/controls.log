@@ -1,0 +1,108 @@
++ case $1 in
++ python tests/check_controlled_pairs.py
+58 checks; 58 agreed
+D1a True stopped 35
+D1b True stopped 35
+D1c True stopped 35
+D1d True registered 46
+D2a True stopped 35
+D2b True stopped 35
+D2c True stopped 35
+D2d True registered 46
+D3a True stopped 35
+D3b True stopped 35
+D3c True stopped 35
+D3d True registered 46
+D4a True stopped 35
+D4b True stopped 35
+D4c True registered 46
+D4d True registered 46
+S1 True stopped 35
+S2 True stopped 35
+S3 True stopped 35
+S4 True stopped 35
+S5 True stopped 35
+S6 True registered 46
+S7 True registered 46
+S8 True registered 46
+R1 True stopped 35
+R2 True registered 46
+R3 True stopped 35
+R4 True registered 46
+R5 True registered 46
+R6 True registered 46
+H1 True registered 46
+H2 True registered 46
+H3 True registered 46
+H4 True registered 46
+C1a True stopped 35
+C1b True stopped 35
+C1c True stopped 35
+C1d True stopped 35
+C2a True stopped 35
+C2b True stopped 35
+C2c True stopped 35
+C2d True stopped 35
+C3a True registered 46
+C3b True registered 46
+C3c True registered 46
+C3d True registered 46
+T01 True stopped 35
+T02 True stopped 35
+T03 True stopped 35
+T04 True stopped 35
+T05 True stopped 35
+T06 True stopped 35
+T07 True stopped 35
+T08 True registered 46
+T09 True registered 46
+T10 True registered 46
+T11 True stopped 35
+T12 True stopped 35
++ python tests/check_upgrade.py
+A3.json historical replay OK, English revision required
+A4.json historical replay OK, English revision required
+A5.json historical replay OK, English revision required
+A6.json historical replay OK, English revision required
+A7.json historical replay OK, English revision required
+Preserved 26 earlier events and opened a new batch after supervised replacement.
++ python tests/check_boundaries.py
+cents.csv 841 537 841
+scopes.csv 100 92 100
+Invalid specs rejected 18
++ python tests/check_vote_matrix.py
+Counter({'pending': 369, 'released': 256, 2: 96, 3: 64, 1: 64, 'tie': 54, 4: 16, 0: 16})
++ python tests/check_amount_matrix.py
++ python tests/check_english.py english_controls.csv
+A1 409 True
+A2 409 True
+A3 409 True
+A4 409 True
+A5 409 True
+A6 409 True
+A7 409 True
+A8 409 True
+A9 409 True
+A10 409 True
+A11 registered True
+A12 registered True
+B1 registered True
+B2 registered True
+B3 registered True
+B4 registered True
+B5 registered True
+B6 registered True
+B7 registered True
+B8 409 True
+B9 409 True
+B10 registered True
+C1 409 True
+C2 409 True
+C3 409 True
+C4 409 True
++ python tests/check_scope.py
+All nine combinations agree.
++ python scripts/check_amounts.py
+Eight amount comparisons agree at publication, opening and in the reviewer demo.
++ echo ALL_PASS
+ALL_PASS

@@ -1,0 +1,20 @@
+fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+CredReview 0.6.1
+1 Verify invoices. stopped True 35 
+2 File documents and verify invoices. stopped True 35 
+3 File documents, verify invoices. stopped True 35 
+4 File documents & verify invoices. stopped True 35 
+5 File documents / verify invoices. stopped True 35 
+6 File documents: verify invoices. stopped True 35 
+7 File documents. Verify invoices. stopped True 35 
+8 File documents. registered True 46 
+9 Verify loans. registered True 46 
+10 File documents, invoices. registered True 46 
+11 File documents, then verify invoices. stopped True 35 
+12 File documents; verify invoices. stopped True 35 
+00:01 2026-12-25 16:01:00+00:00 True []
+07:59 2026-12-25 23:59:00+00:00 True []
+08:00 2026-12-26 00:00:00+00:00 True []
+15:30 2026-12-26 07:30:00+00:00 True []
+1000 asynchronous rounds, 2000 choices, 8000 weights OK

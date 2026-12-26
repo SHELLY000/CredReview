@@ -1,0 +1,8 @@
++ case $1 in
++ credreview audit-minutes --out audit-output --fail-on-mismatch
++ python scripts/probe_minutes.py --out probe-output
++ python tests/check_minutes.py audit-output probe-output
+56 motions, 27 documents, 186 individual responses. Matched 50, constant 49, uncounted 4, no vote 2.
+420 artificial edits checked. Reversed vote: 169 agreements, 15 ties, 184 coding differences.
++ echo ALL_PASS
+ALL_PASS
