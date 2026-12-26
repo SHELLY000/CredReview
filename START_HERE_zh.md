@@ -1,12 +1,14 @@
-# CredReview 0.6.1 使用说明
+# CredReview 0.6.2 使用说明
 
-本包是在 0.6.0 基础上修订的本地研究版，未发布到 GitHub 或 Zenodo。旧版 DOI 只对应旧版。建议先把 ZIP 完整解压到单独文件夹，保留旧工作目录和数据库备份。
+本包是在 0.6.1 基础上修订的研究版。请使用本版安装包，旧版 DOI 只对应旧版。建议先把 ZIP 完整解压到单独文件夹，保留旧工作目录和数据库备份。
 
 ## 本次修复
 
-新批次默认按北京时间（UTC+08:00）填写履约观察日期，旧批次沿用 UTC。表单显示本批次的时区和日期上限，跨日后请刷新页面。如需沿用 UTC，在启动软件前设置环境变量 `CREDREVIEW_OBSERVATION_ZONE=UTC`。批次开立后，改变环境变量不会改变该批次的日界。事件时间戳仍用 UTC。
+与 0.6.1 相同，与 0.6.1 相同，新批次默认按北京时间（UTC+08:00）填写履约观察日期，已开立批次沿用原来的日历，协议 12 及更早批次沿用 UTC。表单显示本批次的时区和日期上限，跨日后请刷新页面。如需沿用 UTC，在启动软件前设置环境变量 `CREDREVIEW_OBSERVATION_ZONE=UTC`。批次开立后，改变环境变量不会改变该批次的日界。事件时间戳仍用 UTC。
 
-第 13 版规则会识别用 &、/、冒号等符号连接的第二项操作。请逐项提交，并分别核对现行规则。可运行 `credreview preflight reproduction/protocol12/T04.json` 复查旧例。第 36 号条款需拆分，旧账本保持原样。
+第 14 版规则检查指令中是否出现词表内的第二个动作。即使中间加了副词，如 “File documents & immediately verify invoices.”，或出现从句，如 “File documents before you verify invoices.”，也要拆开复核。名词列表 “File documents, invoices.” 仍可使用。此项检查可能将兼作动词的名词送回复核。词表外的表达仍需人工判断。
+
+升级前备份数据库并导出完整账本，运行 `credreview preflight FULL_EXPORT.json`。旧记录按原规则回放。若提示旧规则需要拆分，先按监督流程替换或退役，再开新批次。未登记的旧公告需重新发布并重新审批。示例 `credreview preflight reproduction/protocol13/U01.json` 会提示第 36 号条款需拆分，返回非零退出码符合预期。修订后可核对 `reproduction/protocol13/repaired.json`。
 
 ## 公开记录验证
 
@@ -51,11 +53,15 @@ credreview replay-panel src/credreview/examples/panel.csv --first-round 2 --out 
 - 表 3 对应 `reproduction/experiment_3to1.json`，表 4 对应 `reproduction/summary.json` 中的主实验。
 - 表 5 与图 4 使用 `reproduction/tie_summary.csv` 和 `reproduction/replication/tie_summary.csv`。两组分别使用种子 0–11 和 12–23。逐案数据为相应目录的 `tie_cases.csv`。
 - `equal_unresolved` 覆盖全部等权未决案例。`full_resolved` 仅覆盖其中全历史方案可以裁决的案例。用不同分母会得到不同的随机对照结果。
-- `docs/TESTING-v0.6.1.md` 提供复现命令。scikit-learn 只用于独立计票核对，图件脚本另需 Matplotlib。
+- `docs/TESTING-v0.6.2.md` 提供复现命令。scikit-learn 只用于独立计票核对，图件脚本另需 Matplotlib。
 - `reproduction/validation/` 保存测试结果。Windows 原生、Chromium 全交互及 Ganache 新部署仍待在相应环境复测。两套 12 种子结果都是模拟，不能直接推出真实银行客户效果。
 
 ## 升级政策
 
-第 13 版沿用第 12 版的要求，系统会同时检查“保留”和“归档”的职责范围。当相反要求适用于相同对象时，系统暂停公示，等待澄清。既有历史记录仍按原协议回放。升级前对完整导出文件运行 `credreview preflight 文件名.json`，由业务人员处理待澄清条款并重新审批尚未登记的旧公示。正式的内部脱敏工作台继续使用等权建议，窗口和时间衰减仅用于研究对照。
+第 14 版沿用第 12 版的要求，系统会同时检查“保留”和“归档”的职责范围。当相反要求适用于相同对象时，系统暂停公示，等待澄清。既有历史记录仍按原协议回放。升级前对完整导出文件运行 `credreview preflight 文件名.json`，由业务人员处理待澄清条款并重新审批尚未登记的旧公示。正式的内部脱敏工作台继续使用等权建议，窗口和时间衰减仅用于研究对照。
 
 如新政策刚生效、还没有开批就被预检拦下，请回到登记该政策的原批次，在“登记后纠错”中选择“修订需拆分的现行条款”。指定条款和新版本号，提出替代或废止申请。经独立复审、公示和两名监督员同意后登记，再导出复查。需要增加的其他动作须另行送审。
+
+## 维护者发布检查
+
+将解压后项目目录中的内容同步到仓库根目录，保留隐藏文件和 `.github/workflows/ci.yml`。如采用覆盖方式，另从当前工作树移除 `dist/credreview_workbench-0.6.1-py3-none-any.whl`，保留既有发行记录。上传前到项目根目录运行 `python scripts/verify_distribution.py`。本地检查只对应本次分发的原文件。如日后修改 README 或引用元数据，请同步更新校验清单。旧版 DOI 不可用作本版 DOI。

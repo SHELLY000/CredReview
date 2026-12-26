@@ -1,6 +1,6 @@
 # CredReview User Manual
 
-**CredReview v0.6.1**
+**CredReview v0.6.2**
 
 CredReview is a self-hosted workbench for reviewing exceptions to a credit ranking supplied by your organisation. An analyst freezes the shortlist and policy, committee members vote independently, and an auditor reviews the recommendation before the analyst registers a decision. Each batch allocates one priority slot. The workbench records the decision and its evidence references. Loan disbursement and custody of the underlying documents stay with the organisation.
 
@@ -19,9 +19,13 @@ Start with the [bilingual report](../reproduction/minutes/minutes.html). Follow 
 
 To study how delayed assessments affect past decisions, use the [panel CSV guide](panel-replay.md). The command reads no account database. Trying a policy in a retrospective file cannot change a registered decision.
 
-## English rules in v0.6.1
+## English rules in v0.6.2
 
-Use one evidence duty per clause. Protocol 13 checks for another controlled verb after punctuation, including `&`, `/` and `:`. For example, “File documents & verify invoices.” must be separated into “File documents.” and “Verify invoices.” The latter requires clarification if invoice verification is forbidden. “File documents, invoices.” still represents one duty. This is a controlled vocabulary. A human supervisor must check unusual phrases and their meaning.
+Use one duty per clause. Protocol 14 checks the full object phrase for a second verb in the controlled vocabulary, even after an adverb or in a subordinate clause. “File documents & immediately verify invoices.” and “File documents before you verify invoices.” both require clarification. Submit “File documents.” separately. If an active rule prohibits verification, an analyst must resolve that prohibition through policy review before asking staff to verify invoices. “File documents, invoices.” is a list of objects and remains admissible.
+
+This conservative test can flag a noun that also names an action. Rephrase ambiguous wording. The reader allows selected final nouns, such as “record” in “Retain the buyer confirmation record.” It cannot judge unrestricted paraphrases, synonyms or intent. Supervisors review the substantive meaning.
+
+Archived protocol 13 notices retain their original reading. Run `credreview preflight reproduction/protocol13/U01.json` to see rule 36 flagged before reuse. This example intentionally exits with a nonzero status. The corrected example is `reproduction/protocol13/repaired.json`.
 
 ### Observation calendar
 
@@ -29,7 +33,7 @@ New batches use the fixed UTC+08:00 offset by default. For a UTC deployment set 
 
 ### Filing and retention
 
-Protocol 12 introduced the following comparison, retained in protocol 13. CredReview treats filing and retaining the same material as potentially overlapping duties. If invoices must not be filed, both “Retain invoices.” and “Invoices must be retained.” pause publication for clarification. A clearly different object or a disjoint scope still passes this comparison. Clarify the boundary or request a reviewed policy replacement. Replay respects recorded protocol 11 outcomes. Run `credreview preflight reproduction/custody-v11.json` to see the two legacy rules that need attention before reuse.
+Protocol 12 introduced the following comparison, retained in protocols 13 and 14. CredReview treats filing and retaining the same material as potentially overlapping duties. If invoices must not be filed, both “Retain invoices.” and “Invoices must be retained.” pause publication for clarification. A clearly different object or a disjoint scope still passes this comparison. Clarify the boundary or request a reviewed policy replacement. Replay respects recorded protocol 11 outcomes. Run `credreview preflight reproduction/custody-v11.json` to see the two legacy rules that need attention before reuse.
 
 ### Try a scope change
 
@@ -63,7 +67,7 @@ Changing a builder option disables submission. Generate the clause again or edit
 
 ### Upgrade safely
 
-Back up the database. Export a full bundle and run `credreview preflight FILE.json`. Review any `unresolved`, `revision_required`, `conflicts` or `split_required` entries. Unsupported active clauses prevent a new batch in that scope. In a registered case, propose an English replacement or retirement referencing the active rule ID. Obtain independent review, publish, secure both approvals and register. Repeat for remaining IDs and preflight a fresh export. Earlier entries stay intact. Republish pending older notices under protocol 13. If an older policy proposal cannot be expressed as approved, withdraw it and submit a new proposal.
+Back up the database. Export a full bundle and run `credreview preflight FILE.json`. Review any `unresolved`, `revision_required`, `conflicts` or `split_required` entries. Unsupported active clauses prevent a new batch in that scope. In a registered case, propose an English replacement or retirement referencing the active rule ID. Obtain independent review, publish, secure both approvals and register. Repeat for remaining IDs and preflight a fresh export. Earlier entries stay intact. Republish pending older notices under protocol 14. If an older policy proposal cannot be expressed as approved, withdraw it and submit a new proposal.
 
 A successful replay means the recorded sequence passed its historical checks. The upgrade preflight applies the current standard separately. A pair may appear in more than one category. An unresolved pair can stop a new batch even when `revision_required` is empty. To try both paths on synthetic exports, run the following commands from the project root. The second command should report rules 23 and 36 and exit with a nonzero status.
 
@@ -129,11 +133,11 @@ Each accepted ballot is reviewed individually. In A, the first three attempts st
 
 ## 2. Install the workbench
 
-Use **Python 3.11 or later** and the complete v0.6.1 project folder, including `dist/`.
+Use **Python 3.11 or later** and the complete v0.6.2 project folder, including `dist/`.
 
 ### Windows
 
-1. Extract the project to a writable local folder. Double-click `Start_Training_Windows.cmd`. The launcher uses the bundled v0.6.1 wheel and creates the seeded training database on first use. Installing missing Python dependencies may require an internet connection.
+1. Extract the project to a writable local folder. Double-click `Start_Training_Windows.cmd`. The launcher uses the bundled v0.6.2 wheel and creates the seeded training database on first use. Installing missing Python dependencies may require an internet connection.
 2. Leave the terminal open and browse to <http://127.0.0.1:8765>.
 3. Sign in with one of the training accounts below. The launcher keeps progress in `training.sqlite3`.
 
@@ -144,7 +148,7 @@ In a terminal, open the project folder and run the following commands. Run the s
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install dist/credreview_workbench-0.6.1-py3-none-any.whl
+python -m pip install dist/credreview_workbench-0.6.2-py3-none-any.whl
 credreview --db training.sqlite3 demo --seed
 credreview --db training.sqlite3 serve
 ```
@@ -194,7 +198,7 @@ LC-012,1200,9000000,true,DEMO-CASHFLOW-012
 
 Use a stable pseudonymous ID and an externally supplied, comparable score. Enter the amount in the currency's smallest unit. For CNY, `10000000` represents CNY 100,000. Use `true` or `false` for eligibility and a controlled source reference in the last column. Keep the underlying documents in your authorised archive.
 
-Internal batches use **equal voting** for the recommendation and show the adaptive tally alongside it for comparison. Research batches can select adaptive voting as the provisional rule. The local service binds to loopback. A shared institutional pilot requires an organisation-managed access setup. See `docs/operations.md` in the v0.6.1 project for proxy configuration and backup procedures.
+Internal batches use **equal voting** for the recommendation and show the adaptive tally alongside it for comparison. Research batches can select adaptive voting as the provisional rule. The local service binds to loopback. A shared institutional pilot requires an organisation-managed access setup. See `docs/operations.md` in the v0.6.2 project for proxy configuration and backup procedures.
 
 ## 5. Reproduce and verify
 
@@ -235,7 +239,7 @@ For an operational audit, obtain the checkpoint independently or use a signed ch
 
 | What you see | What to check |
 | --- | --- |
-| The Windows launcher closes or reports startup failure | Confirm Python 3.11 or later is installed, the files were fully extracted, and the v0.6.1 wheel is in `dist/`. Check the terminal error and network access for installing any missing dependencies. |
+| The Windows launcher closes or reports startup failure | Confirm Python 3.11 or later is installed, the files were fully extracted, and the v0.6.2 wheel is in `dist/`. Check the terminal error and network access for installing any missing dependencies. |
 | The browser cannot connect | Keep the server terminal open and use the address it prints. If port 8765 is occupied, stop the earlier CredReview instance or add `--port 8766` to the manual `serve` command and open that port. |
 | A reviewer cannot vote or an analyst cannot seal | Confirm the reviewer is assigned, the batch is open for voting, and the candidate passes eligibility and budget checks. To seal, check every assigned reviewer has responded. Batches opened under the earlier two-vote rule retain it. |
 | The analyst cannot register | Check that a current independent authorisation exists. After a challenge, a different auditor must issue the replacement. Check the batch for any reported integrity or migration restriction. |

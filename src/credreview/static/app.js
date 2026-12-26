@@ -131,7 +131,7 @@ function messageMarkup() {
 
 function frame(contents, login = false) {
   const u = ui.user;
-  root.innerHTML = `<header><div class="bar"><div class="brand">CredReview v0.6.1 <em>授信审批复核</em></div>
+  root.innerHTML = `<header><div class="bar"><div class="brand">CredReview v0.6.2 <em>授信审批复核</em></div>
     ${u ? `<div class="user"><span>${esc(u.name)} · ${ROLE[u.role]}</span><button id="logout">退出登录</button></div>` : ""}
     </div></header><main class="${login ? "login" : ""}">${contents}</main>`;
   const logout = named("logout");

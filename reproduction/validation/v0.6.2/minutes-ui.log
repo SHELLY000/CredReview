@@ -1,0 +1,3 @@
+QtWebEngine 5.15.2, offscreen. Local reproduction/minutes/minutes.html. Script tests/check_minutes_ui.js
+LOADED True
+RESULT REPORT_UI_OK 90 filter combinations, search, language and reset

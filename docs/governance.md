@@ -1,8 +1,12 @@
-# CredReview v0.6.1 | Corrections and two-party EVM approval
+# CredReview v0.6.2 | Corrections and two-party EVM approval
 
-## English rules in v0.6.1
+## English rules in v0.6.2
 
-Use one evidence duty per clause. Protocol 13 checks for another controlled verb after punctuation, including `&`, `/` and `:`. For example, “File documents & verify invoices.” must be separated into “File documents.” and “Verify invoices.” The latter requires clarification if invoice verification is forbidden. “File documents, invoices.” still represents one duty. This is a controlled vocabulary. A human supervisor must check unusual phrases and their meaning.
+Use one duty per clause. Protocol 14 checks the full object phrase for a second verb in the controlled vocabulary, even after an adverb or in a subordinate clause. “File documents & immediately verify invoices.” and “File documents before you verify invoices.” both require clarification. Submit “File documents.” separately. If an active rule prohibits verification, an analyst must resolve that prohibition through policy review before asking staff to verify invoices. “File documents, invoices.” is a list of objects and remains admissible.
+
+This conservative test can flag a noun that also names an action. Rephrase ambiguous wording. The reader allows selected final nouns, such as “record” in “Retain the buyer confirmation record.” It cannot judge unrestricted paraphrases, synonyms or intent. Supervisors review the substantive meaning.
+
+Archived protocol 13 notices retain their original reading. Run `credreview preflight reproduction/protocol13/U01.json` to see rule 36 flagged before reuse. This example intentionally exits with a nonzero status. The corrected example is `reproduction/protocol13/repaired.json`.
 
 ### Observation calendar
 
@@ -10,7 +14,7 @@ New batches use the fixed UTC+08:00 offset by default. For a UTC deployment set 
 
 ### Filing and retention
 
-Protocol 12 introduced the following comparison, retained in protocol 13. CredReview treats filing and retaining the same material as potentially overlapping duties. If invoices must not be filed, both “Retain invoices.” and “Invoices must be retained.” pause publication for clarification. A clearly different object or a disjoint scope still passes this comparison. Clarify the boundary or request a reviewed policy replacement. Replay respects recorded protocol 11 outcomes. Run `credreview preflight reproduction/custody-v11.json` to see the two legacy rules that need attention before reuse.
+Protocol 12 introduced the following comparison, retained in protocols 13 and 14. CredReview treats filing and retaining the same material as potentially overlapping duties. If invoices must not be filed, both “Retain invoices.” and “Invoices must be retained.” pause publication for clarification. A clearly different object or a disjoint scope still passes this comparison. Clarify the boundary or request a reviewed policy replacement. Replay respects recorded protocol 11 outcomes. Run `credreview preflight reproduction/custody-v11.json` to see the two legacy rules that need attention before reuse.
 
 ### Try a scope change
 
@@ -44,7 +48,7 @@ Changing a builder option disables submission. Generate the clause again or edit
 
 ### Upgrade safely
 
-Back up the database. Export a full bundle and run `credreview preflight FILE.json`. Review any `unresolved`, `revision_required`, `conflicts` or `split_required` entries. Unsupported active clauses prevent a new batch in that scope. In a registered case, propose an English replacement or retirement referencing the active rule ID. Obtain independent review, publish, secure both approvals and register. Repeat for remaining IDs and preflight a fresh export. Earlier entries stay intact. Republish pending older notices under protocol 13. If an older policy proposal cannot be expressed as approved, withdraw it and submit a new proposal.
+Back up the database. Export a full bundle and run `credreview preflight FILE.json`. Review any `unresolved`, `revision_required`, `conflicts` or `split_required` entries. Unsupported active clauses prevent a new batch in that scope. In a registered case, propose an English replacement or retirement referencing the active rule ID. Obtain independent review, publish, secure both approvals and register. Repeat for remaining IDs and preflight a fresh export. Earlier entries stay intact. Republish pending older notices under protocol 14. If an older policy proposal cannot be expressed as approved, withdraw it and submit a new proposal.
 
 A successful replay means the recorded sequence passed its historical checks. The upgrade preflight applies the current standard separately. A pair may appear in more than one category. An unresolved pair can stop a new batch even when `revision_required` is empty. To try both paths on synthetic exports, run the following commands from the project root. The second command should report rules 23 and 36 and exit with a nonzero status.
 
@@ -58,7 +62,7 @@ credreview preflight reproduction/transition-D1b.json
 
 An indeterminate assessment adds no observation. A first supported assessment gives 37/36. A first material error gives 35/36. A first minor error gives 91/90 because its 70 points exceed the prior mean of 50. In a synthetic two-to-two vote, even that small increase can change the adaptive recommendation. The score records assessed performance under these choices and cannot establish integrity.
 
-## Protocol 13 for API clients
+## Protocol 14 for API clients
 
 An authenticated analyst can send the following JSON to `POST /api/rules/preview` with the session and CSRF token. Preview never writes a record. The same `rule` object can replace the clause field on a policy proposal or notice. All approval, case, comparison and evidence fields remain mandatory as applicable.
 
@@ -68,7 +72,7 @@ An authenticated analyst can send the following JSON to `POST /api/rules/preview
 
 The server generates the English clause and a reading with subject, scope, action, direction, amount and operator. If a client also submits a clause, the strings must match exactly. The notice stores the text and derived reading. The same controlled English text can also be submitted directly. Publication rechecks the active set. Opposite actions on the same subject and overlapping scopes conflict when their amount intervals share at least one payable cent. Qualifiers on different axes can overlap. A procedural note leaves substantive comparison to the supervisors.
 
-New notices carry `review_protocol=13`. New batches store `public_review=13`. The opening records `observation_zone`. For released batches the analyst and auditor views include `observation_limit` as an ISO date. Historical replay selects the recorded protocol. Versions 0.3.9 through 0.3.12 used the same protocol identifier. The frozen version 10 reader uses the original grammar, so a replay cannot determine which intermediate build originally admitted a clause. Preflight evaluates the active set under the current grammar.
+New notices carry `review_protocol=14`. New batches store `public_review=14`. The opening records `observation_zone`. For released batches the analyst and auditor views include `observation_limit` as an ISO date. Historical replay selects the recorded protocol. Versions 0.3.9 through 0.3.12 used the same protocol identifier. The frozen version 10 reader uses the original grammar, so a replay cannot determine which intermediate build originally admitted a clause. Preflight evaluates the active set under the current grammar.
 
 When using the preview service, pass the returned `clause_digest` unchanged with the exact clause. An empty or stale digest returns HTTP 409. Non-interactive clients may omit this preview field. The server still validates the submitted rule and its current context. The digest is a check for stale form text, not an authorisation credential. A fresh registration cannot use an old approval. Case corrections can add a rule. Replacement and retirement require a reviewed policy proposal.
 

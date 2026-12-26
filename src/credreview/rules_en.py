@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Protocols 11–13: controlled English allocation rules with explicit scope and bounds.
+"""Protocols 11–14: controlled English allocation rules with explicit scope and bounds.
 
 A publication carries both the original English clause and a server-derived
 reading. Only the latter and the canonical grammar determine automatic overlap.
@@ -22,7 +22,8 @@ LATIN = re.compile(r"""[A-Za-z0-9 \n\t\r.,:;()'"/%+&$=<>!_?–—≥≤≠−-]+
 NUMBER = re.compile(r"(?:0|[1-9][0-9]{0,11})(?:\.[0-9]{1,2})?")
 FORM = re.compile(r"(.+?)\s*,?\s*\b(must not|shall not|must|shall|may|need not)\s+"
                   r"(count|be included|be retained|be verified|be filed)(?: towards cash flow)?$")
-CURRENT_PROTOCOL = 13
+CURRENT_PROTOCOL = 14
+ENGLISH_PROTOCOLS = (11, 12, 13, 14)
 VERBS = ("verify|check|review|request|confirm|compare|require|retain|keep|file|"
          "attach|archive|record|preserve|safeguard|photocopy|document|collect|inspect|retire|"
          "withdraw|remove|replace|examine|validate|obtain|apply|assess|use")
@@ -32,6 +33,23 @@ LEGACY_SECOND = re.compile(rf"^(.+?),\s*({VERBS})\b")
 # Do not infer a second duty from a separator alone (e.g. a list of nouns).
 # A verb after punctuation is ambiguous even when the operator omits spaces.
 SECOND = re.compile(rf"""[,/&:+.!?()–—-]\s*["']?\s*(?:then |also |please |to )*(?:{VERBS})\b""")
+# From protocol 14, examine the whole object phrase, irrespective of the
+# separator or intervening modifiers. Preserve protocol 13's earlier checks.
+ACTION_WORD = re.compile(rf"\b(?:{VERBS})\b")
+# These final nouns are common in single-object evidence instructions.
+# A controlled action must have an object. Ambiguous wording elsewhere
+# requires clarification, even if the author intended a noun.
+FINAL_NOUN = re.compile(r"\b(?:the|a|an) [a-z -]+ (?:record|document|file|request|review|check)$")
+
+
+def _extra_action(phrase):
+    for token in ACTION_WORD.finditer(phrase):
+        if token.end() == len(phrase) and FINAL_NOUN.search(phrase):
+            continue
+        return True
+    return False
+
+
 HINT = "Use one English rule. Select a subject, scope and action or describe one evidence check in English."
 
 
@@ -95,7 +113,7 @@ def _fields(subject):
 
 
 def reading(text, *, protocol=CURRENT_PROTOCOL):
-    require(protocol in (11, 12, 13), "Unknown English reading protocol")
+    require(protocol in ENGLISH_PROTOCOLS, "Unknown English reading protocol")
     require(english(text),HINT,409)
     line=" ".join(text.lower().split()).rstrip(".")
     require(not re.search(r";|(?<![0-9])\. |\b(?:and|then|also)\s+(?:the |all |each )?(?:attach|keep|archive|file|retain|exclude|include|count|photocopy|safeguard)\b",line),
@@ -130,6 +148,8 @@ def reading(text, *, protocol=CURRENT_PROTOCOL):
     require(m and not re.search(r"\b(?:and|or|then|also|but)\b",line),HINT,409)
     rest=m.group(2)
     second = SECOND.search(rest) if protocol >= 13 else LEGACY_SECOND.match(rest)
+    if protocol >= 14 and not second:
+        second = _extra_action(rest)
     require(not second,"One instruction per rule. Split the second evidence duty.",409)
     return dict(kind="procedure",subject=rest,scope="manual",direction="must",action=m.group(1),
                 operator="",amount="",additional=[],split_required=False)
@@ -180,7 +200,7 @@ def conflict_state(a, b, *, protocol=CURRENT_PROTOCOL):
     An unresolved overlap blocks publication. Restate the duty with an
     explicit object or replace the active rule under policy review.
     """
-    require(protocol in (11, 12, 13), "Unknown English comparison protocol")
+    require(protocol in ENGLISH_PROTOCOLS, "Unknown English comparison protocol")
     if not valid(a, protocol=protocol) or not valid(b, protocol=protocol):
         # Keep legacy conflict detection for clauses outside the English grammar.
         return "conflict" if historical.conflict(a,b) else "unknown"

@@ -1,0 +1,5 @@
++ python -m credreview delay-study --out <scratch>/lag
++ python scripts/render_delay.py <scratch>/lag
++ node tests/check_delay.cjs <scratch>/lag/delay.html
+Checked 312 bilingual selections and 52 CSV downloads with a minimal DOM.
++ python -m credreview replay-panel src/credreview/examples/panel.csv --first-round 2 --out <scratch>/panel

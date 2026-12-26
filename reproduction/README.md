@@ -1,6 +1,6 @@
 # How to read the evidence
 
-The v0.6.1 results are in [validation/v0.6.1/](validation/v0.6.1/). Logs in the parent validation directory are retained from v0.6.0. The protocol12 directory contains three archived examples and a mixed-protocol repair. No real borrower data is included. See [the current test record](../docs/TESTING-v0.6.1.md).
+Current results are in [validation/v0.6.2/](validation/v0.6.2/). Earlier subfolders contain dated historical checks. The four U-series exports in protocol13/ were generated with v0.6.1. They record controlled examples of compound instructions. The repaired export starts with 39 v0.6.1 events and ends with protocol 14 approval and reuse. All inputs are synthetic. See [the test record](../docs/TESTING-v0.6.2.md).
 
 The minutes/ directory covers 56 public motions across 27 documents with 50 comparable results. Follow ../docs/public-records.md to inspect the transcription. The probes/ directory contains 420 artificial edits against that coding. Neither file is a record of live underwriting. The validation/ directory includes test logs and a filtered browser trace of a separate synthetic workflow.
 

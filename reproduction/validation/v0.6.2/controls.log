@@ -1,0 +1,18 @@
++ python tests/check_boundaries.py
+cents.csv 841 537 841
+scopes.csv 100 92 100
+Invalid specs rejected 18
++ python tests/check_vote_matrix.py
+Counter({'pending': 369, 'released': 256, 2: 96, 3: 64, 1: 64, 'tie': 54, 4: 16, 0: 16})
++ python tests/check_amount_matrix.py
++ python tests/check_scope.py
+All nine combinations agree.
++ python tests/check_upgrade.py
+A3.json historical replay OK, English revision required
+A4.json historical replay OK, English revision required
+A5.json historical replay OK, English revision required
+A6.json historical replay OK, English revision required
+A7.json historical replay OK, English revision required
+Preserved 26 earlier events and opened a new batch after supervised replacement.
++ python scripts/check_amounts.py
+Eight amount comparisons agree at publication, opening and in the reviewer demo.

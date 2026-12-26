@@ -84,7 +84,7 @@ def check_addition(clause, active_rules, removed=None, *, protocol=rules_en.CURR
             require(_rules_v10.valid(rule["clause"]), "Invalid protocol 10 rule",409)
             require(not _rules_v10.conflict(clause,rule["clause"]), "Protocol 10 conflict",409)
         return
-    if protocol in (11, 12, 13):
+    if protocol in rules_en.ENGLISH_PROTOCOLS:
         rules_en.reading(clause, protocol=protocol)
         for rule in active_rules:
             if rule["id"] == removed:
@@ -318,7 +318,8 @@ def make(s, actor, kind, data, *, replay=False, current_ids=None):
         if mode == "policy":
             require(clause == s["pending_revision"]["clause"],"Publish the exact reviewed policy clause")
         rows = data.get("checks")
-        v13 = not replay or s.get("public_review",0) >= 13 or data.get("review_protocol") == 13
+        v14 = not replay or s.get("public_review",0) >= 14 or data.get("review_protocol") == 14
+        v13 = v14 or s.get("public_review",0) >= 13 or data.get("review_protocol") == 13
         v12 = v13 or s.get("public_review",0) >= 12 or data.get("review_protocol") == 12
         v11 = v12 or s.get("public_review",0) >= 11 or data.get("review_protocol") == 11
         v10 = v11 or s.get("public_review",0) >= 10 or data.get("review_protocol") == 10
@@ -360,11 +361,11 @@ def make(s, actor, kind, data, *, replay=False, current_ids=None):
                 needs_boundary = requires_sample(clause, base["limited"])
                 if modern:
                     if v10:
-                        base["reading"] = (rules_en.reading(clause, protocol=13 if v13 else 12 if v12 else 11)
+                        base["reading"] = (rules_en.reading(clause, protocol=14 if v14 else 13 if v13 else 12 if v12 else 11)
                                            if v11 else _rules_v10.reading(clause))
                     elif v9:
                         base["reading"] = current_checks.reading(clause)
-                    base["review_protocol"] = 13 if v13 else 12 if v12 else 11 if v11 else 10 if v10 else 9 if v9 else 8 if v8 else 7 if current else 6 if latest else 5 if precise else 4
+                    base["review_protocol"] = 14 if v14 else 13 if v13 else 12 if v12 else 11 if v11 else 10 if v10 else 9 if v9 else 8 if v8 else 7 if current else 6 if latest else 5 if precise else 4
                     if precise and checks_api.manual_amount(clause):
                         base["manual_amount"] = True
                         needs_boundary = True
@@ -392,7 +393,7 @@ def make(s, actor, kind, data, *, replay=False, current_ids=None):
                     *(row["actor"] for row in s["decision_log"])}
         require(actor not in excluded and actor not in cur["approvals"],"Independent supervisors required",403)
     extra = {}
-    if cur.get("review_protocol") in (4, 5, 6, 7, 8, 9, 10, 11, 12, 13):
+    if cur.get("review_protocol") in range(4, rules_en.CURRENT_PROTOCOL + 1):
         if vote == "approve":
             extra["compatibility"] = compatibility(s, cur, data, supervisor=True)
         if data.get("request_limit"):
@@ -487,7 +488,8 @@ def coverage(s, data, *, replay=False):
     require(isinstance(values,dict) and set(values)=={c["id"] for c in s["candidates"]},
             "Apply the published standards to the entire shortlist",409)
     if not replay or s.get("public_review",0) >= 3 or any(isinstance(v,dict) for v in values.values()):
-        v13 = not replay or s.get("public_review",0) >= 13 or data.get("coverage_protocol") == 13
+        v14 = not replay or s.get("public_review",0) >= 14 or data.get("coverage_protocol") == 14
+        v13 = v14 or s.get("public_review",0) >= 13 or data.get("coverage_protocol") == 13
         v12 = v13 or s.get("public_review",0) >= 12 or data.get("coverage_protocol") == 12
         v11 = v12 or s.get("public_review",0) >= 11 or data.get("coverage_protocol") == 11
         v10 = v11 or s.get("public_review",0) >= 10 or data.get("coverage_protocol") == 10
@@ -499,7 +501,9 @@ def coverage(s, data, *, replay=False):
         precise = latest or s.get("public_review",0) >= 5 or data.get("coverage_protocol") == 5
         modern = precise or s.get("public_review",0)>=4 or any("locator" in v for v in values.values() if isinstance(v,dict))
         result = {"standards_checked":private_checks(s, values, modern=modern, precise=precise, checks=checks_api)}
-        if v13 and s.get("public_review",0) < 13:
+        if v14 and s.get("public_review",0) < 14:
+            result["coverage_protocol"] = 14
+        elif v13 and s.get("public_review",0) < 13:
             result["coverage_protocol"] = 13
         elif v12 and s.get("public_review",0) < 12:
             result["coverage_protocol"] = 12
@@ -536,7 +540,7 @@ def validate_staff(events):
             draft = p if kind == "rule_published" else drafts[p["rule_id"]]
             if "scope_ids" in draft:
                 actual = rules(events[:e["seq"]-1], *contexts[e["batch"]])
-                if draft.get("review_protocol") in (4, 5, 6, 7, 8, 9, 10, 11, 12, 13) and draft["operation"]!="retire":
+                if draft.get("review_protocol") in range(4, rules_en.CURRENT_PROTOCOL + 1) and draft["operation"]!="retire":
                     check_addition(draft["clause"], actual, draft.get("replaces"), protocol=draft["review_protocol"])
                 require(draft["scope_ids"] == [r["id"] for r in actual], "Stale rule list")
         if kind=="user_created":
@@ -556,7 +560,7 @@ def validate_staff(events):
             require(all(a in enabled for a in entries[p["rule_id"]]),"Inactive supervisor")
         elif kind=="batch_opened" and p.get("public_review"):
             if p["public_review"] >= 4:
-                require(p["public_review"] in (4, 5, 6, 7, 8, 9, 10, 11, 12, 13), "Unknown review protocol")
+                require(p["public_review"] in range(4, rules_en.CURRENT_PROTOCOL + 1), "Unknown review protocol")
                 check_snapshot(p.get("standards",[]), protocol=p["public_review"])
             require(p.get("standards",[])==rules(events[:e["seq"]-1],p["domain"],p["data_class"]),
                     "Published rule snapshot mismatch")

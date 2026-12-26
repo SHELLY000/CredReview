@@ -20,7 +20,7 @@ def render(folder):
         if min(r[k] for k in ("correct","wrong","unresolved")) < 0 or r["n"] != sum(
                 r[k] for k in ("correct","wrong","unresolved")):
             raise ValueError("inconsistent summary")
-    if expected or design["code_version"] != "0.6.1":
+    if expected or design["code_version"] != "0.6.2":
         raise ValueError("wrong release or incomplete analysis")
     template = Path(__file__).with_name("delay_template.html").read_text(encoding="utf8")
     payload = json.dumps(rows, separators=(",",":"), allow_nan=False).replace("<",r"\u003c")

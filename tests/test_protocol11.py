@@ -64,5 +64,5 @@ class ProtocolTransition(unittest.TestCase):
             self.assertEqual(case.db.export("audit1"), before)
         data["clause_digest"] = preview_digest(data["clause"])
         event = case.db.publish_rule("analyst", "A", data)
-        self.assertEqual(event["payload"]["review_protocol"], 13)
+        self.assertEqual(event["payload"]["review_protocol"], 14)
         self.assertEqual(verify_bundle(case.db.export("audit1"))["seq"], len(before["events"]) + 1)

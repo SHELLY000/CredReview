@@ -1,0 +1,11 @@
+Linux x86_64 3.12.16 0.6.2
+35 wheel files match source.
+extra 74 Counter({'stopped': 45, 'registered': 29})
+72 distinct pairs. New trials: Counter({'stopped': 10, 'registered': 6})
+amount_matrix 625 Counter({'conflict': 395, 'compatible': 230})
+english_controls 26 Counter({'409': 16, 'registered': 10})
+Controlled verbs: 29
+Protocol 10 exports, unresolved, split: [30, 11, 3]
+Protocol 12 exports, unresolved, split: [3, 3, 3]
+Protocol 13 exports, unresolved, split: [4, 4, 4]
+Offline gate replay: 34 events. Witnesses: [21, 27, 34]

@@ -1,8 +1,4 @@
-# CredReview v0.6.1
-
-[![DOI for CredReview v0.6.1](https://zenodo.org/badge/DOI/10.5281/zenodo.25658386.svg)](https://doi.org/10.5281/zenodo.25658386)
-
-**Released 26 December 2026** · [GitHub release](https://github.com/SHELLY000/CredReview/releases/tag/v0.6.1) · [How to cite](#cite-credreview)
+# CredReview v0.6.2
 
 CredReview is an authenticated, self-hosted workbench for reviewing credit-ranking exceptions. Risk and audit teams can freeze a shortlist and its policy reference, collect independent votes, authorize or correct a recommendation, and export evidence for later replay. Researchers can run paired comparisons of fixed and evidence-updated panel weights. The workbench makes one priority allocation per batch and registers an approved recommendation in its own log.
 
@@ -10,7 +6,13 @@ CredReview is an authenticated, self-hosted workbench for reviewing credit-ranki
 
 Open `CredReview_Reviewer_Demo.html` locally. Select English or Chinese. Start with the same 3-to-1 voting intentions in Cases A to D. Compare eligibility, the registered applicant and each reviewer’s next weight. In Case B open **Rule review** and switch from domestic to foreign receipts.
 
-## What changed in v0.6.1
+## What changed in v0.6.2
+
+Protocol 14 checks for a second controlled action throughout the object phrase. For example, “File documents & immediately verify invoices.” and “File documents before you verify invoices.” require separate instructions. “File documents, invoices.” remains one instruction. A supervisor must still check the meaning of unfamiliar wording.
+
+Back up the database and run `credreview preflight FULL_EXPORT.json` before opening a new batch. Historical records replay under their recorded protocols. If a rule requires a split, use a supervised replacement or retirement and obtain fresh approvals. See the [verification record](docs/TESTING-v0.6.2.md).
+
+## Retained from v0.6.1
 
 - Protocol 13 stops compound English evidence duties at preview and publication. One example is `File documents & verify invoices.` Split the actions and review each against the active rules. A list such as `File documents, invoices.` remains valid.
 - New batches use UTC+08:00 for payment observation dates by default. Set `CREDREVIEW_OBSERVATION_ZONE=UTC` before opening a batch to keep UTC. The workbench displays the batch zone and last permitted date. Event timestamps stay in UTC.
@@ -52,7 +54,7 @@ python scripts/render_delay.py lag-output
 - Protocol 12 applies the same overlap test to structured and imperative filing and retention duties. Historical decisions keep their recorded rules. Try `credreview preflight reproduction/custody-v11.json` for a 46-event legacy example.
 - The new [interactive tie study](reproduction/tie_study.html) runs offline in English and Chinese. It compares full history, three rolling windows, decay, random resolution and deferral on matched synthetic cases. Two disjoint seed sets are included. Open the downloaded HTML in your browser. Institutional recommendations remain equal-weighted.
 - Decision export schema 2 separates available evidence, actual review and latent shared errors. See [research methods](docs/research.md) and the [replication plan](docs/replication.md).
-- An optional [scikit-learn cross-check](scripts/compare_sklearn.py) tests tally agreement using exported ballots. The [verification guide](docs/TESTING-v0.6.1.md) lists commands, test coverage and platform limits.
+- An optional [scikit-learn cross-check](scripts/compare_sklearn.py) tests tally agreement using exported ballots. The [verification guide](docs/TESTING-v0.6.2.md) lists commands, test coverage and platform limits.
 
 New rules use controlled English. Analysts can select the subject, scope, action and an optional CNY bound. The server records an English clause and its interpretation. A single procedural evidence duty remains subject to human judgement. The [English manual](docs/user-manual.md) describes the fields and the [API guide](docs/governance.md) gives a payload.
 
@@ -64,7 +66,7 @@ Decision review and reviewer assessment are separated in either order. A decisio
 
 The assessment form appears only for eligible ballots. Review signals use explicit support for a specific registration and topic. A correction needs a fresh registration reference. Retired policies point to the current successor.
 
-See the [user manual](docs/user-manual.md), [governance controls](docs/governance.md) and [validation record](docs/TESTING-v0.6.1.md).
+See the [user manual](docs/user-manual.md), [governance controls](docs/governance.md) and [validation record](docs/TESTING-v0.6.2.md).
 
 ## Counting valid votes
 
@@ -138,16 +140,12 @@ Authorised auditors can export a complete bundle, a minimal checkpoint, or a clo
 
 ## Cite CredReview
 
-For studies that use **CredReview v0.6.1**, cite the archived version used in your analysis.
+Zhou, L. (2026). *CredReview* (Version 0.6.2) [Computer software]. [Source repository](https://github.com/SHELLY000/CredReview). See [CITATION.cff](CITATION.cff).
 
-> Zhou, L. (2026). *CredReview* (Version v0.6.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25658386
-
-- **Source code for v0.6.1** — https://github.com/SHELLY000/CredReview/tree/v0.6.1
-- **All versions** — https://doi.org/10.5281/zenodo.25039897
-- **Machine-readable citation** — [CITATION.cff](CITATION.cff)
+[Zenodo record for the version series](https://doi.org/10.5281/zenodo.25039897) · [Prior release, v0.6.1](https://doi.org/10.5281/zenodo.25658386)
 
 ## Upgrade an existing installation
 
-Back up the workspace before upgrading. Extract the release into a clean directory. An older top-level `credreview/` directory can take precedence over the installed package. Do not open a database with an older client after recording new event types. For an existing manual installation, use a fresh virtual environment or reinstall that wheel with `python -m pip install --force-reinstall dist/credreview_workbench-0.6.1-py3-none-any.whl`.
+Back up the workspace before upgrading. Extract the release into a clean directory. An older top-level `credreview/` directory can take precedence over the installed package. Do not open a database with an older client after recording new event types. For an existing manual installation, use a fresh virtual environment or reinstall that wheel with `python -m pip install --force-reinstall dist/credreview_workbench-0.6.2-py3-none-any.whl`.
 
 When upgrading a database with active unclassified restrictions from 0.1.0, the relevant institutional domain pauses opening and registration. Assessments carrying a source label enter the weights of same-class batches; unlabelled 0.1.0 assessments do not feed new-batch weights (they remain auditable in the unfiltered ledger view). See [migration and Windows acceptance](docs/operations.md#migrate-an-existing-database).

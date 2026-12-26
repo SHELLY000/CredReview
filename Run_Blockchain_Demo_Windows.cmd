@@ -16,7 +16,7 @@ if not exist ".venv\Scripts\python.exe" (
   if errorlevel 1 goto problem
 )
 set "PYTHON=%CD%\.venv\Scripts\python.exe"
-"%PYTHON%" -m pip install --no-input --force-reinstall "dist\credreview_workbench-0.6.1-py3-none-any.whl"
+"%PYTHON%" -m pip install --no-input --force-reinstall "dist\credreview_workbench-0.6.2-py3-none-any.whl"
 if errorlevel 1 goto problem
 if not exist "src\chain\node_modules\ganache\package.json" (
   call npm --prefix src/chain ci --ignore-scripts --no-fund --no-audit

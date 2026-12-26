@@ -1,0 +1,11 @@
++ python -m credreview evaluate --out <scratch>/fresh
++ python tests/check_study.py <scratch>/fresh
+Checked 11520 matched cases and 910 summary rows for seeds range(0, 12)
+Checked 11520 matched cases and 910 summary rows for seeds range(12, 24)
+Checked 103680 unique strategy rows, 324 seed-arm groups, 27 pooled groups and 349 latent errors.
+Export schema and seed partition verified.
++ python scripts/compare_sklearn.py <scratch>/fresh
++ node tests/check_report.cjs <scratch>/fresh/tie_study.html
+260 selections, report rendering logic, language, cost, reset and CSV naming passed in a Node DOM stub.
++ node tests/check_report.cjs <scratch>/fresh/tie_study.html --fallback
+260 selections, report rendering logic, language, cost, reset and CSV naming passed in a Node DOM stub.

@@ -39,7 +39,7 @@ def render(source, target):
               handletextpad=.45,handlelength=1.1,fontsize=8.2,labelcolor=ink)
     target.mkdir(parents=True,exist_ok=True)
     for fmt in ["pdf","png"]:
-        fig.savefig(target/("memory_by_seed."+fmt),dpi=480,metadata={"Creator":"CredReview 0.6.1"} if fmt=="pdf" else {})
+        fig.savefig(target/("memory_by_seed."+fmt),dpi=480,metadata={"Creator":"CredReview 0.6.2"} if fmt=="pdf" else {})
     plt.close(fig)
     print("Post-switch",post,"stable",stable)
 

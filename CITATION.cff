@@ -1,13 +1,8 @@
 cff-version: 1.2.0
-message: "If you use CredReview v0.6.1, please cite the archived software using the version DOI below."
+message: "Please cite CredReview v0.6.2 and identify the version used in your analysis."
 title: CredReview
 type: software
-version: "v0.6.1"
-date-released: "2026-12-26"
-doi: "10.5281/zenodo.25658386"
-url: "https://doi.org/10.5281/zenodo.25658386"
-commit: "1efcb1eb205c5e10cbad4b87cea3993bd72264a2"
-repository-artifact: "https://zenodo.org/records/25658386"
+version: "v0.6.2"
 repository-code: "https://github.com/SHELLY000/CredReview"
 authors:
   - family-names: Zhou

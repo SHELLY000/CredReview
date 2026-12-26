@@ -1,0 +1,84 @@
++ python tests/check_delay.py <scratch>/lag <scratch>/fresh
+Verified 8640 input rounds, 46080 case-lag rows, 92160 policy choices, 7680 one-round matches and 312 summary cells.
++ python -m credreview experiment-3to1 --out <scratch>/three-again
++ python tests/compare_summary.py <scratch>/three-again/summary.json reproduction/experiment_3to1.json
+Summary matches (only root environment and generated_at excluded).
++ python -m credreview evaluate --out <scratch>/repeat
++ python tests/compare_summary.py <scratch>/repeat/summary.json reproduction/summary.json
+Summary matches (only root environment and generated_at excluded).
++ python tests/check_controlled_pairs.py
+74 checks; 74 agreed
+D1a True stopped 35
+D1b True stopped 35
+D1c True stopped 35
+D1d True registered 46
+D2a True stopped 35
+D2b True stopped 35
+D2c True stopped 35
+D2d True registered 46
+D3a True stopped 35
+D3b True stopped 35
+D3c True stopped 35
+D3d True registered 46
+D4a True stopped 35
+D4b True stopped 35
+D4c True registered 46
+D4d True registered 46
+S1 True stopped 35
+S2 True stopped 35
+S3 True stopped 35
+S4 True stopped 35
+S5 True stopped 35
+S6 True registered 46
+S7 True registered 46
+S8 True registered 46
+R1 True stopped 35
+R2 True registered 46
+R3 True stopped 35
+R4 True registered 46
+R5 True registered 46
+R6 True registered 46
+H1 True registered 46
+H2 True registered 46
+H3 True registered 46
+H4 True registered 46
+C1a True stopped 35
+C1b True stopped 35
+C1c True stopped 35
+C1d True stopped 35
+C2a True stopped 35
+C2b True stopped 35
+C2c True stopped 35
+C2d True stopped 35
+C3a True registered 46
+C3b True registered 46
+C3c True registered 46
+C3d True registered 46
+T01 True stopped 35
+T02 True stopped 35
+T03 True stopped 35
+T04 True stopped 35
+T05 True stopped 35
+T06 True stopped 35
+T07 True stopped 35
+T08 True registered 46
+T09 True registered 46
+T10 True registered 46
+T11 True stopped 35
+T12 True stopped 35
+U01 True stopped 35
+U02 True stopped 35
+U03 True stopped 35
+U04 True stopped 35
+U05 True stopped 35
+U06 True stopped 35
+U07 True stopped 35
+U08 True stopped 35
+U09 True stopped 35
+U10 True stopped 35
+U11 True registered 46
+U12 True registered 46
+U13 True registered 46
+U14 True registered 46
+U15 True registered 46
+U16 True registered 46

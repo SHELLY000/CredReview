@@ -1,6 +1,6 @@
 {
-  "spec_version": "0.6.1",
-  "code_version": "0.6.1",
+  "spec_version": "0.6.2",
+  "code_version": "0.6.2",
   "seeds": {
     "historical": 20261206,
     "ballot": 87100,
@@ -9,7 +9,7 @@
     "tie_break": 65100,
     "per_seed": 12
   },
-  "generated_at": "2026-12-26T08:25:07+00:00",
+  "generated_at": "2026-12-26T14:34:15+00:00",
   "historical_execution": {
     "source_rows": 1000,
     "source_good": 700,

@@ -53,4 +53,4 @@ class CustodyTests(unittest.TestCase):
 
     def test_unrecognized_english_protocol_is_rejected(self):
         with self.assertRaises(RuleError):
-            conflict_state("File receipts.", "File invoices.", protocol=14)
+            conflict_state("File receipts.", "File invoices.", protocol=15)

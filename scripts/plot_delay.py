@@ -42,7 +42,7 @@ def plot(source, dest):
                bbox_to_anchor=(.535,1.01),ncol=2,frameon=False,labelcolor=ink,fontsize=8.8)
     dest.mkdir(parents=True,exist_ok=True)
     for ext in ("pdf","png"):
-        fig.savefig(dest/("delay_by_policy."+ext),dpi=550,metadata={"Creator":"CredReview 0.6.1"})
+        fig.savefig(dest/("delay_by_policy."+ext),dpi=550,metadata={"Creator":"CredReview 0.6.2"})
     plt.close(fig)
 
 

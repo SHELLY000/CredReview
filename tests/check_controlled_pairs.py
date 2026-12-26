@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""CredReview v0.6.1. Run from a fresh distribution root using the installed wheel.
+"""CredReview v0.6.2. Run from a fresh distribution root using the installed wheel.
 Uses the project's transaction fixtures, with independent expected outcomes and traces.
 Approval is scripted to isolate the software's checks. No real cases or funds.
 """
@@ -76,6 +76,29 @@ for number, clause in enumerate([
                   "register" if number in (8, 9, 10) else "block"))
 
 
+# Separate protocol 14 cases from the 58 existing expectations.
+for number, clause in enumerate((
+    "File documents & immediately verify invoices.",
+    "File documents, promptly verify invoices.",
+    "File documents before you verify invoices.",
+    "File documents plus verify invoices.",
+    "File documents after you carefully verify invoices.",
+    "File documents / independently VERIFY invoices.",
+    "File documents: first confirm payment.",
+    "Every analyst shall file documents before you verify invoices.",
+    "File documents (please immediately check invoices).",
+    "File documents to verify invoices.",
+    "File documents, receipts.",
+    "File documents before the deadline.",
+    "File receipts & contracts.",
+    "File documents: buyer copy.",
+    "Retain the buyer confirmation record.",
+    "File documents promptly.",
+), 1):
+    tests.append((f"U{number:02d}", "Invoices must not be verified.", clause,
+                  "block" if number <= 10 else "register"))
+
+
 def publish(x,a,clause):
     d=draft(x.db.batch('analyst',a['batch']))
     d.update(clause=clause,limited=False)
@@ -119,4 +142,4 @@ with open(out/'extra.csv','w',encoding="utf8",newline='') as f:
 print(len(rows),'checks;',sum(r["Match"] for r in rows),'agreed')
 for r in rows:print(r['ID'],r['Match'],r['Outcome'],r['Events'])
 
-assert len(rows)==58 and all(r["Match"] for r in rows)
+assert len(rows)==74 and all(r["Match"] for r in rows)

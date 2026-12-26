@@ -5,7 +5,7 @@
 | Check | Observed result |
 |---|---|
 | Unit and integration | 228 tests passed in each installation. The two runs exercise the same suite. All 35 packaged entries under credreview/ match the source files. |
-| English rule publication | 58/58 expected outcomes, including 12 new controls. 35 stopped before writing and 23 proceeded to a follow-on batch. See [the input matrix](../reproduction/extra.csv). |
+| English rule publication | 58/58 expected outcomes, including 12 new controls. 35 stopped before writing and 23 proceeded to a follow-on batch. See the first 58 rows of [the expanded input matrix](../reproduction/extra.csv). |
 | Preview | T04, T05 and T06 returned HTTP 409. The “documents, invoices” list returned HTTP 200. Supervised review is still required for admissible proposals. |
 | Transition | Three protocol 12 exports replayed at 46 events. Rule 36 required a split. A separate 39-event database created with v0.6.0 blocked reuse. Four invalid repairs left the log unchanged. The dual-approved replacement preserved all 39 events and enabled registration in batch C at event 52. |
 | Observation dates | Tested Beijing 00:01, 07:59, 08:00, 15:30 and New Year midnight under both UTC+08:00 and UTC. Today and yesterday were accepted under the pinned calendar. Tomorrow was rejected without a write. The event stream replayed after changing the process setting. |
