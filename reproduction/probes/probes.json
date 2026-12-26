@@ -1,0 +1,32 @@
+{
+  "basis": "single artificial edits relative to the unchanged bundled coding",
+  "runs": 420,
+  "change_report": {
+    "n": 50,
+    "result": {
+      "mismatch": 50
+    },
+    "comparison": {
+      "different": 50
+    }
+  },
+  "drop_response": {
+    "n": 186,
+    "result": {
+      "rejected": 186
+    },
+    "comparison": {
+      "not_run": 186
+    }
+  },
+  "reverse_vote": {
+    "n": 184,
+    "result": {
+      "match": 169,
+      "tie": 15
+    },
+    "comparison": {
+      "different": 184
+    }
+  }
+}

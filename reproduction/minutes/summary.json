@@ -1,0 +1,169 @@
+{
+  "code_version": "0.6.1",
+  "schema": "motion-v1",
+  "bundled": true,
+  "sha256": {
+    "motions.csv": "ecf8a2e1dffe25b24cff69440bdedca5ab3d067acd70451d08b64a1913de9cee",
+    "ballots.csv": "308b2de8f5d27f67740c6416630a36d9cd9cd53e5632952a7cd1c1ffa8c9bf79"
+  },
+  "motions": 56,
+  "counts": {
+    "match": 50,
+    "mismatch": 0,
+    "tie": 0,
+    "no_valid_votes": 0,
+    "no_counts": 4,
+    "no_vote": 2,
+    "missing_result": 0
+  },
+  "reported_carried": 53,
+  "evidence": {
+    "named": 48,
+    "counts": 2,
+    "unquantified": 4,
+    "none": 2
+  },
+  "votes": {
+    "yes": 184,
+    "no": 10,
+    "abstain": 1,
+    "unable": 1
+  },
+  "split": 5,
+  "comparable": 50,
+  "coverage": 0.8928571428571429,
+  "agreement": 1.0,
+  "constant_carried_matches": 49,
+  "repeated_keys": 5,
+  "flagged_keys": 2,
+  "by_body": {
+    "EXIM": {
+      "motions": 46,
+      "counts": {
+        "match": 46,
+        "mismatch": 0,
+        "tie": 0,
+        "no_valid_votes": 0,
+        "no_counts": 0,
+        "no_vote": 0,
+        "missing_result": 0
+      },
+      "reported_carried": 46,
+      "evidence": {
+        "named": 46,
+        "counts": 0,
+        "unquantified": 0,
+        "none": 0
+      },
+      "votes": {
+        "yes": 165,
+        "no": 5,
+        "abstain": 1,
+        "unable": 1
+      },
+      "split": 5,
+      "comparable": 46,
+      "coverage": 1.0,
+      "agreement": 1.0,
+      "constant_carried_matches": 46,
+      "repeated_keys": 5,
+      "flagged_keys": 2
+    },
+    "SD": {
+      "motions": 1,
+      "counts": {
+        "match": 1,
+        "mismatch": 0,
+        "tie": 0,
+        "no_valid_votes": 0,
+        "no_counts": 0,
+        "no_vote": 0,
+        "missing_result": 0
+      },
+      "reported_carried": 1,
+      "evidence": {
+        "named": 1,
+        "counts": 0,
+        "unquantified": 0,
+        "none": 0
+      },
+      "votes": {
+        "yes": 9,
+        "no": 0,
+        "abstain": 0,
+        "unable": 0
+      },
+      "split": 0,
+      "comparable": 1,
+      "coverage": 1.0,
+      "agreement": 1.0,
+      "constant_carried_matches": 1,
+      "repeated_keys": 0,
+      "flagged_keys": 0
+    },
+    "UT": {
+      "motions": 4,
+      "counts": {
+        "match": 0,
+        "mismatch": 0,
+        "tie": 0,
+        "no_valid_votes": 0,
+        "no_counts": 4,
+        "no_vote": 0,
+        "missing_result": 0
+      },
+      "reported_carried": 4,
+      "evidence": {
+        "named": 0,
+        "counts": 0,
+        "unquantified": 4,
+        "none": 0
+      },
+      "votes": {
+        "yes": 0,
+        "no": 0,
+        "abstain": 0,
+        "unable": 0
+      },
+      "split": 0,
+      "comparable": 0,
+      "coverage": 0.0,
+      "agreement": null,
+      "constant_carried_matches": 0,
+      "repeated_keys": 0,
+      "flagged_keys": 0
+    },
+    "WI": {
+      "motions": 5,
+      "counts": {
+        "match": 3,
+        "mismatch": 0,
+        "tie": 0,
+        "no_valid_votes": 0,
+        "no_counts": 0,
+        "no_vote": 2,
+        "missing_result": 0
+      },
+      "reported_carried": 2,
+      "evidence": {
+        "named": 1,
+        "counts": 2,
+        "unquantified": 0,
+        "none": 2
+      },
+      "votes": {
+        "yes": 10,
+        "no": 5,
+        "abstain": 0,
+        "unable": 0
+      },
+      "split": 0,
+      "comparable": 3,
+      "coverage": 0.6,
+      "agreement": 1.0,
+      "constant_carried_matches": 2,
+      "repeated_keys": 0,
+      "flagged_keys": 0
+    }
+  }
+}

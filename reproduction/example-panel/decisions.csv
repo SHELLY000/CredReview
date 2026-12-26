@@ -1,0 +1,7 @@
+case_id,round,ballots,independent_choice,equal_proposal,eligible,defer,known_1,known_2,known_3,known_4,full_w1,full_w2,full_w3,full_w4,full,last20_w1,last20_w2,last20_w3,last20_w4,last20,reference,in_period
+C0,0,AABB,,,1,,0,0,0,0,1,1,1,1,,1,1,1,1,,A,0
+C1,1,AABB,,,1,,0,0,0,0,1,1,1,1,,1,1,1,1,,B,0
+C2,2,AABB,,,1,,1,0,1,0,37/36,1,35/36,1,A,37/36,1,35/36,1,A,A,1
+C3,3,BBBA,A,B,0,A,2,0,2,0,1,1,1,1,A,1,1,1,1,A,B,1
+C4,4,AABB,,,1,,2,0,2,1,1,1,1,91/90,B,1,1,1,91/90,B,,1
+C6,6,BBAA,,,1,,2,1,2,1,1,37/36,1,91/90,B,1,37/36,1,91/90,B,B,1

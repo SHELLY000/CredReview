@@ -1,0 +1,79 @@
+{
+  "code_version": "0.6.1",
+  "schema": "four-panel-v1",
+  "input_sha256": "7dc06226da3f36d69136b91c76252596d033b06f9cde3aff32761711d7bbcc17",
+  "rows": 6,
+  "first_round": 2,
+  "in_period": 4,
+  "open_ties": 3,
+  "all_cases": [
+    {
+      "policy": "defer",
+      "total": 4,
+      "n": 3,
+      "unlabelled": 1,
+      "correct": 0,
+      "wrong": 1,
+      "unresolved": 2,
+      "coverage": 0.3333333333333333,
+      "accuracy_resolved": 0.0
+    },
+    {
+      "policy": "full",
+      "total": 4,
+      "n": 3,
+      "unlabelled": 1,
+      "correct": 2,
+      "wrong": 1,
+      "unresolved": 0,
+      "coverage": 1.0,
+      "accuracy_resolved": 0.6666666666666666
+    },
+    {
+      "policy": "last20",
+      "total": 4,
+      "n": 3,
+      "unlabelled": 1,
+      "correct": 2,
+      "wrong": 1,
+      "unresolved": 0,
+      "coverage": 1.0,
+      "accuracy_resolved": 0.6666666666666666
+    }
+  ],
+  "open_cases": [
+    {
+      "policy": "defer",
+      "total": 3,
+      "n": 2,
+      "unlabelled": 1,
+      "correct": 0,
+      "wrong": 0,
+      "unresolved": 2,
+      "coverage": 0.0,
+      "accuracy_resolved": null
+    },
+    {
+      "policy": "full",
+      "total": 3,
+      "n": 2,
+      "unlabelled": 1,
+      "correct": 2,
+      "wrong": 0,
+      "unresolved": 0,
+      "coverage": 1.0,
+      "accuracy_resolved": 1.0
+    },
+    {
+      "policy": "last20",
+      "total": 3,
+      "n": 2,
+      "unlabelled": 1,
+      "correct": 2,
+      "wrong": 0,
+      "unresolved": 0,
+      "coverage": 1.0,
+      "accuracy_resolved": 1.0
+    }
+  ]
+}
