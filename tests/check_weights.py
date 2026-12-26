@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Use from an empty directory with the wheel installed. Generate a matched run and a separate 2-2 sensitivity test."""
 import json,csv
 from pathlib import Path

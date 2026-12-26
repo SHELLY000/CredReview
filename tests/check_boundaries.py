@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Independent payable-cent and scope checks for structured English clauses."""
 from credreview.rules_en import compose,reading
 from credreview.oversight import check_addition,check_snapshot

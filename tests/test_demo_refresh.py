@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Run the shipped renderer on real fixtures and check atomic rejection of mixed runs."""
 from importlib.util import spec_from_file_location, module_from_spec
 from pathlib import Path

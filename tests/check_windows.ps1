@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 $ErrorActionPreference = "Stop"
 $repo = Split-Path -Parent $PSScriptRoot
 $base = Join-Path ([System.IO.Path]::GetTempPath()) ("credreview-" + [guid]::NewGuid())

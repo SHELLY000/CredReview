@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """v0.3.10 regression guards for F49, F50 and F51.
 
 F49: an imperative evidence duty must not be silently treated as compatible.

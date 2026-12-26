@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """All responses are required, even when few ballots count."""
 from copy import deepcopy
 from pathlib import Path

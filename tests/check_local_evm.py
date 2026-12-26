@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Optional integration check against a disposable local Ganache process.
 
 Run: python tests/check_local_evm.py PATH_TO_GANACHE --out reproduction/evm_local.json

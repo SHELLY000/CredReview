@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Regression tests for registered corrections, policy scope and EVM evidence."""
 from copy import deepcopy
 from pathlib import Path

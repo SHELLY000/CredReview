@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Deterministic golden checks for the research pipeline (TRS-007).
 
 `credreview.research` is exercised unmodified; only the module-level scenario

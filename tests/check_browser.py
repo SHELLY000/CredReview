@@ -1,30 +1,49 @@
+# SPDX-License-Identifier: MIT
 """Optional browser acceptance run against a clean, running demo database."""
 from pathlib import Path
 import json
-ui=json.loads((Path(__file__).resolve().parents[1]/"credreview/static/workbench-labels.json").read_text(encoding="utf8"))
+ui=json.loads((Path(__file__).resolve().parents[1]/"src/credreview/static/workbench-labels.json").read_text(encoding="utf8"))
 import argparse
 import re
-import json
+import os
 from playwright.sync_api import sync_playwright, expect
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--base-url", default="http://127.0.0.1:8765")
 parser.add_argument("--out", default="browser-run")
 parser.add_argument("--chromium")
+parser.add_argument("--preflight-only", action="store_true", help="Check the training database without launching a browser.")
 parser.add_argument("--alternate-order", action="store_true",
                     help="Lower the score of the over-budget row to test evidence attribution.")
 args = parser.parse_args()
 work = Path(args.out).resolve()
 work.mkdir(parents=True, exist_ok=True)
-example = Path(__file__).resolve().parents[1] / "credreview/examples/applicants.csv"
+example = Path(__file__).resolve().parents[1] / "src/credreview/examples/applicants.csv"
 if args.alternate_order:
     source = example.read_text(encoding="utf-8")
     example = work / "alternate-order.csv"
     example.write_text(source.replace("LC-021,2100,", "LC-021,800,"), encoding="utf-8")
-password = "CredReview-demo-2026"
+password = os.environ.get("CREDREVIEW_DEMO_PASSWORD") or "CredReview-demo-2026"
 log = []
 
 with sync_playwright() as pw:
+    # Fail before making any case changes when a user accidentally ran demo
+    # without --seed. Only the disposable training database is appropriate.
+    api = pw.request.new_context(base_url=args.base_url.rstrip("/"))
+    try:
+        login = api.post("/api/login", data={"username": "analyst", "password": password})
+        if not login.ok:
+            raise RuntimeError("Training login failed. Check the test database and demo password.")
+        for seed_case in ("TRAIN-001", "TRAIN-002"):
+            result = api.get("/api/batches/" + seed_case)
+            if not result.ok or result.json().get("phase") != "voting":
+                raise RuntimeError("Start with a new training database using demo --seed.")
+        api.post("/api/logout", headers={"X-CredReview-CSRF": login.json()["csrf"]})
+    finally:
+        api.dispose()
+    if args.preflight_only:
+        print("Both seeded training cases are open for voting.")
+        raise SystemExit(0)
     browser = pw.chromium.launch(executable_path=args.chromium, headless=True, args=["--no-sandbox","--disable-gpu","--no-zygote"])
     pages = {}
     js_errors = []
@@ -316,6 +335,8 @@ with sync_playwright() as pw:
     expect(check.locator("h1")).to_have_text("Small business credit - unsupported departure")
     expect(check.locator("#assess")).to_have_count(0)
     old = open_case("audit3", case)
+    expect(old.locator("#outcome [name=observed_on]")).to_have_attribute("max", re.compile(r"^\d{4}-\d{2}-\d{2}$"))
+    expect(old.locator("#outcome").locator("xpath=..")).to_contain_text("UTC")
     expect(old.locator("#outcome").locator("xpath=..")).to_contain_text("LC-018")
     old.select_option("#outcome [name=status]", "late")
     old.fill("#outcome [name=observed_on]", "2025-10-10")

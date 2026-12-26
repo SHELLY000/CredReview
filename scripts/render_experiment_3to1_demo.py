@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Refresh the standalone reviewer demo with newly generated experiment evidence."""
 import argparse
 import json
@@ -8,7 +9,7 @@ from tempfile import TemporaryDirectory, NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parents[1]
 if __name__ == "__main__":
-    sys.path.insert(0, str(ROOT))
+    sys.path.insert(0, str(ROOT / "src"))
 
 from credreview.audit import replay_batch
 from credreview.core import RuleError, canonical, sha
@@ -82,7 +83,7 @@ def render(page, output):
         raise ValueError("The reviewer demo fixture is missing")
     _, length = json.JSONDecoder().raw_decode(after)
     payload = json.dumps(data, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
-    source = (Path(__file__).resolve().parents[1] / "credreview/experiment_3to1.py").read_text(encoding="utf-8")
+    source = (Path(__file__).resolve().parents[1] / "src/credreview/experiment_3to1.py").read_text(encoding="utf-8")
     _, separator, tail = after[length:].partition("const extensionSource=")
     if not separator:
         raise ValueError("Missing experiment script")

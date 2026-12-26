@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CredReview · Tie study</title>
+<style>
+:root{--ink:#152e39;--weak:#496373;--teal:#00695e;--rust:#b04829;--line:#d7e0e1;--bg:#f4f7f6;--skip:#c5d1d9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:24px 34px 48px}
+header, .bar,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}strong{color:var(--teal)}
+.brand{font-size:21px;font-weight:760;letter-spacing:-.5px}.version{font-size:12px;letter-spacing:1px;color:var(--weak);margin-left:10px}
+button,select{background:white;color:var(--ink);border:1px solid #acbdc4;border-radius:6px;padding:9px 10px;font:inherit;cursor:pointer;max-width:100%}
+button:hover{background:#eaf4f1}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #008574;outline-offset:3px}
+h1{font:600 clamp(27px,4vw,39px)/1.23 Georgia,serif;margin:24px 0 6px;letter-spacing:-.5px}p{margin:7px 0 16px}p,.fine{color:var(--weak)}
+.filters{display:grid;grid-template-columns:1.1fr 1.35fr 1.6fr .95fr;gap:14px;margin:21px 0}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}select{width:100%;font-weight:450}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:21px 24px}
+.bar{margin-bottom:14px}h2{font-size:18px;margin:0}#count{font-size:25px;margin-right:8px}
+.legend{display:flex;gap:16px;font-size:13px;flex-wrap:wrap}.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px}
+.ok{background:var(--teal)}.no{background:var(--rust)}.wait{background:var(--skip)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:760px;white-space:nowrap}
+th,td{padding:12px 9px;text-align:right;border-bottom:1px solid #e5ecec}th{font-size:13px;color:var(--weak);font-weight:550}tr:first-child th{padding-top:7px}
+td:first-child,th:first-child{text-align:left;padding-left:0}td:first-child{font-weight:600}td:nth-child(2){width:28%;min-width:150px}
+.stack{display:flex;height:13px;border-radius:3px;overflow:hidden} .stack span{display:block}#summary{border-left:3px solid var(--teal);padding-left:15px;margin:18px 0 6px;font-size:16px}
+.controls{display:flex;gap:20px;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap}
+.cost{min-width:240px;width:44%}.cost div{display:flex;align-items:center;gap:10px}input{flex:1;accent-color:var(--teal)}output{font-size:16px;font-weight:bold;color:var(--teal)}
+.fine{font-size:13px;margin:15px 0 0}footer{font-size:13px;color:var(--weak);margin-top:18px}#download{background:var(--teal);color:white;border-color:var(--teal)}
+@media(max-width:780px){main{padding:15px}.filters{grid-template-columns:1fr 1fr}.panel{padding:16px}.cost{width:100%}td,th{padding:10px 5px} .tools{gap:5px}.version{display:none}}
+@media(max-width:440px){.filters{grid-template-columns:1fr}button{font-size:13px;padding:8px}}
+@media print{body{background:white}button{display:none}main{padding:0}.panel{padding:10px}.scroll{overflow:visible}table{min-width:0;font-size:11px}th{font-size:10px}td:nth-child(2){width:16%;min-width:60px}td,th{padding:6px 2px}*{print-color-adjust:exact}}
+</style></head>
+<body><main>
+<header><div class="brand">CredReview<span class="version">v0.6.1 / RESEARCH</span></div><div class="tools"><button id="reset"></button><button id="lang"></button></div></header>
+<h1 id="title"></h1><p id="intro"></p>
+<div class="filters">
+<label><span id="a"></span><select id="set"></select></label>
+<label><span id="b"></span><select id="setting"></select></label>
+<label><span id="c"></span><select id="cohort"></select></label>
+<label><span id="d"></span><select id="seed"></select></label>
+</div>
+<section class="panel">
+<div class="bar"><h2><strong id="count"></strong><span id="cases"></span></h2><div class="legend" id="legend"></div></div>
+<div class="scroll"><table><thead id="columns"></thead><tbody id="rows"></tbody></table></div>
+<div id="summary" aria-live="polite"></div>
+<div class="controls"><label class="cost"><span id="e"></span><div><input type="range" id="cost" min="0" max="1" step="0.05" value="0.25" aria-labelledby="e"><output for="cost" id="ratio">0.25</output></div></label><button id="download"></button></div>
+<div class="fine" id="note"></div>
+</section><footer id="foot"></footer>
+<noscript>Enable JavaScript to explore the embedded results. Raw counts are in tie_summary.csv.</noscript>
+</main>
+<script>
+"use strict";
+const results=/*TIE_RESULTS*/[];
+const el=id=>document.getElementById(id);
+let zh=(navigator.language||"").startsWith("zh");
+const t=(en,cn)=>zh?cn:en;
+const methods={defer:["Leave open","暂缓裁决"],full:["All history","全部历史"],last20:["Last 20","最近 20 次"],last40:["Last 40","最近 40 次"],last80:["Last 80","最近 80 次"],decay40:["Half-life 40","半衰期 40 次"],random:["Random","随机破平"]};
+const names={a:["Sample","样本"],b:["Setting","场景"],c:["Cases compared","案例范围"],d:["Seed","随机种子"],
+title:["How much history helps resolve a tie?","处理平票时，该参考多少历史记录？"],
+intro:["Compare how seven policies handle the same simulated cases left open by equal voting and independent review.","以下七种方案处理的是同一批模拟案例。等权投票和独立复核后，这些案例仍然未决。"],
+cases:["matched cases","个配对案例"],e:["Cost of waiting per case, if one error costs 1","每例延后处理的代价，设一次错误代价为 1"],
+reset:["Reset","重置"],download:["Export table as CSV","导出当前表格 CSV"],
+note:["Accuracy uses decided cases only. Loss = errors + waiting cost × open cases. The cost is an illustrative assumption. A window counts prior assessments, not elapsed rounds. The decay half-life is 40 assessments.","正确率仅以已裁决数为分母。总损失＝错误数＋延后代价×未决数。代价由您假设。窗口按已完成的历史评价次数计数，指数衰减的半衰期为 40 次评价。"],
+foot:["Synthetic data only. The ability switch starts at round 180, after a 40-round warm-up and 140 scored rounds. The second set uses new seeds with the same model. No setting changes live decisions.","仅使用模拟数据。第 180 轮起评审能力发生变化，此前 40 轮用于预热、140 轮计分。第二组使用相同模型和新种子。此处操作不会改变实际工作台的决定。"]};
+function select(id,items,initial,reset=false){
+ const node=el(id),keep=reset?initial:node.value;
+ const choices=items.map(([v,en,cn])=>new Option(t(en,cn),v));
+ if(typeof node.replaceChildren==="function") node.replaceChildren(...choices);
+ else {node.textContent="";node.append(...choices)}
+ node.value=items.some(r=>r[0]===keep)?keep:initial;
+}
+function seeds(reset=false){
+ const n=el("set").value==="original"?0:12;
+ select("seed",[["all","All 12","全部 12 个"],...Array.from({length:12},(_,i)=>[String(n+i),String(n+i),String(n+i)])],"all",reset);
+}
+function controls(reset=false){
+ document.documentElement.lang=zh?"zh-CN":"en";
+ for(const [id,pair] of Object.entries(names))el(id).textContent=t(...pair);
+ el("lang").textContent=t("中文","English");
+ select("set",[["original","Original · 0–11","初始组 · 0–11"],["replication","Replication · 12–23","复验组 · 12–23"]],"replication",reset);
+ select("setting",[["stable_four:all","Stable reviewers","评审能力稳定"],["sparse_four:all","Sparse evidence","证据稀疏"],["shift_four:pre","Before switch","变化前"],["shift_four:post","After switch","变化后"],["shift_four:all","Entire drift run","变化场景全程"]],"shift_four:post",reset);
+ select("cohort",[["equal_unresolved","All unresolved ties","全部等权未决案例"],["full_resolved","Resolved by full history","其中全部历史可裁决的案例"]],"equal_unresolved",reset);
+ seeds(reset);if(reset)el("cost").value="0.25";render();
+}
+function selection(){
+ const [s,p]=el("setting").value.split(":");
+ return results[el("set").value].filter(r=>r.scenario===s && r.phase===p && String(r.seed)===el("seed").value && r.cohort===el("cohort").value);
+}
+function loss(r){return (r.wrong + Number(el("cost").value)*r.unresolved).toFixed(2)}
+function render(){
+ const rows=selection(), n=rows[0]?.n||0;
+ el("ratio").textContent=Number(el("cost").value).toFixed(2);
+ el("count").textContent=n;
+ const labels=zh?["方案","结果分布","正确","错误","未决","正确率","总损失"]:["Policy","Outcomes","Correct","Wrong","Open","Accuracy","Loss"];
+ const colors=["ok","no","wait"];
+ el("legend").innerHTML=colors.map((c,i)=>'<span><i class="'+c+'"></i>'+labels[i+2]+'</span>').join("");
+ el("columns").innerHTML="<tr>"+labels.map(l=>"<th scope=col>"+l+"</th>").join("")+"</tr>";
+ el("rows").innerHTML=rows.map(r=>{
+   const bar=[r.correct,r.wrong,r.unresolved].map((x,i)=>'<span class="'+colors[i]+'" style="width:'+100*x/n+'%"></span>').join("");
+   const values=[t(...methods[r.policy]),'<div class="stack" aria-hidden="true">'+bar+'</div>',r.correct,r.wrong,r.unresolved,r.resolved?(100*r.correct/r.resolved).toFixed(1)+"%":"—",loss(r)];
+   return "<tr>"+values.map(v=>"<td>"+v+"</td>").join("")+"</tr>";
+ }).join("");
+ if(!rows.length){el("summary").textContent=t("No cases.","没有符合条件的案例。");return;}
+ const a=rows.find(r=>r.policy==="full"),b=rows.find(r=>r.policy==="last20");
+ const delta=x=>x>0?"+"+x:String(x);
+ const z=[b.correct-a.correct,b.wrong-a.wrong,b.unresolved-a.unresolved].map(delta);
+ el("summary").textContent=t("Last 20 compared with all history. Correct "+z[0]+" · wrong "+z[1]+" · open "+z[2]+".","最近 20 次与全部历史相比，正确 "+z[0]+"，错误 "+z[1]+"，未决 "+z[2]+"。");
+}
+el("set").onchange=()=>{seeds(true);render()};
+for(const id of ["setting","cohort","seed"])el(id).onchange=render;
+el("cost").oninput=render;
+el("lang").onclick=()=>{zh=!zh;controls()};
+el("reset").onclick=()=>controls(true);
+el("download").onclick=()=>{
+ const rows=selection();if(!rows.length)return;
+ const fields=Object.keys(rows[0]);
+ const csv=[["sample",...fields,"wait_cost","loss"],...rows.map(r=>[el("set").value,...fields.map(k=>r[k]),el("cost").value,loss(r)])].map(vals=>vals.join(",")).join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="CredReview_"+el("set").value+"_"+rows[0].scenario+"_"+rows[0].phase+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+if(results.original) controls(true);
+else el("intro").textContent="Run credreview evaluate and open tie_study.html from the output directory.";
+</script></body></html>

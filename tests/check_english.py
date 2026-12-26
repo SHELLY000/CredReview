@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Independent synthetic controls. Run in the original bundle root with the wheel installed."""
 import sys, csv, json, tempfile
 from pathlib import Path

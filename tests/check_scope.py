@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Compare all nine offline combinations with independent outcomes and the live parser."""
 import json
 from pathlib import Path

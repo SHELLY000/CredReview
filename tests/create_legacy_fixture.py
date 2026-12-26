@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 import sys
 from credreview.core import Store,RuleError
 from credreview.research import DEMO_PASSWORD,configure,training_batch,PANEL

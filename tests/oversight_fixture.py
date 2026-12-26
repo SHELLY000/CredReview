@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 from credreview.research import DEMO_PASSWORD
 
 

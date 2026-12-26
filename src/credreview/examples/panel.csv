@@ -1,0 +1,7 @@
+case_id,round,reference,independent_choice,vote_1,vote_2,vote_3,vote_4,finding_1,finding_2,finding_3,finding_4,available_1,available_2,available_3,available_4
+C0,0,A,,A,A,B,B,supported,supported,material_error,minor_error,2,6,2,4
+C1,1,B,,A,A,B,B,material_error,,supported,,3,,3,
+C2,2,A,,A,A,B,B,,,,,,,,
+C3,3,B,A,B,B,B,A,,,,,,,,
+C4,4,,,A,A,B,B,,,,,,,,
+C6,6,B,,B,B,A,A,,,,,,,,

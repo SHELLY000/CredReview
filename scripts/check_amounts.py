@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Recompute the reviewer's eight illustrated policy comparisons from the Python engine."""
 import json
 from pathlib import Path

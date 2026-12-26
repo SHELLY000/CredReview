@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Controlled English, scope intersections and append-only upgrade checks."""
 import unittest, json, itertools
 from pathlib import Path

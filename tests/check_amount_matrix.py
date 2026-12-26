@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Run from an environment containing the tested CredReview wheel.
 Prints CSV on standard output. No database or network is required.
 """

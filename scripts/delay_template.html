@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>CredReview · Feedback delay / 反馈延迟</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#173743;font:16px/1.56 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}header{background:#103744;color:#fff;border-bottom:4px solid #37b1a7}header div,main{max-width:1000px;margin:auto;padding:20px 32px}header div{display:flex;align-items:center;gap:14px;font-size:21px;font-weight:700}header small{font-size:12px;letter-spacing:1px;color:#b7dcda}button,select{font:inherit;font-size:15px;padding:8px 14px;border-radius:5px;border:1px solid #b7c9cb;color:#173743;background:#fff;cursor:pointer}button:hover,button:focus-visible,select:focus-visible{outline:3px solid #e59d51;outline-offset:2px}#language{margin-left:auto}h1{letter-spacing:-.6px;line-height:1.23;font-size:clamp(24px,3.4vw,36px);margin:12px 0}p{margin:6px 0 16px;color:#46616d}nav{display:flex;flex-wrap:wrap;gap:18px;align-items:end}label{display:grid;gap:5px;font-size:14px;font-weight:600}section{margin:22px 0;padding:23px 26px;background:#fff;border:1px solid #d6e2e0;border-radius:9px}h2{font-size:18px;margin:0 0 10px}#gain{font-size:clamp(24px,3.5vw,35px);font-weight:700;color:#105c5a;line-height:1.2}#caption{margin:7px 0 20px}.grid{display:grid;gap:8px;grid-template-columns:repeat(6,1fr)}.grid button{min-width:0;display:grid;text-align:left;gap:6px;padding:10px;border-color:#d2dddb}.grid b{font-size:19px}.grid button[aria-pressed=true]{background:#e6f5f1;box-shadow:inset 0 0 0 2px #007b70;border-color:#007b70}.meter{height:9px;background:#e9efee;border-radius:2px}.meter i{display:block;height:100%;background:#27506f}.meter.recent i{background:#008a79}.key{display:flex;flex-wrap:wrap;gap:19px;font-size:14px;margin-bottom:12px}.key span:before{content:'';display:inline-block;width:14px;height:10px;background:#27506f;margin-right:5px}.key span+span:before{background:#008a79}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px;text-align:right;margin:6px 0}th,td{padding:11px 10px;border-bottom:1px solid #dfe6e3;white-space:nowrap}th{color:#45616d;font-size:14px}tr>*:first-child{text-align:left}tr:last-child td{font-weight:650}#timing{padding:14px 17px;border-left:4px solid #cd843d;background:#fff7ed;color:#734714;font-size:15px}footer{font-size:14px;color:#486672}footer p{margin:7px 0}details summary{cursor:pointer;font-weight:650}small{font-size:13px}#save{margin-left:auto}noscript{display:block;padding:22px}
+@media(max-width:650px){main,header div{padding:14px}section{padding:15px}.grid{grid-template-columns:repeat(3,1fr)}.grid b{font-size:17px}#save{margin-left:0}header small{display:none}td,th{padding:8px}nav{gap:10px}}
+@media print{body{background:white}button#save,button#language{display:none}section{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+<header><div>CredReview <small>0.6.1 &nbsp; / &nbsp; RESEARCH</small><button id="language">English</button></div></header>
+<main>
+<noscript>此离线报告需要 JavaScript。 Please enable JavaScript to inspect the offline data.</noscript>
+<h1 id="title"></h1><p id="intro"></p>
+<nav><label><span id="setting"></span><select id="scenario"><option value="shift_four" id="shift"></option><option value="stable_four" id="stable"></option></select></label><label><span id="seedTitle"></span><select id="seed"><option value="all" id="all"></option></select></label><button id="save"></button></nav>
+<section><div aria-live="polite"><div id="gain"></div><p id="caption"></p></div>
+<h2 id="choose"></h2><div class="key"><span id="full"></span><span id="recent"></span></div>
+<div id="cards" class="grid"></div><small id="guide"></small>
+<div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><p id="timing"></p>
+</section>
+<footer><details open><summary id="method"></summary><p id="units"></p><p id="limit"></p></details>
+<p>CredReview 0.6.1 &nbsp; · &nbsp; delay_summary.csv &nbsp; · &nbsp; <span id="source"></span></p></footer>
+</main>
+<script>
+'use strict';
+const records=/*RECORDS*/[];
+const el=id=>document.getElementById(id), lags=[1,10,40,80,120,180];
+let english=false;
+const t=(zh,en)=>english?en:zh;
+const plus=v=>v>0?'+'+v:String(v);
+const title=(id,zh,en)=>{el(id).textContent=t(zh,en)};
+for(let i=12;i<24;i++)el('seed').add(new Option(String(i),String(i)));
+let lag=1;
+function render(){
+  const scenario=el('scenario').value,seed=el('seed').value;
+  const rows=records.filter(r=>r.scenario===scenario&&r.seed===seed);
+  const pair=d=>['full','last20'].map(policy=>rows.find(r=>r.lag===String(d)&&r.policy===policy));
+  const [a,b]=pair(lag);
+  const pct=(v,n)=>n?(100*v/n).toFixed(1)+'%':'—';
+  const shifted=scenario==='shift_four';
+  const delta=plus(b.correct-a.correct);
+  document.documentElement.lang=t('zh-CN','en');
+  title('language','English','中文');
+  title('title','评估结果来得晚，短期记录还有用吗？','Does recent history help when assessments arrive late?');
+  title('intro','固定同一组模拟投票和独立裁决，只改变评估何时可用。下方只比较等权投票后仍未获独立裁决的平票。','Hold simulated ballots and independent choices fixed. Change when assessments become available. Both policies face the same ties without independent adjudication.');
+  title('setting','模拟场景','Simulation');
+  title('shift','能力变化后 · 第 180–359 轮','After the shift · rounds 180–359');
+  title('stable','能力稳定 · 第 40–359 轮','Stable · rounds 40–359');
+  title('seedTitle','模拟种子','Seed');
+  title('all','全部 12 组','All 12 seeds');
+  title('save','导出当前场景 CSV','Export selection as CSV');
+  title('gain','正确数变化  '+delta+' 例', 'Change in correct decisions  '+delta);
+  title('caption','延迟 '+lag+' 轮，固定 '+a.n+' 例。最近 20 次与全部历史相比，错误数变化 '+plus(b.wrong-a.wrong)+'，未决数变化 '+plus(b.unresolved-a.unresolved)+'。',
+  'Lag '+lag+' · '+a.n+' eligible cases. Last 20 minus full history: '+plus(b.wrong-a.wrong)+' errors and '+plus(b.unresolved-a.unresolved)+' open cases.');
+  title('choose','选择反馈延迟轮数，查看正确数','Choose a delay to inspect correct decisions');
+  title('full','全部历史','Full history');title('recent','最近 20 次','Last 20');
+  title('guide','各栏依次列出两种策略的正确数。条长按全部入组案例计算。','Each column shows both correct counts. Bar lengths use all eligible cases as the denominator.');
+  el('cards').innerHTML=lags.map(d=>{
+    const [x,y]=pair(d);
+    return '<button type="button" data-lag="'+d+'" aria-pressed="'+(d===lag)+'"><small>'+d+t(' 轮',d===1?' round':' rounds')+'</small><b>'+x.correct+' / '+y.correct+'</b><span class="meter"><i style="width:'+pct(x.correct,x.n)+'"></i></span><span class="meter recent"><i style="width:'+pct(y.correct,y.n)+'"></i></span></button>';
+  }).join('');
+  el('cards').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{lag=Number(btn.dataset.lag);render();el('cards').querySelector('[data-lag="'+lag+'"]').focus()});
+  const headers=t(['策略','正确','错误','未决','覆盖率','已决正确率'],['Policy','Correct','Wrong','Open','Coverage','Accuracy if decided']);
+  el('thead').innerHTML='<tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr>';
+  el('tbody').innerHTML=[a,b].map((r,i)=>'<tr><th scope="row">'+el(i?'recent':'full').textContent+'</th>'+[r.correct,r.wrong,r.unresolved,pct(r.n-r.unresolved,r.n),pct(r.correct,r.n-r.unresolved)].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+  if(shifted)title('timing',lag===180?'变化后的第一份评估最早在第 360 轮到达，观察期止于第 359 轮。此时两种策略都只能依赖变化前的记录。':'变化后的评估最早可在第 '+(180+lag)+' 轮被使用，观察期止于第 359 轮。',lag===180?'The first possible post-shift finding arrives in round 360. Observation ends at round 359. Both histories therefore contain only pre-shift assessments.':'Post-shift feedback can first enter in round '+(180+lag)+'. The observation period ends in round 359.');
+  else title('timing','各人投票准确率保持不变。延迟超过 40 轮时，开始计分时可能尚无任何可用评估。','Reviewer accuracies are fixed. With delays exceeding the 40-round warm-up, the first scored rounds have no feedback.');
+  title('method','数据和解释范围','Design and interpretation');
+  title('units','第 t 轮形成的评估在第 t + d 轮开始时可用。短窗口按可见的评估次数计，未评估的轮次不占位置。覆盖率为已决数除以入组数，已决正确率为正确数除以已决数。','An assessment from round t becomes available at the start of t + d. Missing assessments take no window positions. Coverage is resolved / eligible. Conditional accuracy is correct / resolved.');
+  title('limit','同一面板反复回放，六档延迟不能视为独立样本。场景共用随机流，结论限于模拟条件。研究模式不改变实际工作台的等权建议。','Delays reuse the same panels. Settings share random streams. The comparison is descriptive, applies to simulations and leaves the workbench’s equal-vote recommendation unchanged.');
+  title('source','合成数据 · 离线使用','Synthetic data · Offline');
+  el('save').onclick=()=>{
+    const keys=['scenario','seed','lag','policy','n','correct','wrong','unresolved'];
+    const text=[keys.join(','),...rows.map(r=>keys.map(k=>r[k]).join(','))].join('\r\n')+'\r\n';
+    const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
+    const link=document.createElement('a');link.href=url;link.download='CredReview_'+scenario+'_'+seed+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+}
+el('scenario').onchange=render;el('seed').onchange=render;el('language').onclick=()=>{english=!english;render()};render();
+</script>
+</html>

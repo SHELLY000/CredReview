@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Validate historical imports without using old language rules for new notices."""
 from pathlib import Path
 import json

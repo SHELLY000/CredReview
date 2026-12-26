@@ -1,6 +1,7 @@
+# SPDX-License-Identifier: MIT
 import json,sys
 from pathlib import Path
-ui=json.loads((Path(__file__).resolve().parents[1]/"credreview/static/workbench-labels.json").read_text(encoding="utf8"))
+ui=json.loads((Path(__file__).resolve().parents[1]/"src/credreview/static/workbench-labels.json").read_text(encoding="utf8"))
 from playwright.sync_api import sync_playwright,expect
 from credreview import __version__
 from credreview.core import Store,RuleError,verify_bundle

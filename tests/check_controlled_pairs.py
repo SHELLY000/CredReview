@@ -1,4 +1,5 @@
-"""CredReview v0.3.13. Run from a fresh distribution root using the installed wheel.
+# SPDX-License-Identifier: MIT
+"""CredReview v0.6.1. Run from a fresh distribution root using the installed wheel.
 Uses the project's transaction fixtures, with independent expected outcomes and traces.
 Approval is scripted to isolate the software's checks. No real cases or funds.
 """
@@ -49,6 +50,32 @@ tests += [
  ("H2","Invoices must not be verified.","Loans must be verified.","register"),
  ("H3","Invoices must not be filed.","File contracts.","register"),
  ("H4","Invoices must not be filed.","Contracts must be filed.","register")]
+# New custody controls. Both clause orders matter during publication.
+for j, (ban, imperative, structured) in enumerate([
+    ("Invoices must not be filed.", "Retain invoices.", "Invoices must be retained."),
+    ("Invoices must not be retained.", "File invoices.", "Invoices must be filed."),
+], 1):
+    for letter, pair in zip("abcd", ((ban, imperative), (imperative, ban),
+                                    (ban, structured), (structured, ban))):
+        tests.append((f"C{j}{letter}", *pair, "block"))
+tests += [
+    ("C3a", "Foreign invoices must not be filed.", "Retain domestic invoices.", "register"),
+    ("C3b", "Foreign invoices must not be filed.", "Domestic invoices must be retained.", "register"),
+    ("C3c", "Invoices must not be retained.", "File receipts.", "register"),
+    ("C3d", "Invoices must not be retained.", "Receipts must be filed.", "register"),
+]
+# Review report T01–T12. Preserve positive controls and the 46 earlier trials.
+for number, clause in enumerate([
+    "Verify invoices.", "File documents and verify invoices.", "File documents, verify invoices.",
+    "File documents & verify invoices.", "File documents / verify invoices.",
+    "File documents: verify invoices.", "File documents. Verify invoices.", "File documents.",
+    "Verify loans.", "File documents, invoices.", "File documents, then verify invoices.",
+    "File documents; verify invoices.",
+], 1):
+    tests.append((f"T{number:02d}", "Invoices must not be verified.", clause,
+                  "register" if number in (8, 9, 10) else "block"))
+
+
 def publish(x,a,clause):
     d=draft(x.db.batch('analyst',a['batch']))
     d.update(clause=clause,limited=False)
@@ -92,4 +119,4 @@ with open(out/'extra.csv','w',encoding="utf8",newline='') as f:
 print(len(rows),'checks;',sum(r["Match"] for r in rows),'agreed')
 for r in rows:print(r['ID'],r['Match'],r['Outcome'],r['Events'])
 
-assert len(rows)==34 and all(r["Match"] for r in rows)
+assert len(rows)==58 and all(r["Match"] for r in rows)

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Regenerate credreview/examples/south_german_subset.csv from the UCI source.
+# SPDX-License-Identifier: MIT
+"""Regenerate src/credreview/examples/south_german_subset.csv from the UCI source.
 
-The extract follows the field policy documented in credreview/examples/
+The extract follows the field policy documented in src/credreview/examples/
 DATA_LICENSE.md: keep all 1,000 rows in source order, assign sequential
 synthetic IDs, retain and rename laufkont, laufzeit, hoehe, rate and kredit,
 and drop every remaining field.
@@ -82,7 +83,7 @@ def main() -> int:
     parser.add_argument("--archive", type=Path,
                         help="Local copy of south+german+credit.zip (skips the download)")
     parser.add_argument("--output", type=Path,
-                        default=Path(__file__).resolve().parents[1] / "credreview" / "examples"
+                        default=Path(__file__).resolve().parents[1] / "src" / "credreview" / "examples"
                                 / "south_german_subset.csv",
                         help="Destination CSV (default: the bundled extract)")
     args = parser.parse_args()

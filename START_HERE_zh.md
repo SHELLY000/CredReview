@@ -1,0 +1,61 @@
+# CredReview 0.6.1 使用说明
+
+本包是在 0.6.0 基础上修订的本地研究版，未发布到 GitHub 或 Zenodo。旧版 DOI 只对应旧版。建议先把 ZIP 完整解压到单独文件夹，保留旧工作目录和数据库备份。
+
+## 本次修复
+
+新批次默认按北京时间（UTC+08:00）填写履约观察日期，旧批次沿用 UTC。表单显示本批次的时区和日期上限，跨日后请刷新页面。如需沿用 UTC，在启动软件前设置环境变量 `CREDREVIEW_OBSERVATION_ZONE=UTC`。批次开立后，改变环境变量不会改变该批次的日界。事件时间戳仍用 UTC。
+
+第 13 版规则会识别用 &、/、冒号等符号连接的第二项操作。请逐项提交，并分别核对现行规则。可运行 `credreview preflight reproduction/protocol12/T04.json` 复查旧例。第 36 号条款需拆分，旧账本保持原样。
+
+## 公开记录验证
+
+双击打开 `reproduction/minutes/minutes.html`，可切换中英文、按机构筛选或导出当前列表。打开来源链接时才需要联网。先查看“无法复算”的 6 项，再查找 SD01 与 WI03，分辨“通过否决申请的动议”和“动议未获通过”。查找 AP089416XX 和 AP089472XX 可核实两组需要回看原文的记录。这是对 27 份会议材料的回顾性复核，未接入任何银行业务系统。
+
+安装后在项目根目录运行以下三行，目录名须未使用。
+
+```bash
+credreview audit-minutes --out audit-output --fail-on-mismatch
+python scripts/probe_minutes.py --out probe-output
+python tests/check_minutes.py audit-output probe-output
+```
+
+需要检查自行整理的数据时，按 `docs/minutes.md` 复制两张空表的表头并填写。使用 `--input entry-a --compare entry-b` 比较两份按相同规则独立录入的材料。先核对来源，再解释差异。无差异不能排除两份材料存在相同错误。人工扰动实验与实际会议互相独立，原始编码不会被改动。
+
+## 无需安装即可检查研究结果
+
+1. 在浏览器打开 `reproduction/tie_study.html`。右上角可切换中文。选择复验组、能力变化后和全部等权未决案例，即可查看论文表 5 右下角的 255 个模拟案例。
+2. 将“全部历史”与“最近 20 次”对照。前者正确 65、错误 186、未决 4，后者正确 184、错误 57、未决 14。切换到能力稳定场景，前者正确 321、后者正确 306。两种场景不能相加。
+3. 拖动延后处理代价滑块，查看不同假设下的总损失。该参数由读者设定。点击导出按钮可保存当前表格，导出字段与英文研究说明一致。
+4. 打开根目录的 `CredReview_Reviewer_Demo.html`，切换到中文，检查四个三比一案例。区块链页面保留的是旧版的本地 Ganache 记录，不会发起交易。
+
+## 新增的延迟反馈实验
+
+打开 `reproduction/delay/delay.html`，选择能力变化后或稳定场景，再切换 6 档反馈延迟和 12 组种子。每次比较使用同一批案例。延迟 180 轮时，变化后的评估尚来不及进入本次观察期。页面为合成数据研究工具。
+
+装好软件后可在项目根目录试用以下命令，每次指定一个尚不存在的输出目录。
+
+```text
+credreview replay-panel src/credreview/examples/panel.csv --first-round 2 --out panel-output
+```
+
+查看 panel-output 中的 decisions.csv 和 summary.json。小样例有 6 条虚构记录，第 2 轮起有 4 条，3 条为未获独立裁决的平票，其中 2 条有可评分的参照答案。可按 docs/panel-replay.md 替换成合规去标识数据。每名评审固定一列，反馈时间是首次可用的轮次，参照答案只用于评分。不要上传客户原始信息。该命令不写入业务库。
+
+## Windows 本地工作台
+
+安装 Python 3.11 或更新版本。双击 `Start_Training_Windows.cmd`，首次安装依赖通常需要联网。启动后访问 http://127.0.0.1:8765 。训练账户见 `docs/user-manual.md`，请仅用于模拟数据。以经办人身份打开 TRAIN-001 或 TRAIN-002。若已有旧库，请先完整备份，避免直接复用旧版本的运行目录。新建训练库时须使用 `demo --seed`。
+
+## 复核论文
+
+- 图 5 使用 `reproduction/delay/delay_summary.csv`。逐案结果和 24 个可复用的合成面板在同一目录。
+- 表 3 对应 `reproduction/experiment_3to1.json`，表 4 对应 `reproduction/summary.json` 中的主实验。
+- 表 5 与图 4 使用 `reproduction/tie_summary.csv` 和 `reproduction/replication/tie_summary.csv`。两组分别使用种子 0–11 和 12–23。逐案数据为相应目录的 `tie_cases.csv`。
+- `equal_unresolved` 覆盖全部等权未决案例。`full_resolved` 仅覆盖其中全历史方案可以裁决的案例。用不同分母会得到不同的随机对照结果。
+- `docs/TESTING-v0.6.1.md` 提供复现命令。scikit-learn 只用于独立计票核对，图件脚本另需 Matplotlib。
+- `reproduction/validation/` 保存测试结果。Windows 原生、Chromium 全交互及 Ganache 新部署仍待在相应环境复测。两套 12 种子结果都是模拟，不能直接推出真实银行客户效果。
+
+## 升级政策
+
+第 13 版沿用第 12 版的要求，系统会同时检查“保留”和“归档”的职责范围。当相反要求适用于相同对象时，系统暂停公示，等待澄清。既有历史记录仍按原协议回放。升级前对完整导出文件运行 `credreview preflight 文件名.json`，由业务人员处理待澄清条款并重新审批尚未登记的旧公示。正式的内部脱敏工作台继续使用等权建议，窗口和时间衰减仅用于研究对照。
+
+如新政策刚生效、还没有开批就被预检拦下，请回到登记该政策的原批次，在“登记后纠错”中选择“修订需拆分的现行条款”。指定条款和新版本号，提出替代或废止申请。经独立复审、公示和两名监督员同意后登记，再导出复查。需要增加的其他动作须另行送审。

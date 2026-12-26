@@ -1,54 +1,67 @@
-"""Read-only drift check between a fresh evaluate summary and the published one.
+# SPDX-License-Identifier: MIT
+"""Compare two strict JSON summaries. Ignore only root run metadata.
 
 Usage: python tests/compare_summary.py FRESH_SUMMARY GOLDEN_SUMMARY
-
-Compares the two JSON documents field by field and exits non-zero on any
-difference. Fields carrying environment information (the ``environment``
-block) and the generation timestamp (``generated_at``) are skipped, because
-they legitimately vary between runs. Nothing is written back to the published
-artifacts.
 """
 import json
+from math import isfinite
+from pathlib import Path
 import sys
 
-# Environment and wall-clock metadata that must not fail the drift check.
-VOLATILE_KEYS = ("environment", "generated_at")
+
+def _unique(pairs):
+    result = {}
+    for field, value in pairs:
+        if field in result:
+            raise ValueError(f"duplicate JSON key {field!r}")
+        result[field] = value
+    return result
 
 
-def strip_environment(node):
-    if isinstance(node, dict):
-        return {key: strip_environment(value)
-                for key, value in node.items() if key not in VOLATILE_KEYS}
-    if isinstance(node, list):
-        return [strip_environment(item) for item in node]
-    return node
+def _number(text):
+    x = float(text)
+    if not isfinite(x):
+        raise ValueError("non-finite number")
+    return x
 
 
-def collect_differences(prefix, left, right, differences):
-    if isinstance(left, dict) and isinstance(right, dict):
+def load(path):
+    doc = json.loads(Path(path).read_text(encoding="utf-8-sig"), object_pairs_hook=_unique,
+                     parse_float=_number, parse_constant=_number)
+    if not isinstance(doc, dict):
+        raise ValueError("expected a summary object")
+    return {k: v for k, v in doc.items() if k not in ("environment", "generated_at")}
+
+
+def differences(left, right, path="$"):
+    if type(left) is not type(right):
+        yield f"{path}: {type(left).__name__} != {type(right).__name__}"
+    elif isinstance(left, dict):
         for key in sorted(set(left) | set(right)):
-            name = f"{prefix}.{key}" if prefix else key
-            collect_differences(name, left.get(key), right.get(key), differences)
+            child = f"{path}.{key}"
+            if key not in left or key not in right:
+                yield f"{child}: absent from {'fresh' if key not in left else 'published'} summary"
+            else:
+                yield from differences(left[key], right[key], child)
+    elif isinstance(left, list):
+        if len(left) != len(right):
+            yield f"{path}: length {len(left)} != {len(right)}"
+        for i, (a, b) in enumerate(zip(left, right)):
+            yield from differences(a, b, f"{path}[{i}]")
     elif left != right:
-        differences.append(f"{prefix}: {left!r} != {right!r}")
+        yield f"{path}: {left!r} != {right!r}"
 
 
 def main(argv):
     if len(argv) != 3:
         raise SystemExit(__doc__)
-    with open(argv[1], encoding="utf-8") as handle:
-        fresh = strip_environment(json.load(handle))
-    with open(argv[2], encoding="utf-8") as handle:
-        golden = strip_environment(json.load(handle))
-    differences = []
-    collect_differences("", fresh, golden, differences)
-    if differences:
-        print("Summary drift detected (environment/generated_at fields ignored):")
-        for line in differences:
-            print(" ", line)
-        raise SystemExit(1)
-    print("Fresh summary matches the published reproduction summary "
-          "(environment/generated_at fields ignored).")
+    try:
+        mismatch = next(differences(load(argv[1]), load(argv[2])), None)
+    except (ValueError, OSError) as error:
+        raise SystemExit(f"Invalid summary: {error}") from error
+    if mismatch:
+        raise SystemExit(f"First summary difference at {mismatch}")
+    print("Summary matches (only root environment and generated_at excluded).")
 
 
 if __name__ == "__main__":

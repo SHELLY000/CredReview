@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Exhaustively check four reviewers with five possible responses each."""
 from collections import Counter
 from itertools import product

@@ -1,5 +1,6 @@
+# SPDX-License-Identifier: MIT
 from copy import deepcopy
-from datetime import date
+from datetime import date, datetime, timezone, timedelta
 import os
 from pathlib import Path
 import json
@@ -108,12 +109,59 @@ class WorkbenchTests(unittest.TestCase):
         self.assertEqual(self.store.batch("audit1", "B2")["phase"], "cancelled")
         self.store.export("audit1")
 
+    def test_observation_day_in_both_zones_and_replay(self):
+        self.store.cancel("analyst", "B1", {"reason":"Open controlled calendar fixtures"})
+        china = timezone(timedelta(hours=8))
+        for zone in ("UTC+08:00", "UTC"):
+            for index, local in enumerate(("2026-12-26T00:01", "2026-12-26T07:59",
+                                           "2026-12-26T08:00", "2026-12-26T15:30",
+                                           "2027-01-01T00:00")):
+                batch = ("CN" if zone == "UTC+08:00" else "UT") + str(index)
+                moment = datetime.fromisoformat(local).replace(tzinfo=china)
+                expected = moment.date() if zone == "UTC+08:00" else moment.astimezone(timezone.utc).date()
+                with self.subTest(zone=zone, local=local), mock.patch("credreview.core.datetime", wraps=datetime) as clock:
+                    clock.now.return_value = moment.astimezone(timezone.utc)
+                    with mock.patch.dict(os.environ, CREDREVIEW_OBSERVATION_ZONE=zone):
+                        self.store.open_batch("analyst", training_batch(batch, "Calendar check"))
+                    for name in PANEL[:3]:
+                        self.store.ballot(name, batch, {"candidate":"LC-018","reason":"Original ranking applies"})
+                    self.store.tally_batch("analyst", batch)
+                    authority = self.store.authorise("audit1", batch, {"candidate":"LC-018", "action":"uphold",
+                        "reason":"Verified ranking and amount", "reference":"AUDIT-1"})
+                    registration = self.store.release("analyst", batch, {"authorisation":authority["seq"], "reference":"REG-1"})
+                    view = self.store.batch("analyst", batch)
+                    self.assertEqual(view["observation_zone"], zone)
+                    self.assertEqual(view["observation_limit"], expected.isoformat())
+                    data = dict(decision=registration["seq"], candidate="LC-018", status="performing", reference="PAY-A")
+                    before = self.store.export("audit1")
+                    with self.assertRaisesRegex(RuleError, "Latest allowed"):
+                        self.store.outcome("analyst", batch, dict(data, observed_on=str(expected+timedelta(days=1))))
+                    self.assertEqual(before, self.store.export("audit1"))
+                    for day in (expected, expected-timedelta(days=1)):
+                        self.store.outcome("analyst", batch, dict(data, observed_on=str(day)))
+        with mock.patch.dict(os.environ, CREDREVIEW_OBSERVATION_ZONE="invalid"):
+            verify_bundle(self.store.export("audit1"))
+            with self.assertRaisesRegex(RuleError, "CREDREVIEW_OBSERVATION_ZONE"):
+                self.store.open_batch("analyst", training_batch("BAD", "Invalid configuration"))
+
+    def test_compound_preview_api(self):
+        with TestClient(create_app(self.store.path), base_url="http://localhost") as client:
+            user = client.post("/api/login", json={"username":"analyst","password":DEMO_PASSWORD})
+            headers = {"X-CredReview-CSRF":user.json()["csrf"]}
+            for sep in (" & ", "/", ": "):
+                response = client.post("/api/rules/preview", headers=headers,
+                                       json={"clause":f"File documents{sep}verify invoices."})
+                self.assertEqual(response.status_code, 409)
+                self.assertIn("Split", response.json()["error"])
+            self.assertEqual(client.post("/api/rules/preview", headers=headers,
+                                         json={"clause":"File documents, invoices."}).status_code, 200)
+
     def test_assessment_replacement_and_outcome_separation(self):
         self.tally()
         decision = self.authorise()
         registration = self.register(decision["seq"])
         self.store.outcome("analyst", "B1", {"decision": registration["seq"], "candidate": "LC-018",
-                                             "status": "performing", "observed_on": str(date.today()),
+                                             "status": "performing", "observed_on": self.store.batch("analyst", "B1")["observation_limit"],
                                              "reference": "REPAY-1"})
         with self.store.tx() as db:
             untouched = reliability(self.store.history(db), "working-capital", PANEL[0])

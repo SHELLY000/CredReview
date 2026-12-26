@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Embed an isolated local chain run in the offline bilingual demo."""
 import json
 import sys
