@@ -1,6 +1,8 @@
 # CredReview v0.6.1
 
-**Local research build · 26 December 2026.** The archived predecessor is [v0.3.13](https://doi.org/10.5281/zenodo.25442754). This version has no public release identifier yet.
+[![DOI for CredReview v0.6.1](https://zenodo.org/badge/DOI/10.5281/zenodo.25658386.svg)](https://doi.org/10.5281/zenodo.25658386)
+
+**Released 26 December 2026** · [GitHub release](https://github.com/SHELLY000/CredReview/releases/tag/v0.6.1) · [How to cite](#cite-credreview)
 
 CredReview is an authenticated, self-hosted workbench for reviewing credit-ranking exceptions. Risk and audit teams can freeze a shortlist and its policy reference, collect independent votes, authorize or correct a recommendation, and export evidence for later replay. Researchers can run paired comparisons of fixed and evidence-updated panel weights. The workbench makes one priority allocation per batch and registers an approved recommendation in its own log.
 
@@ -136,10 +138,16 @@ Authorised auditors can export a complete bundle, a minimal checkpoint, or a clo
 
 ## Cite CredReview
 
-Zhou L. CredReview, version 0.6.1. Research software, local distribution, 26 December 2026. Identify this build with the included manifest. The [prior archived version](https://doi.org/10.5281/zenodo.25442754) predates protocol 12 and the tie study. Replace local version references with a new permanent link after archival.
+For studies that use **CredReview v0.6.1**, cite the archived version used in your analysis.
+
+> Zhou, L. (2026). *CredReview* (Version v0.6.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25658386
+
+- **Source code for v0.6.1** — https://github.com/SHELLY000/CredReview/tree/v0.6.1
+- **All versions** — https://doi.org/10.5281/zenodo.25039897
+- **Machine-readable citation** — [CITATION.cff](CITATION.cff)
 
 ## Upgrade an existing installation
 
-Back up the workspace before upgrading. Do not open a database with an older client after recording new event types. For an existing manual installation, use a fresh virtual environment or reinstall that wheel with `python -m pip install --force-reinstall dist/credreview_workbench-0.6.1-py3-none-any.whl`.
+Back up the workspace before upgrading. Extract the release into a clean directory. An older top-level `credreview/` directory can take precedence over the installed package. Do not open a database with an older client after recording new event types. For an existing manual installation, use a fresh virtual environment or reinstall that wheel with `python -m pip install --force-reinstall dist/credreview_workbench-0.6.1-py3-none-any.whl`.
 
 When upgrading a database with active unclassified restrictions from 0.1.0, the relevant institutional domain pauses opening and registration. Assessments carrying a source label enter the weights of same-class batches; unlabelled 0.1.0 assessments do not feed new-batch weights (they remain auditable in the unfiltered ledger view). See [migration and Windows acceptance](docs/operations.md#migrate-an-existing-database).
