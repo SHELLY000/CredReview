@@ -15,12 +15,29 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install ".[test]"
       - run: python -m unittest discover -s tests -v
+      - name: Recount public motions and run controlled editing tests
+        run: |
+          credreview audit-minutes --out audit-output --fail-on-mismatch
+          python scripts/probe_minutes.py --out probe-output
+          python tests/check_minutes.py audit-output probe-output
       - name: Check protocol migration and controlled English pairs
         run: |
           python tests/check_upgrade.py
           python tests/check_controlled_pairs.py
           python tests/check_boundaries.py
       - run: credreview evaluate --out reproduction-output
+      - run: python tests/check_study.py reproduction-output
+      - name: Check both DOM rendering paths
+        run: |
+          node tests/check_report.cjs reproduction-output/tie_study.html
+          node tests/check_report.cjs reproduction-output/tie_study.html --fallback
+      - name: Replay delayed feedback and verify its chronology
+        run: |
+          credreview replay-panel src/credreview/examples/panel.csv --first-round 2 --out panel-output
+          credreview delay-study --out lag-output
+          python tests/check_delay.py lag-output reproduction-output
+          python scripts/render_delay.py lag-output
+          node tests/check_delay.cjs lag-output/delay.html
       - name: Compare the fresh summary with the published reproduction
         run: python tests/compare_summary.py reproduction-output/summary.json reproduction/summary.json
       - name: Replay and compare the matched 3-to-1 experiment
