@@ -22,6 +22,7 @@ jobs:
           python tests/check_minutes.py audit-output probe-output
       - name: Check protocol migration and controlled English pairs
         run: |
+          python tests/check_release.py
           python tests/check_upgrade.py
           python tests/check_controlled_pairs.py
           python tests/check_boundaries.py
