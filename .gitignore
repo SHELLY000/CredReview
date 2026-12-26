@@ -1,4 +1,4 @@
-# CredReview v0.3.13 — suggested .gitignore for the GitHub repository
+# CredReview v0.6.1 — suggested .gitignore for the GitHub repository
 # Local dependencies and caches
 .deps/
 .deps_cache/
@@ -7,7 +7,7 @@ __pycache__/
 *.egg-info/
 build/
 dist/*.whl
-!dist/credreview_workbench-0.3.13-py3-none-any.whl
+!dist/credreview_workbench-0.6.1-py3-none-any.whl
 # Local rollbacks and temporary artefacts
 .v*_backup/
 *.bak
@@ -18,7 +18,7 @@ browser-demo.sqlite3*
 browser-run/
 gate-output/
 # Node
-chain/node_modules/
+src/chain/node_modules/
 # Editors / OS
 .vscode/
 .idea/
@@ -34,3 +34,8 @@ reproduction-output/
 three-to-one-output/
 additional/
 grids/
+lag-output/
+panel-output/
+audit-output/
+audit-from-files/
+probe-output/
