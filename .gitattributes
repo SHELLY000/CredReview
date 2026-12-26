@@ -1,2 +1,5 @@
-*.csv text eol=lf
-
+# Keep source data, CMD launchers and manifest inputs byte-exact on checkout.
+* -text
+*.whl binary
+*.pdf binary
+*.png binary
