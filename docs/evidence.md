@@ -30,7 +30,7 @@ Use a checkpoint from the same deployment at or after the case's last disclosed 
 
 ## EVM registration gate
 
-The v0.3.13 [two-party gate](governance.md) checks contract state before voting and registration in a separately configured workspace. Its archived evidence can be checked with `verify-gate` against an RPC retaining historical state. Regular bundle verification validates the recorded links only. The earlier checkpoint transaction procedure below remains available separately.
+The v0.6.1 [two-party gate](governance.md) checks contract state before voting and registration in a separately configured workspace. Its archived evidence can be checked with `verify-gate` against an RPC retaining historical state. Regular bundle verification validates the recorded links only. The earlier checkpoint transaction procedure below remains available separately.
 
 ## Optional EVM witness
 

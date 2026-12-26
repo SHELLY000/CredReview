@@ -1,25 +1,30 @@
-# CredReview v0.3.13
+# CredReview 0.6.1
 
-## Changes since v0.3.12
+26 December 2026 · Local patch candidate
 
-- Recorded protocol 10 events replay using a frozen reader. Protocol 11 checks active rules before opening a new batch. Old approvals cannot stand in for fresh approval of a revised notice.
-- A direct evidence instruction now distinguishes known objects and disjoint scopes. Ambiguous overlap still stops publication. A supervisor cannot waive a contradiction through an approval.
-- Generated, restored and manually edited clauses use the latest preview. Delayed responses cannot replace a more recent edit.
-- Both CI baselines were regenerated for this build. The older summary files remain in `reproduction/history-v0.3.9/`. The Windows smoke script now creates both training cases with `demo --seed`.
-- The updated manuscript and the bilingual demonstration use the same objection and registration events. The ranking, audit separation and weighting formula are unchanged.
+Protocol 13 detects additional evidence verbs after punctuation, preserves noun lists and flags older compound duties for supervised replacement. A batch now records its observation calendar. The default is UTC+08:00. UTC remains available and applies to historical batches. See [upgrade instructions](governance.md) and the [verification record](TESTING-v0.6.1.md).
 
-## Decision review
+## Features of v0.6.0
 
-Analysts can generate a controlled English rule from a subject, scope, action and optional CNY comparison. The service records the English text and the fields used for review. It checks overlapping scopes and opposite instructions at publication and batch opening. A compatible rule still needs review by two supervisors. Replacing or retiring an existing rule requires a separate policy revision.
+The v0.6.0 release candidate extended the local v0.5.0 distribution. It adds the read-only motion audit, two-transcription comparison, a bilingual offline report, 27 linked documents, a standard-library recount and 420 isolated artificial edits. It corrects batch creation on a browser engine without Object.hasOwn, avoids Array.at in the workbench and avoids structuredClone for JSON-only demonstration data. The demo and tie study also handle older DOM implementations without replaceChildren. The demonstration locates the last ballot without findLastIndex. See [the source register](public-records.md) and [user instructions](minutes.md). The new evidence concerns retrospective vote arithmetic. No institutional deployment, reviewer accuracy or credit effect was measured.
 
-## Demonstration and research
+The preceding local v0.5.0 revision added a four-member panel importer, time-aware research replay, paired feedback-lag study, an offline report, case-level independent checks and strict comparison of JSON summaries. Institutional rules and decision exports then used protocol 12 and schema 2. The package moved to src/credreview, the optional contract example to src/chain and the canonical licence is LICENSE.txt. Use the new installer in a separate directory. Rollback should use a backup.
 
-Case B adds nine scope and action combinations. English and Chinese labels display the same underlying rule and decision. The English manuscript, manual and formal tests document the supported inputs. Tests exercise 26 publication proposals, 625 amount pairs and separate reviewer-weight scenarios. The implementation retains the original assessment formula. The manual explains why a first minor error can increase weight.
+## Inherited design
+
+This local build derives from the GitHub snapshot 0ecd9f2549c99008264f1b9a7791451ac278dbc8 of CredReview 0.3.13. The preceding public tag ece73f3 and that snapshot differ in the README, citation file and manifest. The [archived predecessor](https://doi.org/10.5281/zenodo.25442754) has its own DOI. No 0.6.1 public tag, Zenodo deposit or permanent link is claimed.
 
 ## Compatibility
 
-Use a full export and run `credreview preflight FILE.json`. Unsupported active rules require supervised replacement or retirement. Outstanding older notices must be published and approved again. Historical imports retain their original text. A changed approval cannot be reused for registration.
+- Protocol 12 flags ambiguous overlapping filing and retention duties regardless of whether the new obligation is a structured or imperative clause. Scope and monetary boundaries still matter. The old comparison remains available to protocol 11 replay. Preflight calls the current comparator.
+- Before upgrading, make a database backup and export the ledger. Inspect `credreview preflight FULL_EXPORT.json`. Repair unresolved active policies through independent review. Republish pending pre-13 notices to obtain fresh supervisory approvals. Avoid using an older client after writing protocol 13 events.
+- Existing equal and adaptive operating modes, private case controls, weight formula, historical example and matched four-case design are unchanged. Windowing and decay are research options only.
+- Decision CSV schema 2 adds `review_performed` and `shared_signal_wrong`. Blank actual-error cells mean that no review took place. Consumers of the old integer-only column must allow missing values.
 
-## Release status
+## Research tools and evidence
 
-Local validation is documented in TESTING-v0.3.13.md. This candidate has no release-specific DOI. The archival reference for v0.1.1 applies only to that earlier version. The new paper and software should be archived together after the final checks.
+The evaluation command generates two sets of matched case and summary files plus a bilingual report. Optional scripts independently verify the tallies with scikit-learn and regenerate the manuscript figure. See [testing](TESTING-v0.6.1.md) and [method](research.md). The training-database check now requires `demo --seed` and offers a preflight mode.
+
+Only the current wheel and manual ship in this distribution. Earlier installers, manuals and dated testing notes remain available with the predecessor. Legacy ledgers, earlier browser and chain captures are retained as regression inputs. The case demo embeds fresh 0.6.1 three-to-one traces. Its local blockchain playback remains the recorded 0.3.13 exercise.
+
+Before publication, create a public release from this exact tested source, assign the corresponding permanent identifier and synchronize citation metadata and manuscript tables. The SHA256SUMS.txt file covers every shipped file except itself. A local manifest checks package consistency and does not establish independent custody.

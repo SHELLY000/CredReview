@@ -1,4 +1,5 @@
-Records and independently reviews ranked credit-allocation exceptions
-Recomputes case-opening reviewer weights from available historical events
-Exports verifiable closed cases without disclosing unrelated ballot details
-Compares tie resolution under sparse, drifting and imperfect review
+CredReview links a disputed allocation to the rule inherited by the next panel.
+Votes could be recounted for 50 of 56 motions in 27 public records.
+A motion to deny a loan can pass unanimously.
+Changing one recorded vote preserved agreement in 169 of 184 controlled tests.
+A second transcription can reveal vote changes that leave the result intact.

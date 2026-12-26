@@ -1,6 +1,16 @@
-# CredReview v0.3.13 | Corrections and two-party EVM approval
+# CredReview v0.6.1 | Corrections and two-party EVM approval
 
-## English rules in v0.3.13
+## English rules in v0.6.1
+
+Use one evidence duty per clause. Protocol 13 checks for another controlled verb after punctuation, including `&`, `/` and `:`. For example, “File documents & verify invoices.” must be separated into “File documents.” and “Verify invoices.” The latter requires clarification if invoice verification is forbidden. “File documents, invoices.” still represents one duty. This is a controlled vocabulary. A human supervisor must check unusual phrases and their meaning.
+
+### Observation calendar
+
+New batches use the fixed UTC+08:00 offset by default. For a UTC deployment set `CREDREVIEW_OBSERVATION_ZONE=UTC` before seeding or opening new batches. Only `UTC` and `UTC+08:00` are supported. Invalid settings prevent opening. The workbench displays the latest accepted observation date. Refresh a form left open across midnight. The API checks the date independently. At 00:01 on 26 December in Beijing a new default batch accepts 26 December, whereas a UTC batch accepts dates through 25 December. The opening event records the zone, so changes to the deployment setting cannot alter an existing batch. Protocols 12 and earlier retain UTC. All event timestamps remain UTC.
+
+### Filing and retention
+
+Protocol 12 introduced the following comparison, retained in protocol 13. CredReview treats filing and retaining the same material as potentially overlapping duties. If invoices must not be filed, both “Retain invoices.” and “Invoices must be retained.” pause publication for clarification. A clearly different object or a disjoint scope still passes this comparison. Clarify the boundary or request a reviewed policy replacement. Replay respects recorded protocol 11 outcomes. Run `credreview preflight reproduction/custody-v11.json` to see the two legacy rules that need attention before reuse.
 
 ### Try a scope change
 
@@ -34,7 +44,7 @@ Changing a builder option disables submission. Generate the clause again or edit
 
 ### Upgrade safely
 
-Back up the database. Export a full bundle and run `credreview preflight FILE.json`. Review any `unresolved`, `revision_required`, `conflicts` or `split_required` entries. Unsupported active clauses prevent a new batch in that scope. In a registered case, propose an English replacement or retirement referencing the active rule ID. Obtain independent review, publish, secure both approvals and register. Repeat for remaining IDs and preflight a fresh export. Earlier entries stay intact. Republish pending older notices under protocol 11. If an older policy proposal cannot be expressed as approved, withdraw it and submit a new proposal.
+Back up the database. Export a full bundle and run `credreview preflight FILE.json`. Review any `unresolved`, `revision_required`, `conflicts` or `split_required` entries. Unsupported active clauses prevent a new batch in that scope. In a registered case, propose an English replacement or retirement referencing the active rule ID. Obtain independent review, publish, secure both approvals and register. Repeat for remaining IDs and preflight a fresh export. Earlier entries stay intact. Republish pending older notices under protocol 13. If an older policy proposal cannot be expressed as approved, withdraw it and submit a new proposal.
 
 A successful replay means the recorded sequence passed its historical checks. The upgrade preflight applies the current standard separately. A pair may appear in more than one category. An unresolved pair can stop a new batch even when `revision_required` is empty. To try both paths on synthetic exports, run the following commands from the project root. The second command should report rules 23 and 36 and exit with a nonzero status.
 
@@ -48,7 +58,7 @@ credreview preflight reproduction/transition-D1b.json
 
 An indeterminate assessment adds no observation. A first supported assessment gives 37/36. A first material error gives 35/36. A first minor error gives 91/90 because its 70 points exceed the prior mean of 50. In a synthetic two-to-two vote, even that small increase can change the adaptive recommendation. The score records assessed performance under these choices and cannot establish integrity.
 
-## Protocol 11 for API clients
+## Protocol 13 for API clients
 
 An authenticated analyst can send the following JSON to `POST /api/rules/preview` with the session and CSRF token. Preview never writes a record. The same `rule` object can replace the clause field on a policy proposal or notice. All approval, case, comparison and evidence fields remain mandatory as applicable.
 
@@ -58,7 +68,7 @@ An authenticated analyst can send the following JSON to `POST /api/rules/preview
 
 The server generates the English clause and a reading with subject, scope, action, direction, amount and operator. If a client also submits a clause, the strings must match exactly. The notice stores the text and derived reading. The same controlled English text can also be submitted directly. Publication rechecks the active set. Opposite actions on the same subject and overlapping scopes conflict when their amount intervals share at least one payable cent. Qualifiers on different axes can overlap. A procedural note leaves substantive comparison to the supervisors.
 
-New notices carry `review_protocol=11`. New batches store `public_review=11`. Historical replay selects the recorded protocol. Versions 0.3.9 through 0.3.12 used the same protocol identifier. The frozen version 10 reader uses the original grammar, so a replay cannot determine which intermediate build originally admitted a clause. Preflight evaluates the active set under the current grammar.
+New notices carry `review_protocol=13`. New batches store `public_review=13`. The opening records `observation_zone`. For released batches the analyst and auditor views include `observation_limit` as an ISO date. Historical replay selects the recorded protocol. Versions 0.3.9 through 0.3.12 used the same protocol identifier. The frozen version 10 reader uses the original grammar, so a replay cannot determine which intermediate build originally admitted a clause. Preflight evaluates the active set under the current grammar.
 
 When using the preview service, pass the returned `clause_digest` unchanged with the exact clause. An empty or stale digest returns HTTP 409. Non-interactive clients may omit this preview field. The server still validates the submitted rule and its current context. The digest is a check for stale form text, not an authorisation credential. A fresh registration cannot use an old approval. Case corrections can add a rule. Replacement and retirement require a reviewed policy proposal.
 
@@ -138,8 +148,8 @@ The following commands run from the source root after activating a virtual envir
 
 ```sh
 python -m pip install ".[test]"
-npm --prefix chain ci --ignore-scripts --no-fund --no-audit
-node chain/demo.cjs --out gate-output
+npm --prefix src/chain ci --ignore-scripts --no-fund --no-audit
+node src/chain/demo.cjs --out gate-output
 python scripts/render_gate.py gate-output gate-output/Replay.html
 python -m credreview verify gate-output/gate-ledger.json --allow-prefix
 ```
@@ -150,7 +160,7 @@ The original 3–1 recommendation favours LC-012. The initial registration selec
 
 ## Connect a separate operator-managed EVM workspace
 
-1. Compile with `node chain/compile.cjs` after the npm installation. Deploy the returned creation bytecode and ABI with two distinct, independently controlled addresses as constructor arguments. Check both public getters and the deployed bytecode through an independently trusted node. The Python application has no private keys or transaction broadcasting endpoint.
+1. Compile with `node src/chain/compile.cjs` after the npm installation. Deploy the returned creation bytecode and ABI with two distinct, independently controlled addresses as constructor arguments. Check both public getters and the deployed bytecode through an independently trusted node. The Python application has no private keys or transaction broadcasting endpoint.
 2. Create a private configuration file with the fields below. Substitute your own trusted RPC URL, numeric chain ID, confirmation depth, contract address and SHA-256 of the **deployed runtime bytecode bytes**. Immutable constructor addresses affect that hash. For a checked hex string returned by `eth_getCode`, use `hashlib.sha256(bytes.fromhex(code[2:])).hexdigest()` in Python. The example values are placeholders.
 
 ```json
@@ -172,3 +182,9 @@ The original 3–1 recommendation favours LC-012. The initial registration selec
 The lock contains an opaque case identifier and a commitment to the opening event and application-derived option tokens. These include affordable eligible choices, withholding and a policy-update option. Tokens are derived from a random case secret. The contract enforces the locked set, sender separation, strictly increasing revision numbers and matching confirmation digests. The workbench checks chain ID, pinned runtime, opening commitment, sequence, option, authority event hash and confirmation at a sufficiently deep block and again at the observed tip. A registration stores block identity and the covered authority digest. If a check fails the registration is not written. The gate covers the log prefix through the authority. Later registration references and assessments require a later checkpoint for independent coverage.
 
 A contract sees opaque tokens, sequence numbers, activity, option counts, wallet addresses and timing. It cannot evaluate a credit report or verify off-chain facts. A commitment to a secret does not provide unconditional privacy. Use synthetic records for public demonstrations. Compromised custodians, colluding reviewers, a dishonest RPC or an external bank system that ignores the gate remain risks. The supplied deployment is for research and controlled shadow use. It has not undergone an independent production security audit.
+
+### Repairing a successor before its first batch
+
+A newly registered policy can contain a legacy compound duty even when no batch has opened under that version. In the case that registered this successor, the analyst can choose **replace** or **retire** for the flagged duty. The case view exposes eligible IDs in `repair_ids`. The repair proposal carries `repair_source` equal to the current successor label and a fresh target policy label. Reuse of a retired source for an ordinary addition remains blocked. A new approval from an independent auditor, publication and two supervisor approvals are required. The replacement is checked against the remaining active rules. A stale successor requires a fresh proposal. The original batch retains its original policy.
+
+For the 39-event prefix in `reproduction/protocol12/repaired.json`, clause 36 prevents a new opening. Events 40–45 replace the compound duty by a single filing duty through review. Event 46 opens the next batch with policy RANK-v4, whose predecessor is RANK-v3. Event 52 records the decision.

@@ -1,0 +1,8 @@
+# Replication design for the memory comparison
+
+The initial reanalysis of seeds 0–11 suggested an advantage for the last 20 assessments when the relative accuracy of four reviewers switches. This motivated a second, disjoint set of simulation seeds. The plan below was fixed before executing seeds 12–23. It is an internal analysis plan, with no external preregistration.
+
+* The comparison is last 20 against full history on the same unresolved cases, using identical simulated inputs. The primary descriptive endpoint is correct decisions per eligible case after the switch in the four-member drift setting. Report the counts of errors and unresolved cases alongside that fraction. Show correct decisions gained or lost per seed, including ties. Accuracy conditional on a decision has a different denominator.
+* Repeat with the unchanged stable and sparse designs as checks on trade-offs. Show results for keeping all cases open, 40 and 80 prior assessments, exponential decay with a half-life of 40 assessments and random tie-breaking. No window is fitted to the second set. No changes are made to the institutional decision rule.
+* Use the original inputs, reviewer order, prior, availability and evidence mechanism. A change at zero-based round 180 yields 140 scored pre-change rounds and 180 post-change rounds per seed. The fixed cohort includes all cases without a decision under equal voting plus review. Rows selected by resolution under full history form a secondary conditional comparison only.
+* The independent replication unit for this exercise is a seed. Related settings share streams. No claim of significance, external validation, human performance or optimality follows from a second synthetic run.

@@ -55,7 +55,7 @@ The renderer executes the fixed protocol again in temporary storage, checks the 
 
 The bundled page checks a case digest over the stance, scenario, summary, transcript and checkpoint, and compares the displayed assessment fields to ledger events. The digest helps detect mixed files. The page and its embedded checkpoints share one distribution channel. Keep a separate trusted checkpoint for independent audit.
 
-## Export format in v0.3.13
+## Export format in v0.6.1
 
 The protocol label is `matched-3to1-v4`. Each case has an `assessment_status` map with four entries. The `findings` map contains only voters who were assessed. This replaces the single-person `assessed_reviewer` and `finding` fields. For a specific person, read `case["assessment_status"][person]` and `case["findings"].get(person)`.
 
