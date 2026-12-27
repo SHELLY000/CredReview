@@ -1,0 +1,4 @@
+motion_id,body,date,locator,kind,reported,basis,listed,yes,no,record_key,area,source_url,abstain,unable,reconstructed,check,reported_effect,split,related,review
+IB25-08,IBANK,2025-03-26,25-08-p4,approve,,unquantified,,,,25-08,,https://ibank.ca.gov/wp-content/uploads/2025/04/IBank-Board-Minutes-03-26-2025-Approved.pdf,,,,no_counts,no_inference,,,
+IB25-11,IBANK,2025-07-23,25-11-p3,approve,,unquantified,,,,25-11,,https://ibank.ca.gov/wp-content/uploads/2025/09/2-IBank-Board-Minutes-07-23-2025-Final.pdf,,,,no_counts,no_inference,,,
+IB25-13,IBANK,2025-09-24,25-13-p5,approve,,unquantified,,,,25-13,,https://ibank.ca.gov/wp-content/uploads/2025/10/IBank-Board-Minutes-09-24-2025-Approved.pdf,,,,no_counts,no_inference,,,

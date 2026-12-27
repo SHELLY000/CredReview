@@ -1,0 +1,28 @@
+motion_id,date,document,locator,subject,ceiling_USD,disposition,explicit_Y,explicit_N,source_url
+IB25-08,2025-03-26,IBank minutes,25-08-p4,Alta Irrigation District,8589000,carried,,,https://ibank.ca.gov/wp-content/uploads/2025/04/IBank-Board-Minutes-03-26-2025-Approved.pdf
+IB25-08,2025-03-26,IBank resolution,25-08-p3,Alta Irrigation District,8589000,carried,5,0,https://ibank.ca.gov/wp-content/uploads/2025/03/Executed-Resolution-No-25-08-Alta-Irrigation-District.pdf
+IB25-11,2025-07-23,IBank minutes,25-11-p3,City of Del Mar,11000000,carried,,,https://ibank.ca.gov/wp-content/uploads/2025/09/2-IBank-Board-Minutes-07-23-2025-Final.pdf
+IB25-11,2025-07-23,IBank resolution,25-11-p3,City of Del Mar,11000000,carried,5,0,https://ibank.ca.gov/wp-content/uploads/2025/07/Executed-Resolution-No-25-11-City-of-Del-Mar.pdf
+IB25-13,2025-09-24,IBank minutes,25-13-p5,City of Waterford,1500000,carried,,,https://ibank.ca.gov/wp-content/uploads/2025/10/IBank-Board-Minutes-09-24-2025-Approved.pdf
+IB25-13,2025-09-24,IBank resolution,25-13-p3,City of Waterford,1500000,carried,5,0,https://ibank.ca.gov/wp-content/uploads/2025/09/Executed-Resolution-No-25-13-City-of-Waterford.pdf
+JP0124-VI.A,2025-01-24,BOJ minutes,VI.A,Guideline,,carried,8,1,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250124.htm
+JP0124-VI.B,2025-01-24,BOJ minutes,VI.B,Deposit facility,,carried,8,1,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250124.htm
+JP0124-VI.C,2025-01-24,BOJ minutes,VI.C,Discount and loan rates,,carried,8,1,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250124.htm
+JP0319-V.A,2025-03-19,BOJ minutes,V.A,Guideline,,carried,9,0,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250319.htm
+JP0501-V.A,2025-05-01,BOJ minutes,V.A,Guideline,,carried,9,0,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250501.htm
+JP0617-VI.A,2025-06-17,BOJ minutes,VI.A,Guideline,,carried,9,0,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250617.htm
+JP0617-VI.B.1,2025-06-17,BOJ minutes,VI.B.1,JGB purchases - Tamura,,failed,1,8,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250617.htm
+JP0617-VI.B.2,2025-06-17,BOJ minutes,VI.B.2,JGB purchases - chair,,carried,8,1,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250617.htm
+JP0731-V.A,2025-07-31,BOJ minutes,V.A,Guideline,,carried,9,0,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250731.htm
+JP0919-V.A.1,2025-09-19,BOJ minutes,V.A.1,Guideline - Takata and Tamura (jointly reported),,failed,2,7,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250919.htm
+JP0919-V.A.2,2025-09-19,BOJ minutes,V.A.2,Guideline - chair,,carried,7,2,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250919.htm
+JP0919-V.B,2025-09-19,BOJ minutes,V.B,ETF and J-REIT disposal,,carried,9,0,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250919.htm
+JP0919-V.C,2025-09-19,BOJ minutes,V.C,ETF lending,,carried,9,0,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250919.htm
+JP1030-V.A.1,2025-10-30,BOJ minutes,V.A.1,Guideline - Takata and Tamura (jointly reported),,failed,2,7,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g251030.htm
+JP1030-V.A.2,2025-10-30,BOJ minutes,V.A.2,Guideline - chair,,carried,7,2,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g251030.htm
+JP1030-VI.1,2025-10-30,BOJ minutes,VI.1,Outlook - Takata,,failed,1,8,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g251030.htm
+JP1030-VI.2,2025-10-30,BOJ minutes,VI.2,Outlook - Tamura,,failed,1,8,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g251030.htm
+JP1030-VI.3,2025-10-30,BOJ minutes,VI.3,Outlook - chair,,carried,7,2,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g251030.htm
+JP1219-V.A,2025-12-19,BOJ minutes,V.A,Guideline,,carried,9,0,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g251219.htm
+JP1219-V.B,2025-12-19,BOJ minutes,V.B,Deposit facility,,carried,9,0,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g251219.htm
+JP1219-V.C,2025-12-19,BOJ minutes,V.C,Discount and loan rates,,carried,9,0,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g251219.htm

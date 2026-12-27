@@ -1,0 +1,73 @@
+{
+  "code_version": "0.6.2",
+  "schema": "motion-v1",
+  "bundled": false,
+  "sha256": {
+    "motions.csv": "d01cfbee0e8a2d08f4c0518addf5ce8209a9fc945268f520582c54ac8a5af2f9",
+    "ballots.csv": "b7b9a9f0d4827b62b15dc67ca35d7190c2c4c77207f3fe96a87a24d08d9e693b"
+  },
+  "motions": 21,
+  "counts": {
+    "match": 0,
+    "mismatch": 0,
+    "tie": 0,
+    "no_valid_votes": 0,
+    "no_counts": 0,
+    "no_vote": 0,
+    "missing_result": 21
+  },
+  "reported_carried": 0,
+  "evidence": {
+    "named": 21,
+    "counts": 0,
+    "unquantified": 0,
+    "none": 0
+  },
+  "votes": {
+    "yes": 141,
+    "no": 48,
+    "abstain": 0,
+    "unable": 0
+  },
+  "split": 12,
+  "comparable": 0,
+  "coverage": 0.0,
+  "agreement": null,
+  "constant_carried_matches": 0,
+  "repeated_keys": 0,
+  "flagged_keys": 0,
+  "by_body": {
+    "BOJ": {
+      "motions": 21,
+      "counts": {
+        "match": 0,
+        "mismatch": 0,
+        "tie": 0,
+        "no_valid_votes": 0,
+        "no_counts": 0,
+        "no_vote": 0,
+        "missing_result": 21
+      },
+      "reported_carried": 0,
+      "evidence": {
+        "named": 21,
+        "counts": 0,
+        "unquantified": 0,
+        "none": 0
+      },
+      "votes": {
+        "yes": 141,
+        "no": 48,
+        "abstain": 0,
+        "unable": 0
+      },
+      "split": 12,
+      "comparable": 0,
+      "coverage": 0.0,
+      "agreement": null,
+      "constant_carried_matches": 0,
+      "repeated_keys": 0,
+      "flagged_keys": 0
+    }
+  }
+}
