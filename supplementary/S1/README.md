@@ -48,9 +48,42 @@ Index: https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/
 
 ## Provenance and limits
 
-The source register gives the original URLs and page or section for all 14 documents. CSVs contain derived factual entries. Member codes are uppercase surnames as displayed in public votes and unique within each block. No person-level inference is intended. The transcriptions used AI-assisted extraction and coding. No independent second human transcription was available. The software reads structured CSV files. It does not parse the publications. Masking protects the calculation from direct use of the reported label. It cannot remove a shared coding error or blind the person or system preparing the input.
+The source register gives the original URLs and page or section for all 14 documents. CSVs contain derived factual entries. Member codes are uppercase surnames as displayed in public votes and unique within each block. No person-level inference is intended. The transcriptions used AI-assisted extraction and coding. A separate reviewer checked the specified entries against the original documents as described below. The software reads structured CSV files. It does not parse the publications. Masking protects the calculation from direct use of the reported label. It cannot remove a shared coding error or blind the person or system preparing the input.
 
 A descriptive check of reported arithmetic cannot establish quorum, legal validity, operational adoption, credit quality, reviewer reliability, performance of dynamic weighting or the value of blockchain anchoring. The always-carried reference illustrates outcome imbalance. Any correct implementation of the same majority rule should agree on these data.
+
+## Human cross-check of the additional samples
+
+One former student of the author consulted the original public documents without prior access to the S1 coding or results. The form supplied the document links, item identifiers, page or section locators, subject descriptions and coding instructions. The reviewer recorded the published disposition, evidence format and, where listed, the names voting for and against each motion. The same reviewer revisited the eight discrepant records against the source documents. The second pass is a reconciliation by that reviewer. Only the first pass measures independent agreement.
+
+The 27 document entries comprise three IBank minutes entries, three executed resolutions for the same items and 21 Bank of Japan voting blocks in eight meetings. The 14 documents describe 24 distinct decisions or grouped roll calls. This check covers the specified entries only. It cannot establish that every relevant item was selected. The 56 motions distributed with the software are outside its scope.
+
+| Comparison with the unchanged S1 transcription | First pass | After source recheck |
+|---|---:|---:|
+| Reported disposition | 26/27 (96.3%) | 27/27 |
+| Evidence format | 19/27 (70.4%) | 27/27 |
+| All core fields, including named votes where present | 19/27 (70.4%) | 27/27 |
+| S1 votes present with the same direction | 140/204 (68.6%) | 204/204 |
+| Vote direction among names present in both files | 140/140 | 204/204 |
+
+One first-pass result was unclear. It counts as a non-match. No disposition was reversed. Eight entries initially lacked entire lists of votes. These omissions accounted for 63 affirmative and one negative response. The reviewer recorded no additional voters or opposite directions. The 64 omissions cluster in eight lists. The 204 votes are not independent trials. Agreement after rechecking describes the reconciled files only.
+
+### Differences resolved from the source documents
+
+| Record | Source location | Votes recovered (Y/N) |
+|---|---|---:|
+| R-IB25-08 | Executed resolution 25-08, p. 3, signature page | 5/0 |
+| R-IB25-13 | Executed resolution 25-13, p. 3. The initial note referred to Attachment B. The signed page also resolved the disposition as carried. | 5/0 |
+| B-JP0617-VI.B.2 | June, VI.B, second list, chair's proposal | 8/1 |
+| B-JP0731-V.A | July, V.A | 9/0 |
+| B-JP0919-V.B | September, V.B | 9/0 |
+| B-JP0919-V.C | September, V.C | 9/0 |
+| B-JP1219-V.A | December, V.A | 9/0 |
+| B-JP1219-V.B | December, V.B | 9/0 |
+
+The reviewer identifier is omitted. The two review CSVs preserve the recorded fields from the supplied first and corrected forms. The single first-pass note is summarised in English. Prefixes M, R and B denote IBank minutes, IBank resolutions and Bank of Japan minutes. Remove the prefix and first hyphen to obtain the motion ID in the corresponding input folder. The source register gives the URLs. Y and N contain surnames separated by spaces or commas. A blank list under unquantified means that the reviewer did not record a tally. A blank side of a named list means no names were entered for that side. Full agreement requires the same disposition, evidence format and member-to-vote mapping, irrespective of name order or case. Notes are not scored.
+
+Run `python review/check_review.py` from the S1 directory with Python 3.11 or later. It compares `review/first.csv` and `review/rechecked.csv` with the S1 inputs and checks the counts against `review/summary.csv`. It needs no additional packages. The original S1 inputs and recount results remain unchanged.
 
 ## Reproduction
 

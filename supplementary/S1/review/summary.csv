@@ -1,0 +1,3 @@
+stage,records,outcome_matches,basis_matches,full_matches,s1_votes,review_votes,same_vote,unrecorded,extra,opposite_vote
+first,27,26,19,19,204,140,140,64,0,0
+rechecked,27,27,27,27,204,204,204,0,0,0
