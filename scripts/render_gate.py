@@ -17,5 +17,8 @@ payload = json.dumps(data, ensure_ascii=True, separators=(",", ":")).replace("<"
 destination = Path(sys.argv[2]) if len(sys.argv) > 2 else path
 page = before + marker + payload + after[length:]
 if len(sys.argv) > 2:
-    page = page.replace('setLanguage("en");\n</script>', 'setLanguage("zh-CN");\nswitchTab(true);\n</script>')
+    entry = "// Standalone gate replay entry point."
+    if page.count(entry) != 1:
+        raise ValueError("Missing or ambiguous gate replay entry point")
+    page = page.replace(entry, "switchTab(true);")
 destination.write_text(page, encoding="utf8", newline="\n")

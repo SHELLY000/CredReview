@@ -1047,7 +1047,11 @@ function showGate(){
   replaceContent(pane);
   const hd=node("div",null,"panel-head");
   const title=node("div");
-  title.append(node("h2",tr("A correction after registration","登记后如何纠错")),node("p",tr("Recorded with v0.3.13 on a local Ganache chain. Playback sends no transactions.","v0.3.13 本地 Ganache 记录。离线回放不会发送交易。")));
+  const recorded = String(report.version || "").trim().replace(/^v/i, "");
+  const source = recorded ? "v" + recorded : tr("an unversioned build", "未标注版本");
+  title.append(node("h2",tr("A correction after registration","登记后如何纠错")),
+    node("p",tr("Recorded with " + source + " on a local Ganache chain. Playback sends no transactions.",
+                source + " 本地 Ganache 记录。离线回放不会发送交易。")));
   hd.append(title,node("span",String(gateStep+1)+" / "+labels.length,"tag neutral"));pane.append(hd);
   const body=node("div",null,"step-body");
   const nav=node("div",null,"case-rail");
@@ -1112,6 +1116,7 @@ el("gate-tab").onclick=()=>switchTab(true);
 el("cases-tab").onclick=()=>switchTab(false);
 
 setLanguage("zh-CN");
+// Standalone gate replay entry point.
 </script>
 </body>
 </html>
