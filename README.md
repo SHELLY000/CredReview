@@ -1,5 +1,9 @@
 # CredReview v0.6.2
 
+[![DOI for CredReview v0.6.2](https://zenodo.org/badge/DOI/10.5281/zenodo.25677489.svg)](https://doi.org/10.5281/zenodo.25677489)
+
+**Released 27 December 2026** · [GitHub release](https://github.com/SHELLY000/CredReview/releases/tag/v0.6.2) · [How to cite](#cite-credreview)
+
 CredReview is an authenticated, self-hosted workbench for reviewing credit-ranking exceptions. Risk and audit teams can freeze a shortlist and its policy reference, collect independent votes, authorize or correct a recommendation, and export evidence for later replay. Researchers can run paired comparisons of fixed and evidence-updated panel weights. The workbench makes one priority allocation per batch and registers an approved recommendation in its own log.
 
 ## Review a decision
@@ -140,9 +144,13 @@ Authorised auditors can export a complete bundle, a minimal checkpoint, or a clo
 
 ## Cite CredReview
 
-Zhou, L. (2026). *CredReview* (Version 0.6.2) [Computer software]. [Source repository](https://github.com/SHELLY000/CredReview). See [CITATION.cff](CITATION.cff).
+If you used **CredReview v0.6.2**, cite the archived release.
 
-[Zenodo record for the version series](https://doi.org/10.5281/zenodo.25039897) · [Prior release, v0.6.1](https://doi.org/10.5281/zenodo.25658386)
+> Zhou, L. (2026). *CredReview* (Version 0.6.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25677489
+
+- [Source code for v0.6.2](https://github.com/SHELLY000/CredReview/tree/v0.6.2) · [Release commit `7732a28`](https://github.com/SHELLY000/CredReview/commit/7732a2830193d5ea94ba9c81b22834bfef64c06e)
+- [Machine-readable citation](CITATION.cff)
+- [All versions on Zenodo](https://doi.org/10.5281/zenodo.25039897)
 
 ## Upgrade an existing installation
 
