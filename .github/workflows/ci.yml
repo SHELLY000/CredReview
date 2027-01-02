@@ -52,6 +52,19 @@ jobs:
           python -m pip install playwright
           python -m playwright install chromium
           ./tests/check_windows.ps1
-
-
-          
+  approvals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: python -m pip install dist/credreview_workbench-0.7.0-py3-none-any.whl
+      - run: npm --prefix src/chain ci --omit=optional --ignore-scripts --no-audit --no-fund
+      - run: python tests/check_controls.py
+      - run: node src/chain/demo.cjs --out gate-output
+      - run: node src/chain/controls.cjs --study --out control-output
+      - run: python tests/check_controls.py control-output
