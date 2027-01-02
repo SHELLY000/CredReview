@@ -1,5 +1,9 @@
 # CredReview v0.7.0
 
+[![DOI for CredReview v0.7.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25891669.svg)](https://doi.org/10.5281/zenodo.25891669)
+
+**Released 2 January 2027** · [GitHub release](https://github.com/SHELLY000/CredReview/releases/tag/v0.7.0) · [Zenodo archive](https://zenodo.org/records/25891669)
+
 [Approval experiment](docs/controls.md) · [Bilingual offline comparison](reproduction/controls/report.html) · [Release notes](docs/SoftwareX_Release_Notes.md) · [Citation](#cite-credreview)
 
 CredReview is an authenticated, self-hosted workbench for reviewing credit-ranking exceptions. Risk and audit teams can freeze a shortlist and its policy reference, collect independent votes, authorize or correct a recommendation, and export evidence for later replay. Researchers can run paired comparisons of fixed and evidence-updated panel weights. The workbench makes one priority allocation per batch and registers an approved recommendation in its own log.
@@ -157,15 +161,15 @@ Authorised auditors can export a complete bundle, a minimal checkpoint, or a clo
 
 ## Cite CredReview
 
-For v0.7.0, cite Li Zhou, *CredReview*, version 0.7.0, with the exact source revision used. The [Zenodo project record](https://doi.org/10.5281/zenodo.25039897) covers the version series.
+If you used **CredReview v0.7.0**, please cite the archived version.
 
-If you used **CredReview v0.6.2**, cite the archived release.
+> Zhou, L. (2027). *CredReview* (Version 0.7.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25891669
 
-> Zhou, L. (2026). *CredReview* (Version 0.6.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25677489
-
-- [Source code for v0.6.2](https://github.com/SHELLY000/CredReview/tree/v0.6.2) · [Release commit `7732a28`](https://github.com/SHELLY000/CredReview/commit/7732a2830193d5ea94ba9c81b22834bfef64c06e)
+- [Source code for v0.7.0](https://github.com/SHELLY000/CredReview/tree/v0.7.0) · [Release commit `4cad372`](https://github.com/SHELLY000/CredReview/commit/4cad372565f95aefbd0dd5cb8b10d72e4a21ca76)
 - [Machine-readable citation](CITATION.cff)
 - [All versions on Zenodo](https://doi.org/10.5281/zenodo.25039897)
+
+For work based on the earlier **v0.6.2** release, use its own [archived version](https://doi.org/10.5281/zenodo.25677489).
 
 ## Upgrade an existing installation
 
