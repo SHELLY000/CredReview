@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""CredReview v0.6.2. Run from a fresh distribution root using the installed wheel.
+"""CredReview v0.7.0. Run from a fresh distribution root using the installed wheel.
 Uses the project's transaction fixtures, with independent expected outcomes and traces.
 Approval is scripted to isolate the software's checks. No real cases or funds.
 """

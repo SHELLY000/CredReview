@@ -1,4 +1,6 @@
-# CredReview v0.6.2 | Corrections and two-party EVM approval
+# CredReview v0.7.0 | Corrections and EVM approval
+
+For three-role operation and confirmation reconciliation, use [the updated guide](controls.md). The two-wallet configuration below remains supported.
 
 ## English rules in v0.6.2
 

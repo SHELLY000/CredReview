@@ -16,7 +16,7 @@ from credreview.gate import Gate, verify_witnesses
 from credreview.research import configure, DEMO_PASSWORD
 
 
-def exercise(folder, config):
+def exercise(folder, config, wallets=None):
     gate = Gate(config)
     rpc = gate.call
     endpoint = urlsplit(config["rpc"])
@@ -26,7 +26,12 @@ def exercise(folder, config):
         raise ValueError("This exercise only accepts a disposable loopback Ganache instance")
     if not __debug__:
         raise ValueError("Run with Python assertions enabled")
-    a, b, stranger = rpc("eth_accounts", [])
+    if wallets:
+        a, checker, b = gate.pin["participants"]
+        stranger, = rpc("eth_accounts", [])
+    else:
+        a, b, stranger = rpc("eth_accounts", [])
+    missing = "three EVM approvals" if wallets else "both EVM approvals"
     txs, checks = [], []
     db = Store(folder / "local.sqlite3", gate)
     configure(db, DEMO_PASSWORD)
@@ -40,11 +45,16 @@ def exercise(folder, config):
         return db.batch("analyst", CASE)
 
     def send(actor, data, name, success=True, mine=True):
-        tx = rpc("eth_sendTransaction", [{"to": config["contract"], "from": actor,
+        if wallets and actor != stranger:
+            tx = wallets.send(actor, data)
+        else:
+            tx = rpc("eth_sendTransaction", [{"to": config["contract"], "from": actor,
                                           "data": data, "gas": "0x480000"}])
         result = rpc("eth_getTransactionReceipt", [tx])
         assert (result["status"] == "0x1") == success, name
         txs.append({"action": name, "accepted": success, "hash": tx, "height": int(result["blockNumber"], 16)})
+        if wallets:
+            txs[-1].update(sender=actor, gas=int(result["gasUsed"],16), data=data)
         if mine:
             rpc("evm_mine", [])
 
@@ -63,17 +73,28 @@ def exercise(folder, config):
     initial = authorise(db, "audit1", "correct", BASELINE, "Original file lacks a contract.", "ORIGINAL")
     first = state()["gate_plan"]
     register = lambda: release(db, initial["seq"])
-    denied(register, "both EVM approvals")
+    denied(register, missing)
     send(stranger, first["propose"], "untrusted proposer", False)
     send(a, first["propose"].replace(first["choice"], "f"*64), "ineligible choice", False)
     send(a, first["propose"], "propose original")
-    send(a, first["confirm"], "self-confirmation", False)
+    if wallets:
+        assert wallets.request(a, {"data": first["confirm"]}) is False
+        checks.append("Submitter refused final-confirmation selector")
+        send(b, first["confirm"], "confirmation before review", False)
+        send(stranger, first["attest"], "untrusted reviewer", False)
+        send(checker, first["attest"].replace(first["digest"], "e"*64), "wrong review digest", False)
+        send(checker, first["attest"], "review original")
+        send(checker, first["attest"], "duplicate review", False)
+    else:
+        send(a, first["confirm"], "self-confirmation", False)
     send(b, first["confirm"].replace(first["digest"], "e"*64), "wrong evidence", False)
-    denied(register, "both EVM approvals")
+    denied(register, missing)
     send(b, first["confirm"], "confirm original", mine=False)
-    denied(register, "both EVM approvals")
+    denied(register, missing)
     rpc("evm_mine", [])
     register()
+    if wallets:
+        send(b, first["confirm"], "duplicate confirmation", False)
     topic = "seasonal receipts"
     proposal = db.propose_revision("analyst", CASE, {
         "kind": "decision", "candidate": EXCEPTION, "base": state()["revision_head"], "topic": topic,
@@ -85,9 +106,13 @@ def exercise(folder, config):
     denied(apply, "Public rule review")
     assert "propose" not in state()["gate_plan"] and state()["effective"]["candidate"] == BASELINE
     training_hearing(db,CASE)
-    denied(apply, "both EVM approvals")
+    denied(apply, missing)
     new = state()["gate_plan"]
     send(a, new["propose"], "propose correction")
+    if wallets:
+        send(b, new["confirm"], "previous review cannot carry over", False)
+        send(checker, first["attest"], "stale review", False)
+        send(checker, new["attest"], "review correction")
     send(b, first["confirm"], "stale confirmation", False)
     send(b, new["confirm"], "confirm correction")
     apply()
@@ -103,6 +128,8 @@ def exercise(folder, config):
     training_hearing(db,CASE)
     nxt = state()["gate_plan"]
     send(a, nxt["propose"], "propose policy")
+    if wallets:
+        send(checker, nxt["attest"], "review policy")
     send(b, nxt["confirm"], "confirm policy")
     db.register_revision("analyst", CASE, {**state()["oversight"]["proof"], "authorisation": reviewed["seq"], "reference": "RULES-2"})
     denied(lambda: open_case(db, "FUTURE", 15_000_000), "Retired policy")

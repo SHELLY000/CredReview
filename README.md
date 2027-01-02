@@ -1,10 +1,23 @@
-# CredReview v0.6.2
+# CredReview v0.7.0
 
-[![DOI for CredReview v0.6.2](https://zenodo.org/badge/DOI/10.5281/zenodo.25677489.svg)](https://doi.org/10.5281/zenodo.25677489)
-
-**Released 27 December 2026** · [GitHub release](https://github.com/SHELLY000/CredReview/releases/tag/v0.6.2) · [How to cite](#cite-credreview)
+[Approval experiment](docs/controls.md) · [Bilingual offline comparison](reproduction/controls/report.html) · [Release notes](docs/SoftwareX_Release_Notes.md) · [Citation](#cite-credreview)
 
 CredReview is an authenticated, self-hosted workbench for reviewing credit-ranking exceptions. Risk and audit teams can freeze a shortlist and its policy reference, collect independent votes, authorize or correct a recommendation, and export evidence for later replay. Researchers can run paired comparisons of fixed and evidence-updated panel weights. The workbench makes one priority allocation per batch and registers an approved recommendation in its own log.
+
+## New in v0.7.0
+
+A corrected approval must receive a fresh review. In three-role mode the submitter proposes a digest, the reviewer attests to that revision and the supervisor confirms it. The auditor can compare the entire sequence of confirmations for a supplied case against contract events. This detects a missing intermediate approval even when the remaining receipts and the newest decision agree. Local operation and the earlier two-wallet gate remain available.
+
+Open `reproduction/controls/report.html` locally to compare five verification settings on identical approval records. To reproduce the synthetic experiment, use a new virtual environment in the repository root with Python 3.11+ and Node.js 24:
+
+```sh
+python -m pip install dist/credreview_workbench-0.7.0-py3-none-any.whl
+npm --prefix src/chain ci --omit=optional --ignore-scripts --no-audit --no-fund
+node src/chain/controls.cjs --study --out control-output
+python tests/check_controls.py control-output
+```
+
+The study uses throwaway keys on one host. The archived results cover synthetic approvals, not institutional custody or lending outcomes. The active EVM implementation is in `src/chain/`. The root `chain/` directory retains the earlier exercise.
 
 ## Review a decision
 
@@ -82,7 +95,7 @@ Open `CredReview_Reviewer_Demo.html` and select **Blockchain replay**. An initia
 
 - **Local workbench** runs without a chain. It records corrections, proposal withdrawals and rejections, optional evidence file hashes, and policy history.
 - **Guarded workbench** uses `serve --gate gate.json` on a separate workspace. It checks two independent wallet addresses through a Solidity contract before registration. The host never receives wallet keys.
-- **Local blockchain experiment** runs on a disposable Ganache node. Double-click `Run_Blockchain_Demo_Windows.cmd` or run the commands in [the EVM guide](docs/governance.md). Python and Node.js with npm are required for this experiment. The offline replay requires only a browser.
+- **Local blockchain experiment** runs on a disposable Ganache node. Double-click `Run_Blockchain_Demo_Windows.cmd` or run the [three-role experiment](docs/controls.md). Python and Node.js with npm are required for this experiment. The offline replay requires only a browser.
 
 The configuration cannot retrospectively add on-chain assurance to older records.
 
@@ -144,6 +157,8 @@ Authorised auditors can export a complete bundle, a minimal checkpoint, or a clo
 
 ## Cite CredReview
 
+For v0.7.0, cite Li Zhou, *CredReview*, version 0.7.0, with the exact source revision used. The [Zenodo project record](https://doi.org/10.5281/zenodo.25039897) covers the version series.
+
 If you used **CredReview v0.6.2**, cite the archived release.
 
 > Zhou, L. (2026). *CredReview* (Version 0.6.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25677489
@@ -154,6 +169,6 @@ If you used **CredReview v0.6.2**, cite the archived release.
 
 ## Upgrade an existing installation
 
-Back up the workspace before upgrading. Extract the release into a clean directory. An older top-level `credreview/` directory can take precedence over the installed package. Do not open a database with an older client after recording new event types. For an existing manual installation, use a fresh virtual environment or reinstall that wheel with `python -m pip install --force-reinstall dist/credreview_workbench-0.6.2-py3-none-any.whl`.
+Back up the workspace before upgrading. Extract the release into a clean directory. An older top-level `credreview/` directory can take precedence over the installed package. Do not open a database with an older client after recording new event types. For an existing manual installation, use a fresh virtual environment or reinstall that wheel with `python -m pip install --force-reinstall dist/credreview_workbench-0.7.0-py3-none-any.whl`.
 
 When upgrading a database with active unclassified restrictions from 0.1.0, the relevant institutional domain pauses opening and registration. Assessments carrying a source label enter the weights of same-class batches; unlabelled 0.1.0 assessments do not feed new-batch weights (they remain auditable in the unfiltered ledger view). See [migration and Windows acceptance](docs/operations.md#migrate-an-existing-database).

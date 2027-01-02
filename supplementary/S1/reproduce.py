@@ -1,4 +1,4 @@
-"""Run CredReview 0.6.2 on frozen public transcriptions in a new directory."""
+"""Run CredReview 0.6.2 or 0.7.0 on frozen public transcriptions in a new directory."""
 from pathlib import Path
 from collections import Counter, defaultdict
 import csv, sys, subprocess, tempfile
@@ -21,7 +21,7 @@ def run(src, dest):
     return {r["motion_id"]:r for r in read(dest / "decisions.csv")}
 
 def main(out):
-    check(version("credreview-workbench") == "0.6.2", "Install v0.6.2 first.")
+    check(version("credreview-workbench") in {"0.6.2","0.7.0"}, "Install v0.6.2 or v0.7.0 first.")
     out.mkdir(parents=True, exist_ok=False)
     summary = []
     registry = read(here / "source_register.csv")

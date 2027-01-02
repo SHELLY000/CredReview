@@ -131,7 +131,7 @@ function messageMarkup() {
 
 function frame(contents, login = false) {
   const u = ui.user;
-  root.innerHTML = `<header><div class="bar"><div class="brand">CredReview v0.6.2 <em>授信审批复核</em></div>
+  root.innerHTML = `<header><div class="bar"><div class="brand">CredReview v0.7.0 <em>授信审批复核</em></div>
     ${u ? `<div class="user"><span>${esc(u.name)} · ${ROLE[u.role]}</span><button id="logout">退出登录</button></div>` : ""}
     </div></header><main class="${login ? "login" : ""}">${contents}</main>`;
   const logout = named("logout");
@@ -550,9 +550,13 @@ function governanceView(b, choices, analyst, auditor) {
   if (b.gate_plan) {
     const g = b.gate_plan;
     const raw = (title, value) => '<label>' + title + '<textarea readonly rows="2">' + esc(value) + '</textarea></label>';
-    html += card("链上双人授权", '<p>网络 ' + esc(b.gate.chain) + ' · 确认深度 ' + esc(b.gate.depth) + '</p>' +
+    const roles = b.gate.participants;
+    html += card(roles ? "链上三方授权" : "链上双人授权", '<p>网络 ' + esc(b.gate.chain) + ' · 确认深度 ' + esc(b.gate.depth) + '</p>' +
       '<p class="mono">' + esc(b.gate.contract) + '</p>' +
-      (g.digest ? '<p>待核对记录 #' + g.seq + '。两位保管人核验材料后分别用自己的钱包发送零金额交易，确认后才能登记。</p>' +
+      (roles ? roles.map((a,i)=>'<p class="mono">'+['提交','复核','确认'][i]+' · '+esc(a)+'</p>').join('') : '') +
+      (roles && g.digest ? '<p>记录 #'+g.seq+'。逐项核对材料、网络、合约和摘要，按顺序使用各自的钱包发送零金额交易。新提案须重新复核。</p>'+
+        raw("待核对摘要",g.digest)+raw("① 提交",g.propose)+raw("② 复核",g.attest)+raw("③ 确认",g.confirm) :
+       g.digest ? '<p>待核对记录 #' + g.seq + '。两位保管人核验材料后分别用自己的钱包发送零金额交易，确认后才能登记。</p>' +
         raw("第一位保管人 · 提交本次摘要", g.propose) + raw("第二位保管人 · 独立确认", g.confirm) :
         b.phase === "voting" ? '<p>第一位保管人核对本批次名单并在链上锁定后，委员方可提交意见。</p>' : "") +
       '<details' + (b.phase === "voting" ? " open" : "") + '><summary>开批交易数据（只发送一次）</summary>' +

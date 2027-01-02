@@ -1,6 +1,9 @@
 # Supplementary material S1 | Recounting votes in public financial records
 
 CredReview v0.6.2 • Additional data outside the release archive • 27 December 2026
+ 
+For v0.7.0, install the v0.7.0 wheel from dist/ and run the same two checks below. The recorded source data and original v0.6.2 references are unchanged.
+
 
 ## Question and design
 

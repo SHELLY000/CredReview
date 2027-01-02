@@ -1,12 +1,8 @@
-# CredReview v0.6.2
+# CredReview v0.7.0
 
-## Changes
+- Added a Solidity gate with distinct submitter, reviewer and supervisor addresses. Each new proposal resets review and confirmation. Both earlier gate mode and local operation remain available.
+- Added a read-only check for missing confirmations in supplied cases. Use `credreview verify-gate ... --reconcile` with a trusted RPC serving historical state and logs.
+- Added matched SQLite, signed-log and local Ganache experiments, a bilingual offline report, an independent receipt checker and a dedicated CI job. See [instructions and scope](controls.md).
+- Preserved protocol 14, the weight formula and the reference panels. The upgrade does not add assurances to an old workspace. Start a new workspace for a new gate.
 
-- Protocol 14 flags a second controlled action after adverbs, connectors or intervening phrases at preview and submission. Lists of ordinary objects remain admissible.
-- The same review applies to active rules before reuse. Prior events retain their original interpretation. Follow the [migration procedure](user-manual.md#upgrade-safely) after making a backup.
-- The release contains 16 additional publication trials, a protocol 13 replay set, and an upgraded ledger. The voting formula, payment calendar, sample definitions and research design are unchanged.
-- Separate policies for structured rules and human judgement remain necessary. Unrestricted English is outside the supported grammar.
-
-## Install and verify
-
-Use Python 3.11 or newer. Install the bundled wheel with `python -m pip install dist/credreview_workbench-0.6.2-py3-none-any.whl`. For validation see [the test record](TESTING-v0.6.2.md). Historical browser and blockchain records retain their original provenance.
+Install the wheel with `python -m pip install dist/credreview_workbench-0.7.0-py3-none-any.whl`.

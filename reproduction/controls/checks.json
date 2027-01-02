@@ -1,0 +1,47 @@
+{
+  "variants": [
+    "original",
+    "changed digest",
+    "missing middle",
+    "missing last",
+    "duplicate"
+  ],
+  "accepted": {
+    "sqlite": [
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "signed_only": [
+      true,
+      false,
+      false,
+      true,
+      false
+    ],
+    "signed_with_head": [
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "evm_receipts_and_latest": [
+      true,
+      false,
+      true,
+      false,
+      false
+    ],
+    "evm": [
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "matched_sets": 9
+}

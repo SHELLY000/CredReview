@@ -1,13 +1,9 @@
 cff-version: 1.2.0
-message: "If you use CredReview v0.6.2, please cite the archived software using the version DOI below."
+message: "Please cite CredReview v0.7.0 and identify the exact source revision used."
 title: CredReview
 type: software
-version: "v0.6.2"
-date-released: "2026-12-27"
-doi: "10.5281/zenodo.25677489"
-url: "https://doi.org/10.5281/zenodo.25677489"
-commit: "7732a2830193d5ea94ba9c81b22834bfef64c06e"
-repository-artifact: "https://zenodo.org/records/25677489"
+version: "v0.7.0"
+url: "https://github.com/SHELLY000/CredReview"
 repository-code: "https://github.com/SHELLY000/CredReview"
 authors:
   - family-names: Zhou
@@ -21,3 +17,5 @@ keywords:
   - exception management
   - verifiable audit trail
   - decision replay
+  - blockchain
+  - separation of duties

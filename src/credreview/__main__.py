@@ -91,6 +91,8 @@ def cli():
     serve.add_argument("--gate", help="Require the EVM gate described in this local configuration file")
     check_gate = sub.add_parser("verify-gate", help="Check historical gate approvals against an EVM RPC")
     check_gate.add_argument("bundle")
+    check_gate.add_argument("--reconcile", action="store_true",
+                             help="Match all confirmed events for supplied case keys at safe depth")
     check_gate.add_argument("--gate", required=True)
     inspect = sub.add_parser("preflight", help="Check active clauses before opening new batches")
     inspect.add_argument("bundle", help="Full ledger export (read only)")
@@ -166,8 +168,8 @@ def run(args):
         else:
             verify_bundle(evidence)
             events = evidence["events"]
-        count = verify_witnesses(events, Gate(read_json(args.gate)))
-        print(json.dumps({"evm_registrations_checked": count, "latest_ledger_head_proven": False}))
+        count = verify_witnesses(events, Gate(read_json(args.gate)), reconcile=args.reconcile)
+        print(json.dumps({"evm_registrations_checked": count, "case_confirmations_reconciled": args.reconcile, "latest_ledger_head_proven": False}))
     elif args.command == "serve":
         from .gate import Gate
         gate = Gate(read_json(args.gate)) if args.gate else None

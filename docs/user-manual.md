@@ -1,6 +1,6 @@
 # CredReview User Manual
 
-**CredReview v0.6.2**
+**CredReview v0.7.0**
 
 CredReview is a self-hosted workbench for reviewing exceptions to a credit ranking supplied by your organisation. An analyst freezes the shortlist and policy, committee members vote independently, and an auditor reviews the recommendation before the analyst registers a decision. Each batch allocates one priority slot. The workbench records the decision and its evidence references. Loan disbursement and custody of the underlying documents stay with the organisation.
 
@@ -19,7 +19,7 @@ Start with the [bilingual report](../reproduction/minutes/minutes.html). Follow 
 
 To study how delayed assessments affect past decisions, use the [panel CSV guide](panel-replay.md). The command reads no account database. Trying a policy in a retrospective file cannot change a registered decision.
 
-## English rules in v0.6.2
+## English rules retained from v0.6.2
 
 Use one duty per clause. Protocol 14 checks the full object phrase for a second verb in the controlled vocabulary, even after an adverb or in a subordinate clause. “File documents & immediately verify invoices.” and “File documents before you verify invoices.” both require clarification. Submit “File documents.” separately. If an active rule prohibits verification, an analyst must resolve that prohibition through policy review before asking staff to verify invoices. “File documents, invoices.” is a list of objects and remains admissible.
 
@@ -103,6 +103,8 @@ An indeterminate assessment adds no observation. A first supported assessment gi
 
 ## Working with corrections
 
+For the three-role configuration, [see the control experiment](controls.md). Select the correct network and check the frozen contract and role addresses before using any wallet. The integrated training demo uses only synthetic records and a disposable network.
+
 **Try the recorded blockchain case.** Open `CredReview_Reviewer_Demo.html`, select **Blockchain replay** and follow the six steps. A seasonal contract arrives after the analyst has registered LC-018. The rule is published and approved by two supervisors. The old digest fails when reused. Confirmation of the new digest allows registration of LC-012 together with the addendum. A later policy refinement undergoes its own review. Select **Verify recorded ledger** for an offline hash check. On Windows, `Run_Blockchain_Demo_Windows.cmd` compiles and deploys the contract on a fresh local test chain, checks the decisions, and opens the new replay. It needs Node.js with npm and Python 3.11 or later.
 
 **Correct an existing registration.** In a completed case, the analyst or an auditor can open the correction panel. Select the alternative, write a free-text topic, explain the new circumstance and give a supporting reference. The file picker can compute a local SHA-256 digest. A different auditor, independent of the previous decision and proposer, reviews the evidence. Before registering a new recipient, complete the publication and supervision steps above. The decision history shows the first and current records. A dismissed or withdrawn proposal stays in the history.
@@ -133,11 +135,11 @@ Each accepted ballot is reviewed individually. In A, the first three attempts st
 
 ## 2. Install the workbench
 
-Use **Python 3.11 or later** and the complete v0.6.2 project folder, including `dist/`.
+Use **Python 3.11 or later** and the complete v0.7.0 project folder, including `dist/`.
 
 ### Windows
 
-1. Extract the project to a writable local folder. Double-click `Start_Training_Windows.cmd`. The launcher uses the bundled v0.6.2 wheel and creates the seeded training database on first use. Installing missing Python dependencies may require an internet connection.
+1. Extract the project to a writable local folder. Double-click `Start_Training_Windows.cmd`. The launcher uses the bundled v0.7.0 wheel and creates the seeded training database on first use. Installing missing Python dependencies may require an internet connection.
 2. Leave the terminal open and browse to <http://127.0.0.1:8765>.
 3. Sign in with one of the training accounts below. The launcher keeps progress in `training.sqlite3`.
 
@@ -148,7 +150,7 @@ In a terminal, open the project folder and run the following commands. Run the s
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install dist/credreview_workbench-0.6.2-py3-none-any.whl
+python -m pip install dist/credreview_workbench-0.7.0-py3-none-any.whl
 credreview --db training.sqlite3 demo --seed
 credreview --db training.sqlite3 serve
 ```
@@ -198,7 +200,7 @@ LC-012,1200,9000000,true,DEMO-CASHFLOW-012
 
 Use a stable pseudonymous ID and an externally supplied, comparable score. Enter the amount in the currency's smallest unit. For CNY, `10000000` represents CNY 100,000. Use `true` or `false` for eligibility and a controlled source reference in the last column. Keep the underlying documents in your authorised archive.
 
-Internal batches use **equal voting** for the recommendation and show the adaptive tally alongside it for comparison. Research batches can select adaptive voting as the provisional rule. The local service binds to loopback. A shared institutional pilot requires an organisation-managed access setup. See `docs/operations.md` in the v0.6.2 project for proxy configuration and backup procedures.
+Internal batches use **equal voting** for the recommendation and show the adaptive tally alongside it for comparison. Research batches can select adaptive voting as the provisional rule. The local service binds to loopback. A shared institutional pilot requires an organisation-managed access setup. See `docs/operations.md` in the v0.7.0 project for proxy configuration and backup procedures.
 
 ## 5. Reproduce and verify
 
@@ -239,7 +241,7 @@ For an operational audit, obtain the checkpoint independently or use a signed ch
 
 | What you see | What to check |
 | --- | --- |
-| The Windows launcher closes or reports startup failure | Confirm Python 3.11 or later is installed, the files were fully extracted, and the v0.6.2 wheel is in `dist/`. Check the terminal error and network access for installing any missing dependencies. |
+| The Windows launcher closes or reports startup failure | Confirm Python 3.11 or later is installed, the files were fully extracted, and the v0.7.0 wheel is in `dist/`. Check the terminal error and network access for installing any missing dependencies. |
 | The browser cannot connect | Keep the server terminal open and use the address it prints. If port 8765 is occupied, stop the earlier CredReview instance or add `--port 8766` to the manual `serve` command and open that port. |
 | A reviewer cannot vote or an analyst cannot seal | Confirm the reviewer is assigned, the batch is open for voting, and the candidate passes eligibility and budget checks. To seal, check every assigned reviewer has responded. Batches opened under the earlier two-vote rule retain it. |
 | The analyst cannot register | Check that a current independent authorisation exists. After a challenge, a different auditor must issue the replacement. Check the batch for any reported integrity or migration restriction. |
