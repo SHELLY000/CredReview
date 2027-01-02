@@ -1,4 +1,4 @@
-# CredReview v0.6.2 — suggested .gitignore for the GitHub repository
+# CredReview v0.7.0 — suggested .gitignore for the GitHub repository
 # Local dependencies and caches
 .deps/
 .deps_cache/
@@ -8,6 +8,9 @@ __pycache__/
 build/
 dist/*.whl
 !dist/credreview_workbench-0.6.2-py3-none-any.whl
+!dist/credreview_workbench-0.7.0-py3-none-any.whl
+chain/node_modules/
+control-output/
 # Local rollbacks and temporary artefacts
 .v*_backup/
 *.bak
